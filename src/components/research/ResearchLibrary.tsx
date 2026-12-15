@@ -28,7 +28,7 @@ const TOPIC_LABEL: Record<Source["topics"][number], string> = {
 
 function figureValue(f: Figure) {
   const n = (x: number) => x.toLocaleString("en-GB", { maximumFractionDigits: 6 });
-  if (f.value !== undefined) return `${n(f.value)} ${f.unit}`;
+  if (f.value !== undefined) return `${f.qualifier ? f.qualifier + " " : ""}${n(f.value)} ${f.unit}`;
   return `${n(f.low!)}–${n(f.high!)} ${f.unit}`;
 }
 

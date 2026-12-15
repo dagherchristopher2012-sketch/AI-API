@@ -1,1 +1,340 @@
-[]
+[
+  {
+    "id": "BOTTLE-PER-PROMPT",
+    "claim": "Every AI prompt uses a whole bottle of water.",
+    "verdict": "misleading",
+    "short": "The bottle figure came from a 2023 study and covered 10 to 50 responses, not one. Recent figures for a typical prompt are far smaller.",
+    "explanation": [
+      "The claim traces back to Li et al., who estimated that GPT-3 consumed a 500 mL bottle of water for roughly 10 to 50 medium-length responses. That is 10 to 50 mL per response, and it counts water at the data centre plus water used to generate the electricity.",
+      "Since then, providers have published their own figures. Google reports 0.26 mL of on-site water for a median Gemini text prompt. OpenAI reports an average of 0.97 mL on-site, and about 11 mL more at power plants (US sites only). Mistral's lifecycle figure, which also counts making the hardware, is 45 mL for a 400-token reply.",
+      "None of these is a bottle per prompt. Very long, demanding jobs can use much more: one modelled study estimated over 200 mL for a single long reasoning query on one provider's servers. Those are the exception, not a typical chat."
+    ],
+    "evidence": [
+      {
+        "figureId": "LI-2025-GPT3-BOTTLE",
+        "note": "The original 'bottle' estimate: 10 to 50 responses per 500 mL."
+      },
+      {
+        "figureId": "GOOGLE-2025-WATER-MEDIAN",
+        "note": "Google, median text prompt, on-site water."
+      },
+      {
+        "figureId": "OPENAI-2026-ONSITE-MEAN",
+        "note": "OpenAI, average query, on-site water."
+      },
+      {
+        "figureId": "OPENAI-2026-ELECWATER-MEAN",
+        "note": "OpenAI, average query, water at power plants (US sites)."
+      },
+      {
+        "figureId": "MISTRAL-2025-RESPONSE",
+        "note": "Mistral, lifecycle water for one 400-token reply."
+      },
+      {
+        "figureId": "JEGHAM-2025-DEEPSEEK-LONG-WATER",
+        "note": "An upper case: one long reasoning query on one provider's servers."
+      }
+    ],
+    "limitations": [
+      "Company figures are self-reported and have not been independently audited.",
+      "Most providers, including Anthropic, publish no per-prompt water figure at all.",
+      "Long agent and coding sessions can involve many model calls; per-prompt figures do not describe them well."
+    ],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "NEGLIGIBLE",
+    "claim": "AI's water use is so small it doesn't matter.",
+    "verdict": "partially-supported",
+    "short": "For one typical prompt, the water is small. Counted across billions of prompts and including power plants, it is not zero, and where it is used matters.",
+    "explanation": [
+      "For a single typical prompt, the evidence supports 'small'. Google's median is 0.26 mL on-site; OpenAI's median is 0.002 mL on-site.",
+      "But medians hide the heavy jobs. OpenAI's average query uses 0.97 mL on-site, and about 11 mL more is consumed at power plants generating its electricity. Lifecycle studies that count hardware manufacturing give larger figures still.",
+      "Small amounts add up. One independent projection puts water consumed for global AI demand at 0.38 to 0.60 billion cubic metres in 2027. And water is local: the same volume matters more in a water-stressed region."
+    ],
+    "evidence": [
+      {
+        "figureId": "GOOGLE-2025-WATER-MEDIAN",
+        "note": "Small for a typical prompt (on-site)."
+      },
+      {
+        "figureId": "OPENAI-2026-ONSITE-MEDIAN",
+        "note": "OpenAI's median: very small (on-site)."
+      },
+      {
+        "figureId": "OPENAI-2026-ONSITE-MEAN",
+        "note": "The average is far higher than the median."
+      },
+      {
+        "figureId": "OPENAI-2026-ELECWATER-MEAN",
+        "note": "Power-plant water is larger than on-site water."
+      },
+      {
+        "figureId": "LI-2025-GLOBAL-2027",
+        "note": "Projected global total for 2027 (modelled)."
+      },
+      {
+        "sourceId": "WRI-AQUEDUCT-2023",
+        "note": "Water stress differs greatly between regions."
+      }
+    ],
+    "limitations": [
+      "The 2027 figure is a projection from one research group, built on electricity-demand scenarios.",
+      "'Matters' is partly a value judgement; the evidence can tell you how much and where, not how much is acceptable."
+    ],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "NUMBERS-CONFLICT",
+    "claim": "AI water estimates disagree so much that someone must be wrong or lying.",
+    "verdict": "misleading",
+    "short": "Most of the gap comes from counting different things: which water, which prompts, which year and which place.",
+    "explanation": [
+      "Published figures range from 0.002 mL to over 200 mL per query, a gap of about 100,000 times (our arithmetic). Almost all of it can be explained by four choices.",
+      "Which water: on-site cooling only, plus power-plant water, or the whole lifecycle including hardware. Which prompts: a median prompt, an average prompt (which includes heavy jobs) or a long reasoning query. Which year: models and hardware have changed fast since 2023. Which place: Li et al. estimated the same GPT-3 request at about 7.1 mL in Ireland and 47.5 mL in Washington state.",
+      "Different answers to different questions are not a contradiction. They become misleading when they are quoted without saying which question they answer."
+    ],
+    "evidence": [
+      {
+        "figureId": "OPENAI-2026-ONSITE-MEDIAN",
+        "note": "Lowest published figure: on-site water, median query."
+      },
+      {
+        "figureId": "JEGHAM-2025-DEEPSEEK-LONG-WATER",
+        "note": "Among the highest: one long reasoning query, including power-plant water."
+      },
+      {
+        "figureId": "LI-2025-GPT3-LOCATIONS",
+        "note": "The same request, different locations."
+      },
+      {
+        "figureId": "OPENAI-2026-ONSITE-MEAN",
+        "note": "Median and average differ by hundreds of times."
+      },
+      {
+        "figureId": "MISTRAL-2025-RESPONSE",
+        "note": "A lifecycle boundary counts more water."
+      }
+    ],
+    "limitations": [
+      "Company figures have not been independently audited, so we cannot rule out errors; we can only say the differences do not require them.",
+      "Methods are not always published in full."
+    ],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "ONLY-COOLING",
+    "claim": "AI's water use is only the water that cools data centres.",
+    "verdict": "unsupported",
+    "short": "Power plants consume water too. In the published figures that count both, power-plant water is often the larger part.",
+    "explanation": [
+      "Most electricity comes from power plants that evaporate water for cooling, and hydropower reservoirs lose water to evaporation. That water is part of AI's footprint even though it is used far from the data centre.",
+      "OpenAI reports an average of 0.97 mL on-site per query and about 11 mL at power plants (US sites only). Li et al. estimated 2.2 mL on-site and 14.7 mL for electricity for a GPT-3 request at a US-average Microsoft data centre.",
+      "How much water a grid uses varies hugely: WRI's national averages range from 0.3 to 4.91 US gallons per kWh."
+    ],
+    "evidence": [
+      {
+        "figureId": "OPENAI-2026-ONSITE-MEAN",
+        "note": "On-site water, average query."
+      },
+      {
+        "figureId": "OPENAI-2026-ELECWATER-MEAN",
+        "note": "Power-plant water, average query (US sites)."
+      },
+      {
+        "figureId": "LI-2025-GPT3-ONSITE-US",
+        "note": "On-site part of Li et al.'s US-average estimate."
+      },
+      {
+        "figureId": "LI-2025-GPT3-US",
+        "note": "Total including electricity."
+      },
+      {
+        "figureId": "WRI-2020-EWIF-RANGE",
+        "note": "Grid water use differs by country."
+      }
+    ],
+    "limitations": [
+      "Power-plant water depends on the local grid mix and is estimated, not measured, by every source here.",
+      "Some providers (such as Google's per-prompt figure) publish only on-site water."
+    ],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "SAME-AS-TAP",
+    "claim": "A litre used by a data centre is the same as a litre from your tap.",
+    "verdict": "misleading",
+    "short": "Not quite. Data-centre figures usually count water that evaporates; most household water goes back to the sewer and is treated. Location also changes the impact.",
+    "explanation": [
+      "Researchers separate water withdrawal (taken from a river, lake or aquifer) from water consumption (not returned, mostly evaporated). Li et al. project global AI water withdrawal of 4.2 to 6.6 billion cubic metres in 2027, but consumption of 0.38 to 0.60 billion.",
+      "The AI figures on this site are consumption. Household figures, such as a shower, are withdrawals: most of that water is returned to the sewer and treated.",
+      "A litre also matters more in a water-stressed region than where water is plentiful. That is why we compare volumes but always say what kind of water each number counts."
+    ],
+    "evidence": [
+      {
+        "figureId": "LI-2025-GLOBAL-2027",
+        "note": "Consumption projection; the source also projects withdrawal."
+      },
+      {
+        "figureId": "EPA-SHOWER",
+        "note": "A household figure: water withdrawn, mostly returned."
+      },
+      {
+        "sourceId": "WRI-AQUEDUCT-2023",
+        "note": "Regional water stress indicators."
+      }
+    ],
+    "limitations": [
+      "Returned water is not always returned to the same place or in the same condition.",
+      "Some data centres use recycled or non-drinking water; few disclose this per site."
+    ],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "TRAINING-DOMINATES",
+    "claim": "Training an AI model uses far more water than everyone's everyday use of it.",
+    "verdict": "insufficient-evidence",
+    "short": "Published figures do not let us compare training with the total water of everyday use for today's models.",
+    "explanation": [
+      "Li et al. estimated that training GPT-3 in US data centres could consume 5.4 million litres. At their own US-average figure of about 16.9 mL per request, that equals roughly 320 million requests (our arithmetic). Whether everyday use has passed that point depends on request volumes, which providers do not publish consistently.",
+      "But that comparison uses 2020-era assumptions. Mistral publishes a lifecycle total for one model (281,000 cubic metres) that combines training with 18 months of use, without splitting them. Providers that report per-prompt figures do not publish training water.",
+      "So the claim cannot currently be checked for any recent model."
+    ],
+    "evidence": [
+      {
+        "figureId": "LI-2025-GPT3-TRAINING",
+        "note": "Training estimate for GPT-3 (modelled)."
+      },
+      {
+        "figureId": "LI-2025-GPT3-US",
+        "note": "Per-request estimate from the same study."
+      },
+      {
+        "figureId": "MISTRAL-2025-LARGE2",
+        "note": "Training plus 18 months of use, combined."
+      }
+    ],
+    "limitations": [
+      "Request volumes for specific services are not published consistently, so we do not estimate them.",
+      "Both GPT-3 figures are modelled from published efficiency data, not measured."
+    ],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "GETTING-BETTER",
+    "claim": "AI is quickly becoming more water-efficient.",
+    "verdict": "partially-supported",
+    "short": "Companies report large efficiency gains per prompt. These are self-reported, and total use can still rise as demand grows.",
+    "explanation": [
+      "Google reports a 33-fold fall in energy per median Gemini text prompt in one year. OpenAI reports that average on-site water per query fell 49% between March and July 2026, even though the average query used more tokens.",
+      "Neither figure has been independently verified. And efficiency per prompt is not the same as total use: an independent projection still expects global AI water consumption to grow."
+    ],
+    "evidence": [
+      {
+        "figureId": "GOOGLE-2025-ENERGY-TREND",
+        "note": "Energy per median prompt, one year (company-reported)."
+      },
+      {
+        "figureId": "OPENAI-2026-WATER-TREND",
+        "note": "On-site water per average query, four months (company-reported)."
+      },
+      {
+        "figureId": "LI-2025-GLOBAL-2027",
+        "note": "Total consumption is projected to grow."
+      }
+    ],
+    "limitations": [
+      "Short time windows; a four-month trend may not continue.",
+      "Only two providers publish trends."
+    ],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "IMAGES-COST-MORE",
+    "claim": "Making an AI image uses much more energy than generating text.",
+    "verdict": "supported",
+    "short": "In a controlled study, image generation used about 60 times more energy per request than text generation, on average.",
+    "explanation": [
+      "Luccioni et al. measured many open models on the same hardware. Text generation averaged 0.047 kWh per 1,000 requests; image generation averaged 2.907 kWh per 1,000, about 60 times more (our arithmetic).",
+      "This is energy, not water. Water usually rises with energy, but by how much depends on the data centre and the grid."
+    ],
+    "evidence": [
+      {
+        "figureId": "LUCCIONI-2024-TEXT-GEN",
+        "note": "Text generation, mean energy per 1,000 requests."
+      },
+      {
+        "figureId": "LUCCIONI-2024-IMAGE-GEN",
+        "note": "Image generation, mean energy per 1,000 requests."
+      }
+    ],
+    "limitations": [
+      "Open models on one GPU type in 2023; commercial image services may differ.",
+      "Results vary widely between models within each task."
+    ],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "REASONING-MODELS",
+    "claim": "Reasoning models use more energy per answer than small models.",
+    "verdict": "supported",
+    "short": "In the one study that compares many models with one method, reasoning models used several times more energy per short prompt.",
+    "explanation": [
+      "Jegham et al. estimated energy for a short prompt across many models. GPT-4.1 nano used about 0.21 Wh, o3 about 1.18 Wh and DeepSeek-R1 on Azure about 2.35 Wh: around 6 and 11 times more (our arithmetic).",
+      "Reasoning models generate long internal chains of text before answering, which takes more computation."
+    ],
+    "evidence": [
+      {
+        "figureId": "JEGHAM-2025-GPT-4-1-NANO",
+        "note": "A small model."
+      },
+      {
+        "figureId": "JEGHAM-2025-O3",
+        "note": "A reasoning model."
+      },
+      {
+        "figureId": "JEGHAM-2025-DEEPSEEK-R1-AZURE",
+        "note": "A reasoning model on a third-party host."
+      }
+    ],
+    "limitations": [
+      "The figures are modelled from response speed and assumed hardware, not measured inside data centres; the paper is a preprint.",
+      "Energy only. The study's water estimates depend on further assumptions."
+    ],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "PICK-GREENEST-CHATBOT",
+    "claim": "You can look up which AI chatbot uses the least water.",
+    "verdict": "insufficient-evidence",
+    "short": "Not yet. Providers count different water in different ways, and some publish nothing.",
+    "explanation": [
+      "Google publishes on-site water for a median prompt. OpenAI publishes on-site and power-plant water separately, as medians and averages. Mistral publishes a lifecycle figure. Anthropic, among others, publishes no per-prompt water figure that we have found (last checked 15 December 2026).",
+      "Putting these side by side would compare different things. The only consistent cross-model comparison we know of estimates energy rather than water, and it is modelled.",
+      "What the evidence does support: smaller models and shorter answers generally use less energy than large reasoning models."
+    ],
+    "evidence": [
+      {
+        "figureId": "GOOGLE-2025-WATER-MEDIAN",
+        "note": "On-site, median prompt."
+      },
+      {
+        "figureId": "OPENAI-2026-ONSITE-MEAN",
+        "note": "On-site, average query."
+      },
+      {
+        "figureId": "MISTRAL-2025-RESPONSE",
+        "note": "Lifecycle, one reply."
+      },
+      {
+        "sourceId": "JEGHAM-2025",
+        "note": "Energy comparison across models, one method (modelled)."
+      }
+    ],
+    "limitations": [
+      "A model can differ several-fold between hosts and data-centre locations.",
+      "Disclosures change quickly; we review them quarterly."
+    ],
+    "lastVerified": "2026-12-15"
+  }
+]

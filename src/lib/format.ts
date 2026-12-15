@@ -40,3 +40,25 @@ export function formatDate(iso: string): string {
   const mon = months[m - 1];
   return d ? `${d} ${mon} ${y}` : `${mon} ${y}`;
 }
+
+/** A number as published, with large values in words ("5.4 million"). No added precision. */
+export function numText(n: number): string {
+  const words: [number, string][] = [[1e9, "billion"], [1e6, "million"]];
+  for (const [d, w] of words) if (Math.abs(n) >= d) return `${+(n / d).toPrecision(3)} ${w}`;
+  return n.toLocaleString("en-GB", { maximumFractionDigits: 3 });
+}
+
+const UNIT_TEXT: Record<string, (v: string) => string> = {
+  m3: (v) => `${v} m³`,
+  x: (v) => `${v}-fold`,
+  "%": (v) => `${v}%`,
+};
+
+/** A dataset figure's value or range with its unit, e.g. "10–50 mL", "33-fold", "0.38–0.6 billion m³". */
+export function figureValueText(f: { value?: number; low?: number; high?: number; unit: string; qualifier?: string }): string {
+  const fmt = UNIT_TEXT[f.unit] ?? ((v: string) => `${v} ${f.unit}`);
+  if (f.value !== undefined) return (f.qualifier ? `${f.qualifier} ` : "") + fmt(numText(f.value));
+  const lo = numText(f.low!), hi = numText(f.high!);
+  const [lw, hw] = [lo.split(" ")[1], hi.split(" ")[1]];
+  return fmt(lw && lw === hw ? `${lo.split(" ")[0]}–${hi}` : `${lo}–${hi}`);
+}

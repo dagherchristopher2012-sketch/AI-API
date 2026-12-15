@@ -107,6 +107,8 @@ export const FigureSchema = z
     year: z.number().int().min(1990).max(2100), // year the figure describes
     quote: z.string().min(10), // verbatim from the source
     location: z.string().min(2), // page, table or section
+    /** When the source gives a bound rather than a value: "over 200 mL". */
+    qualifier: z.enum(["over", "under", "about"]).optional(),
     notes: z.string().optional(),
     /** For model-level figures: the AI provider and model the figure describes. */
     provider: z.string().optional(),

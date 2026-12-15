@@ -1,17 +1,87 @@
 import type { Metadata } from "next";
-import { InDevelopment } from "@/components/InDevelopment";
-export const metadata: Metadata = { title: "Fact-Check" };
+import Link from "next/link";
+import { PageIntro } from "@/components/PageIntro";
+import { VerdictBadge } from "@/components/VerdictBadge";
+import { MythList, type MythView } from "@/components/myths/MythList";
+import { getFigure, getSource, myths } from "@/data";
+import type { VerdictT } from "@/data/schema";
+import { figureValueText } from "@/lib/format";
+
+export const metadata: Metadata = {
+  title: "Fact-Check",
+  description: "Common claims about AI and water, checked against published evidence, with sources, limitations and the date we last checked.",
+};
+
+const VERDICT_MEANING: [VerdictT, string][] = [
+  ["supported", "The evidence backs the claim as stated."],
+  ["partially-supported", "Part of the claim holds; part needs context or is wrong."],
+  ["misleading", "It contains something true but leaves a wrong impression."],
+  ["unsupported", "The evidence contradicts the claim or does not back it."],
+  ["insufficient-evidence", "There is not enough published evidence to judge."],
+];
+
+function toView(): MythView[] {
+  return myths.map((m) => ({
+    id: m.id,
+    claim: m.claim,
+    verdict: m.verdict,
+    short: m.short,
+    explanation: m.explanation,
+    limitations: m.limitations,
+    lastVerified: m.lastVerified,
+    evidence: m.evidence.map((e) => {
+      const f = e.figureId ? getFigure(e.figureId) : undefined;
+      const s = getSource(f ? f.sourceId : e.sourceId!);
+      return {
+        note: e.note,
+        sourceId: s.id,
+        sourceTitle: s.title,
+        sourceKind: s.independence === "company-reported" ? "Company-reported" : "Independent",
+        figure: f && { label: f.label, valueText: figureValueText(f), per: String(f.year), boundary: f.boundary, method: f.method },
+      };
+    }),
+  }));
+}
+
 export default function Page() {
   return (
-    <InDevelopment
-      eyebrow="Fact-Check"
-      title="Heard a claim about AI and water?"
-      lead="Check it against the evidence. Every verdict shows its sources, what is missing, and how sure we can be."
-      stage="Myth Centre: Stage 3 · claim checker: Stage 4"
-      planned={[
-        "The Myth vs Reality Centre: common claims, each with a verdict (Supported, Partially supported, Misleading, Unsupported or Insufficient evidence), evidence, limitations and the date we last checked.",
-        "An interactive claim checker that answers only from our verified research library, cites every source, and says “insufficient evidence” rather than guessing.",
-      ]}
-    />
+    <>
+      <PageIntro
+        eyebrow="Fact-Check"
+        title="Myth vs reality"
+        lead="Common claims about AI and water, checked against published evidence. The aim is not to defend AI or attack it, but to show what the evidence does and does not say."
+      />
+      <section className="container-page py-12" aria-labelledby="verdicts-h">
+        <h2 id="verdicts-h" className="sr-only">What the verdicts mean</h2>
+        <details className="max-w-[820px] rounded-xl border border-border bg-surface-alt p-5">
+          <summary className="min-h-11 cursor-pointer font-bold">What the five verdicts mean</summary>
+          <dl className="mt-4 grid gap-3">
+            {VERDICT_MEANING.map(([v, text]) => (
+              <div key={v} className="grid items-center gap-2 sm:grid-cols-[230px_1fr]">
+                <dt><VerdictBadge verdict={v} /></dt>
+                <dd className="m-0 text-ink-secondary">{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-[16px] text-ink-secondary">
+            Verdicts rest only on the sources in our <Link href="/research/">research library</Link>. When we do arithmetic on published figures, the text says so.
+          </p>
+        </details>
+      </section>
+      <section className="container-page pb-16" aria-labelledby="claims-h">
+        <h2 id="claims-h" className="heading-2 mb-6">Claims we have checked</h2>
+        <MythList myths={toView()} />
+      </section>
+      <section className="border-t border-border bg-surface-alt">
+        <div className="container-page py-12">
+          <p className="label-mono text-ink-muted">Coming in Stage 4 · not built yet</p>
+          <h2 className="heading-3 mt-2">Check your own claim</h2>
+          <p className="measure mt-3 text-ink-secondary">
+            A claim checker that answers only from this research library, cites every source, and says “insufficient evidence” rather than guessing. Until
+            then, the claims above cover the figures most often quoted.
+          </p>
+        </div>
+      </section>
+    </>
   );
 }

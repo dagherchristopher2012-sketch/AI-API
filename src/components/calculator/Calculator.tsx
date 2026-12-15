@@ -1,5 +1,6 @@
 "use client";
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { loadUsage, saveUsage } from "@/lib/usage-store";
 import Link from "next/link";
 import { point, totals, type Range } from "@/lib/calc";
 import { rangeText, roundSig, volumeText } from "@/lib/format";
@@ -66,6 +67,20 @@ export function Calculator({ data }: { data: CalculatorData }) {
   const [prompts, setPrompts] = useState(20);
   const [profile, setProfile] = useState<ProfileId>("everyday");
   const [boundary, setBoundary] = useState<CalcBoundary>("on-site");
+
+  // Restore earlier answers from this browser, then remember changes (localStorage only).
+  const restored = useRef(false);
+  useEffect(() => {
+    const u = loadUsage();
+    if (u.providerId && data.providers.some((p) => p.id === u.providerId)) setProviderId(u.providerId);
+    if (u.prompts !== undefined) setPrompts(u.prompts);
+    if (u.profile) setProfile(u.profile);
+    if (u.boundary) setBoundary(u.boundary);
+    restored.current = true;
+  }, [data.providers]);
+  useEffect(() => {
+    if (restored.current) saveUsage({ providerId, prompts, profile, boundary });
+  }, [providerId, prompts, profile, boundary]);
 
   const provider = data.providers.find((p) => p.id === providerId)!;
   const est = provider.estimates[profile][boundary];
@@ -253,6 +268,9 @@ export function Calculator({ data }: { data: CalculatorData }) {
             </div>
           </details>
           <p className="text-[14px] text-ink-muted">An estimate, not a measurement. Real use varies with data-centre location, season, model version and hardware.</p>
+          <Link href="/optimize/" className="btn btn-primary">
+            See what would reduce it
+          </Link>
         </div>
       </section>
     </div>
