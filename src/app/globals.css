@@ -77,6 +77,8 @@
   .container-page { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 16px; }
   @media (min-width: 768px) { .container-page { padding-inline: 32px; } }
   .measure { max-width: 68ch; }
+  /* Grid children may shrink below their content, so wide tables scroll inside their wrapper. */
+  :where(.grid) > * { min-width: 0; }
   .chip {
     display: inline-flex; align-items: center; gap: 6px;
     font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: .06em;

@@ -153,3 +153,27 @@ export type Myth = z.infer<typeof MythSchema>;
 export type BoundaryT = z.infer<typeof Boundary>;
 export type VerdictT = z.infer<typeof Verdict>;
 export type DatasetMeta = z.infer<typeof DatasetMetaSchema>;
+
+/** Learn section: paired quiz forms. Each concept has one question in form A and one in form B. */
+export const QuizItemSchema = z.object({
+  id,
+  concept: id,
+  form: z.enum(["A", "B"]),
+  question: z.string().min(10),
+  options: z.array(z.string().min(1)).min(3).max(4),
+  answer: z.number().int().min(0),
+  explanation: z.string().min(20),
+  figureIds: z.array(id).default([]),
+  sourceIds: z.array(id).default([]),
+}).refine((q) => q.answer < q.options.length, { message: "answer index out of range" });
+
+export const LessonSchema = z.object({
+  concept: id,
+  title: z.string().min(5),
+  body: z.array(z.string().min(20)).min(1),
+  keyFigureId: id.optional(),
+  link: z.object({ href: z.string().startsWith("/"), label: z.string() }).optional(),
+});
+
+export type QuizItem = z.infer<typeof QuizItemSchema>;
+export type Lesson = z.infer<typeof LessonSchema>;

@@ -50,10 +50,10 @@ export function ResearchLibrary({ sources, figures }: { sources: Source[]; figur
     });
   }, [sources, q, type, topic, who]);
 
-  const select = "min-h-11 rounded-md border border-border-strong bg-surface px-3 text-[16px] text-ink";
+  const select = "min-h-11 w-full min-w-0 rounded-md border border-border-strong bg-surface px-3 text-[16px] text-ink";
   return (
     <div className="mt-6">
-      <div className="grid gap-3 md:grid-cols-[2fr_1fr_1fr_1fr]" role="search">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]" role="search">
         <label className="grid gap-1 text-[16px] font-bold">
           Search
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Title, author, finding…" className={select} />
@@ -96,8 +96,8 @@ export function ResearchLibrary({ sources, figures }: { sources: Source[]; figur
             <li key={s.id} id={s.id} className="scroll-mt-24 rounded-lg border border-border bg-surface-raised p-4 md:p-6">
               <article aria-labelledby={`${s.id}-t`}>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="chip">[{s.id}]</span>
-                  <span className="chip">{EVIDENCE_LABEL[s.evidenceType]}</span>
+                  <span className="chip max-w-full overflow-hidden text-ellipsis">[{s.id}]</span>
+                  <span className="chip whitespace-normal">{EVIDENCE_LABEL[s.evidenceType]}</span>
                   <span className="chip">{s.independence === "company-reported" ? "Company-reported" : "Independent"}</span>
                 </div>
                 <h3 id={`${s.id}-t`} className="heading-3 mt-3">

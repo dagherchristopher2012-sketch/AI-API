@@ -1,0 +1,93 @@
+[
+  {
+    "concept": "BOUNDARIES",
+    "title": "It depends on which water you count",
+    "body": [
+      "Studies draw the line in different places. On-site water is what a data centre evaporates to cool its machines. Adding electricity counts the water power plants use to generate its power. A lifecycle figure also counts the water used to make the chips and build the facilities.",
+      "That is why Google's 0.26 mL (on-site) and Mistral's 45 mL (lifecycle) can both be right. They answer different questions."
+    ],
+    "keyFigureId": "MISTRAL-2025-RESPONSE",
+    "link": {
+      "href": "/calculate/#compare",
+      "label": "Compare the published figures"
+    }
+  },
+  {
+    "concept": "CONSUMPTION",
+    "title": "Using water is not always losing it",
+    "body": [
+      "Water withdrawal is water taken from a river, lake or aquifer. Water consumption is the part that is not returned, mostly because it evaporates.",
+      "Most water from a home shower goes down the drain and is treated. Data-centre cooling figures usually count water that evaporates. Li et al. project 4.2 to 6.6 billion cubic metres of withdrawal for global AI in 2027, but 0.38 to 0.60 billion consumed."
+    ],
+    "keyFigureId": "LI-2025-GLOBAL-2027",
+    "link": {
+      "href": "/fact-check/#same-as-tap",
+      "label": "Read the full check"
+    }
+  },
+  {
+    "concept": "MEDIAN-AVERAGE",
+    "title": "A typical prompt is not an average prompt",
+    "body": [
+      "A median is the middle prompt: half use less, half use more. An average adds everything up and divides, so a few very heavy jobs pull it up.",
+      "OpenAI reports a median of 0.002 mL of on-site water per query but an average of 0.97 mL, because a small share of long, demanding jobs such as coding agents uses much more."
+    ],
+    "keyFigureId": "OPENAI-2026-ONSITE-MEAN",
+    "link": {
+      "href": "/calculate/",
+      "label": "Try both in the calculator"
+    }
+  },
+  {
+    "concept": "POWER-PLANTS",
+    "title": "Much of the water is at the power plant",
+    "body": [
+      "Power stations use water for cooling, and hydropower reservoirs lose water to evaporation. So AI can use water far from any data centre.",
+      "For OpenAI's average query, about 11 mL is consumed at power plants (US sites) against 0.97 mL at the data centre."
+    ],
+    "keyFigureId": "OPENAI-2026-ELECWATER-MEAN",
+    "link": {
+      "href": "/fact-check/#only-cooling",
+      "label": "Read the full check"
+    }
+  },
+  {
+    "concept": "LOCATION",
+    "title": "Where the water is used matters",
+    "body": [
+      "The same request can need very different amounts of water in different places, depending on climate, cooling and the local grid. Li et al. estimated a GPT-3 request at about 7.1 mL in Ireland and 47.5 mL in Washington state.",
+      "A litre also matters more in a water-stressed region than where water is plentiful. Volume alone does not tell you the impact."
+    ],
+    "keyFigureId": "LI-2025-GPT3-LOCATIONS",
+    "link": {
+      "href": "/fact-check/#same-as-tap",
+      "label": "Why a litre is not always a litre"
+    }
+  },
+  {
+    "concept": "EFFICIENCY",
+    "title": "Some choices use much more energy",
+    "body": [
+      "In the one study that measured many models the same way, a full-size reasoning model used several times more energy for a short prompt than standard models from the same provider.",
+      "In another study, generating an image used about 60 times more energy than generating text, on average. Energy is not water, but water usually rises with it."
+    ],
+    "keyFigureId": "LUCCIONI-2024-IMAGE-GEN",
+    "link": {
+      "href": "/optimize/",
+      "label": "Try the optimizer"
+    }
+  },
+  {
+    "concept": "SCALE",
+    "title": "How big is one prompt?",
+    "body": [
+      "Google reports 0.26 mL of on-site water for a median text prompt: a few drops. Counting power plants and hardware makes figures larger, up to tens of millilitres.",
+      "The popular “bottle per prompt” claim came from a 2023 estimate that GPT-3 used a 500 mL bottle for roughly 10 to 50 responses, not one."
+    ],
+    "keyFigureId": "GOOGLE-2025-WATER-MEDIAN",
+    "link": {
+      "href": "/fact-check/#bottle-per-prompt",
+      "label": "Read the full check"
+    }
+  }
+]

@@ -8,3 +8,4 @@ next-env.d.ts
 .dev.vars
 .wrangler/
 public/data/dataset.json
+tsconfig.tsbuildinfo

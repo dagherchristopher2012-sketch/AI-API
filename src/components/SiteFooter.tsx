@@ -11,7 +11,7 @@ export function SiteFooter() {
           <p className="font-display text-[19px] font-semibold">{SITE.name}</p>
           <p className="mt-2 text-[16px] text-ink-secondary">{SITE.tagline}</p>
           <p className="mt-4 text-[16px] text-ink-secondary">
-            Free, independent and evidence-based. No accounts, no advertising, no tracking cookies.
+            Free, independent and evidence-based. No accounts, no advertising, no tracking cookies. Some tools remember your answers in this browser only, and never send them anywhere.
             This site was designed and built with help from AI tools; every figure links to the source it came from.
           </p>
         </div>

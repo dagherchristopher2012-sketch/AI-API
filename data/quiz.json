@@ -1,0 +1,259 @@
+[
+  {
+    "id": "Q-BOUNDARIES-A",
+    "concept": "BOUNDARIES",
+    "form": "A",
+    "question": "Google reports 0.26 mL of water for a typical prompt; Mistral reports 45 mL. What is the main reason they differ?",
+    "options": [
+      "One company made a mistake",
+      "They count different water: Mistral's figure includes making the hardware and generating electricity",
+      "Mistral's servers are much older",
+      "Google uses seawater"
+    ],
+    "answer": 1,
+    "explanation": "Google's figure is on-site water only. Mistral's is a lifecycle figure, which also counts electricity generation and manufacturing. Different boundaries, different numbers.",
+    "figureIds": [
+      "GOOGLE-2025-WATER-MEDIAN",
+      "MISTRAL-2025-RESPONSE"
+    ],
+    "sourceIds": []
+  },
+  {
+    "id": "Q-BOUNDARIES-B",
+    "concept": "BOUNDARIES",
+    "form": "B",
+    "question": "What does a “lifecycle” water figure include that an “on-site” figure does not?",
+    "options": [
+      "Only the water used for cooling",
+      "Water used to make the hardware and generate the electricity",
+      "The water you drink while using AI",
+      "Nothing; they are the same"
+    ],
+    "answer": 1,
+    "explanation": "On-site water is cooling at the data centre. A lifecycle figure adds the water for electricity and for making chips and buildings, so it is always larger.",
+    "figureIds": [
+      "MISTRAL-2025-RESPONSE"
+    ],
+    "sourceIds": []
+  },
+  {
+    "id": "Q-CONSUMPTION-A",
+    "concept": "CONSUMPTION",
+    "form": "A",
+    "question": "When researchers say a data centre “consumed” water, what do they usually mean?",
+    "options": [
+      "It took water from a river and returned it",
+      "The water was not returned, mostly because it evaporated",
+      "It bought bottled water",
+      "It used rainwater"
+    ],
+    "answer": 1,
+    "explanation": "Consumption is water not returned to its source, mostly evaporated in cooling. Withdrawal includes water that is later returned.",
+    "figureIds": [
+      "LI-2025-GLOBAL-2027"
+    ],
+    "sourceIds": []
+  },
+  {
+    "id": "Q-CONSUMPTION-B",
+    "concept": "CONSUMPTION",
+    "form": "B",
+    "question": "What happens to most of the water from a home shower?",
+    "options": [
+      "It evaporates",
+      "It returns to the sewer and is treated",
+      "It is used to grow crops",
+      "It is lost for good"
+    ],
+    "answer": 1,
+    "explanation": "Most household water is withdrawn and then returned through the sewer for treatment. That is a key difference from evaporated cooling water.",
+    "figureIds": [
+      "EPA-SHOWER"
+    ],
+    "sourceIds": []
+  },
+  {
+    "id": "Q-MEDIAN-AVERAGE-A",
+    "concept": "MEDIAN-AVERAGE",
+    "form": "A",
+    "question": "OpenAI reports a median of 0.002 mL of on-site water per query, but an average of 0.97 mL. Why is the average so much higher?",
+    "options": [
+      "The median is out of date",
+      "A small share of long, demanding jobs uses much more",
+      "The average includes training",
+      "Averages always double the median"
+    ],
+    "answer": 1,
+    "explanation": "A few very heavy jobs, such as coding agents, pull the average far above the typical (median) query.",
+    "figureIds": [
+      "OPENAI-2026-ONSITE-MEDIAN",
+      "OPENAI-2026-ONSITE-MEAN"
+    ],
+    "sourceIds": []
+  },
+  {
+    "id": "Q-MEDIAN-AVERAGE-B",
+    "concept": "MEDIAN-AVERAGE",
+    "form": "B",
+    "question": "You mostly ask short questions. Which published figure describes your prompts better?",
+    "options": [
+      "The average, because it includes everything",
+      "The median, because it describes a typical prompt",
+      "Neither; only training figures matter",
+      "The highest figure, to be safe"
+    ],
+    "answer": 1,
+    "explanation": "The median is the typical prompt. The average includes long, demanding jobs that short questions don't resemble.",
+    "figureIds": [
+      "OPENAI-2026-ONSITE-MEDIAN"
+    ],
+    "sourceIds": []
+  },
+  {
+    "id": "Q-POWER-PLANTS-A",
+    "concept": "POWER-PLANTS",
+    "form": "A",
+    "question": "For OpenAI's average query, which uses more water?",
+    "options": [
+      "Cooling at the data centre",
+      "Generating the electricity at power plants",
+      "They are exactly equal",
+      "Neither uses any water"
+    ],
+    "answer": 1,
+    "explanation": "OpenAI reports about 0.97 mL on-site but about 11 mL at power plants (US sites) for an average query.",
+    "figureIds": [
+      "OPENAI-2026-ONSITE-MEAN",
+      "OPENAI-2026-ELECWATER-MEAN"
+    ],
+    "sourceIds": []
+  },
+  {
+    "id": "Q-POWER-PLANTS-B",
+    "concept": "POWER-PLANTS",
+    "form": "B",
+    "question": "Why can AI use water far away from the data centre?",
+    "options": [
+      "Because chatbots are run on ships",
+      "Because the power plants that generate its electricity use water",
+      "Because users' phones need cooling",
+      "It can't; all its water is used on-site"
+    ],
+    "answer": 1,
+    "explanation": "Many power stations evaporate water for cooling, so electricity carries a water footprint wherever it is generated.",
+    "figureIds": [
+      "WRI-2020-EWIF-RANGE"
+    ],
+    "sourceIds": []
+  },
+  {
+    "id": "Q-LOCATION-A",
+    "concept": "LOCATION",
+    "form": "A",
+    "question": "One litre of water is consumed in a water-stressed region and one litre where water is plentiful. Which is more likely to harm local supplies?",
+    "options": [
+      "The water-stressed region",
+      "The region with plenty of water",
+      "Both exactly the same",
+      "Neither; a litre is too small to measure"
+    ],
+    "answer": 0,
+    "explanation": "The same volume puts more pressure on supplies where demand already comes close to the water available.",
+    "figureIds": [],
+    "sourceIds": [
+      "WRI-AQUEDUCT-2023"
+    ]
+  },
+  {
+    "id": "Q-LOCATION-B",
+    "concept": "LOCATION",
+    "form": "B",
+    "question": "Li et al. estimated the same GPT-3 request at about 7.1 mL in Ireland and 47.5 mL in Washington state. What does this show?",
+    "options": [
+      "Irish users write shorter prompts",
+      "Location changes AI's water footprint",
+      "One of the numbers must be wrong",
+      "Water use is the same everywhere"
+    ],
+    "answer": 1,
+    "explanation": "Climate, cooling technology and the local electricity mix all change how much water the same request needs.",
+    "figureIds": [
+      "LI-2025-GPT3-LOCATIONS"
+    ],
+    "sourceIds": []
+  },
+  {
+    "id": "Q-EFFICIENCY-A",
+    "concept": "EFFICIENCY",
+    "form": "A",
+    "question": "Which change is most likely to cut the energy used for a simple question?",
+    "options": [
+      "Asking it in capital letters",
+      "Using a standard model instead of a full-size reasoning model",
+      "Asking at night",
+      "Adding “please”"
+    ],
+    "answer": 1,
+    "explanation": "In Jegham et al.'s study, a full-size reasoning model (o3) used several times more energy for a short prompt than standard models from the same provider.",
+    "figureIds": [
+      "JEGHAM-2025-O3",
+      "JEGHAM-2025-GPT-4-1-NANO"
+    ],
+    "sourceIds": []
+  },
+  {
+    "id": "Q-EFFICIENCY-B",
+    "concept": "EFFICIENCY",
+    "form": "B",
+    "question": "In a controlled study, how did the energy to generate an image compare with generating text?",
+    "options": [
+      "About the same",
+      "About twice as much",
+      "About 60 times as much, on average",
+      "Less, because images have no words"
+    ],
+    "answer": 2,
+    "explanation": "Luccioni et al. measured 2.907 kWh per 1,000 image generations against 0.047 kWh per 1,000 text generations, about 60 times more.",
+    "figureIds": [
+      "LUCCIONI-2024-TEXT-GEN",
+      "LUCCIONI-2024-IMAGE-GEN"
+    ],
+    "sourceIds": []
+  },
+  {
+    "id": "Q-SCALE-A",
+    "concept": "SCALE",
+    "form": "A",
+    "question": "The claim that “every AI prompt uses a bottle of water” traces back to a 2023 study. What did that study actually estimate?",
+    "options": [
+      "One bottle per prompt",
+      "One bottle for roughly 10 to 50 responses",
+      "One bottle per day of use",
+      "One bottle per user per year"
+    ],
+    "answer": 1,
+    "explanation": "Li et al. estimated that GPT-3 consumed a 500 mL bottle for roughly 10 to 50 medium-length responses, about 10 to 50 mL each.",
+    "figureIds": [
+      "LI-2025-GPT3-BOTTLE"
+    ],
+    "sourceIds": []
+  },
+  {
+    "id": "Q-SCALE-B",
+    "concept": "SCALE",
+    "form": "B",
+    "question": "Google reports on-site water for a median Gemini text prompt. Which is it closest to?",
+    "options": [
+      "A few drops (under 1 mL)",
+      "A teaspoon (5 mL)",
+      "A glass (250 mL)",
+      "A bottle (500 mL)"
+    ],
+    "answer": 0,
+    "explanation": "Google reports 0.26 mL on-site for a median text prompt, a few drops. Wider boundaries give larger figures.",
+    "figureIds": [
+      "GOOGLE-2025-WATER-MEDIAN"
+    ],
+    "sourceIds": []
+  }
+]

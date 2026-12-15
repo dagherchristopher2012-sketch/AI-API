@@ -4,6 +4,7 @@
  */
 import { writeFileSync, mkdirSync } from "node:fs";
 import { loadDataset } from "../src/data/index";
+import { loadLearn } from "../src/data/learn";
 
 try {
   const ds = loadDataset();
@@ -12,6 +13,8 @@ try {
     "public/data/dataset.json",
     JSON.stringify({ licence: "Dataset compiled by the project; each source keeps its own licence and copyright.", ...ds }, null, 2) + "\n",
   );
+  const learn = loadLearn();
+  console.log(`Learn content: ${learn.lessons.length} lessons, ${learn.quiz.length} questions — valid.`);
   const secondary = ds.sources.filter((s) => s.verification === "secondary").map((s) => s.id);
   console.log(`Dataset ${ds.meta.version}: ${ds.sources.length} sources, ${ds.figures.length} figures, ${ds.myths.length} myths — valid.`);
   if (secondary.length) console.warn(`Note: secondary-only sources (not used in calculations): ${secondary.join(", ")}`);
