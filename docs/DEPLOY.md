@@ -8,7 +8,11 @@ Nothing here is deployed yet, and going public is the owner's decision.
 
 Create a repository (private is fine) and push this project to it.
 
-## 2. Static site on Cloudflare Pages (free)
+## 2. Static site on Cloudflare (free)
+
+Cloudflare's current dashboard deploys the site as a Worker with static assets, configured by `wrangler.jsonc` at the root: **Workers & Pages → Create application → From Git repository**, project name `ai-water-guide`, build command `npm run build`, deploy command `npx wrangler deploy`. The older Pages flow below also works.
+
+### Older Pages flow
 
 1. In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**, and pick the repository.
 2. Build settings:

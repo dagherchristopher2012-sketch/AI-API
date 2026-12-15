@@ -6,6 +6,8 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-11-15",
   "tsconfig": "tsconfig.json",
+  // Shared code in ../src imports zod; resolve it from this folder so the Worker builds on its own.
+  "alias": { "zod": "./node_modules/zod" },
   "observability": { "enabled": true },
   "send_metrics": false,
   "durable_objects": { "bindings": [{ "name": "GUARD", "class_name": "UsageGuard" }, { "name": "LEARN", "class_name": "LearnStats" }] },
@@ -14,7 +16,7 @@
     // Switch the AI off without redeploying code: set to "false".
     "AI_ENABLED": "true",
     // The site that may call this API (comma-separated). Add http://localhost:3000 for local work.
-    "ALLOWED_ORIGINS": "http://localhost:3000",
+    "ALLOWED_ORIGINS": "https://ai-water-guide.dagherchristopher2012.workers.dev,http://localhost:3000",
     // Spending controls. A claim check costs about US$0.002 with Claude Haiku 5.5 (see docs/AI.md).
     "DAILY_CHECK_CAP": "150",
     "PER_VISITOR_DAILY_CAP": "8",

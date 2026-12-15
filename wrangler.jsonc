@@ -1,0 +1,14 @@
+{
+  // The website: a static export in out/, served by Cloudflare (Workers Free plan, static assets).
+  // Build: npm run build   Deploy: npx wrangler deploy
+  // The optional API (AI claim checker, learning totals) is a separate Worker in worker/.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ai-water-guide",
+  "compatibility_date": "2026-11-15",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "send_metrics": false
+}
