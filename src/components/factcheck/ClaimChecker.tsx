@@ -11,8 +11,8 @@ import Link from "next/link";
 import { VerdictBadge } from "@/components/VerdictBadge";
 import type { VerdictT } from "@/data/schema";
 import { closestMyths, type MythSummary } from "@/lib/claim-match";
+import { API_URL as API } from "@/lib/api";
 
-const API = process.env.NEXT_PUBLIC_FACT_CHECK_API;
 const MAX = 400;
 
 interface FigureCard {
@@ -72,7 +72,7 @@ export function ClaimChecker({ myths }: { myths: MythSummary[] }) {
     }
     setBusy(true);
     try {
-      const res = await fetch(`${API.replace(/\/$/, "")}/api/fact-check`, {
+      const res = await fetch(`${API}/api/fact-check`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ claim: text }),

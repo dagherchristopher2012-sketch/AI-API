@@ -1,5 +1,5 @@
 {
-  // Cloudflare Worker for the AI claim checker. Deploy on the Workers Free plan: when its daily
+  // Cloudflare Worker for the AI claim checker and anonymous learning totals. Deploy on the Workers Free plan: when its daily
   // limits are reached, requests fail instead of being billed.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ai-water-guide-api",
@@ -7,8 +7,9 @@
   "compatibility_date": "2026-11-15",
   "tsconfig": "tsconfig.json",
   "observability": { "enabled": true },
-  "durable_objects": { "bindings": [{ "name": "GUARD", "class_name": "UsageGuard" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UsageGuard"] }],
+  "send_metrics": false,
+  "durable_objects": { "bindings": [{ "name": "GUARD", "class_name": "UsageGuard" }, { "name": "LEARN", "class_name": "LearnStats" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UsageGuard", "LearnStats"] }],
   "vars": {
     // Switch the AI off without redeploying code: set to "false".
     "AI_ENABLED": "true",

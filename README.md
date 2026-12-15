@@ -20,7 +20,7 @@ Every number on the site comes from a structured research dataset (`data/`), wit
 | Explore: water-stress map (WRI Aqueduct 4.0) and same-request, different-places simulator (Li et al., 18 locations) | Built |
 | Solutions hub: 16 solutions for four audiences, each labelled proven, emerging or theoretical | Built |
 | AI chat for the coach | Not planned: the rule-based coach covers the brief without per-request cost |
-| Anonymous aggregate learning measurement | Not built (needs the Stage 4 Worker) |
+| Anonymous aggregate learning measurement (opt-in, totals shown from 30 people) | Built; active once the Worker is deployed (no AI key needed) |
 
 Pages that are not built say so plainly; none of them shows placeholder data.
 
@@ -83,7 +83,7 @@ See `src/app/research/method/page.tsx` (the Method page) and `docs/DATA.md`.
 
 | Variable | Where | Purpose |
 |---|---|---|
-| `NEXT_PUBLIC_FACT_CHECK_API` | site build (optional) | Address of the claim-checker Worker. Public; not a secret. Without it the checker shows only already-checked claims. |
+| `NEXT_PUBLIC_API_URL` | site build (optional) | Address of the Worker. Public; not a secret. Without it the claim checker shows only already-checked claims and the shared learning results are hidden. |
 | `ANTHROPIC_API_KEY` | Worker secret (`wrangler secret put`) | Never in this repository, `.env` files or the browser. |
 | `AI_ENABLED`, `ALLOWED_ORIGINS`, `DAILY_CHECK_CAP`, `PER_VISITOR_DAILY_CAP`, `MAX_CLAIM_CHARS` | `worker/wrangler.jsonc` | Kill switch, CORS and spending limits. |
 
@@ -91,11 +91,11 @@ Full setup, costs and safeguards: `docs/AI.md`.
 
 ## Deployment
 
-Not deployed. The plan is Cloudflare's free static hosting plus one Worker for the AI features, set up only with the owner's approval.
+Not deployed yet. Step-by-step instructions for Cloudflare Pages (free) and the optional Worker: `docs/DEPLOY.md`. The full list of sources is in `docs/DATASETS.md`.
 
 ## Known limitations
 
-- Several sources could not be read from the build environment and are marked secondary: Sam Altman's 2025 blog post, the 2024 LBNL US data-centre report. The full OpenAI technical report was not read; the site relies on OpenAI's summary page.
+- The 2024 LBNL US data-centre report could not be read from the build environment (its host blocks automated access), so it is marked secondary and not used in calculations. The full OpenAI technical report was not read; the site relies on OpenAI's summary page.
 - Per-prompt figures describe chat prompts. Long agent sessions, image and video generation are not covered by the calculator.
 - Model comparisons rest on one modelled preprint (Jegham et al. 2025).
 - The quiz uses matched forms and random order, but a before-and-after design cannot rule out every bias, for example people being more careful the second time.

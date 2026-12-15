@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CircleCheck, CircleX, ArrowRight } from "lucide-react";
 import { assignFirstForm, conceptChanges, DONT_KNOW, optionOrder, otherForm, scoreOf, type Form } from "@/lib/quiz";
 import { ScrollRegion } from "@/components/ScrollRegion";
+import { API_URL } from "@/lib/api";
 
 export interface QuestionView {
   id: string;
@@ -30,6 +31,8 @@ interface Saved {
   skippedPre: boolean;
   pre: Record<string, number>;
   post: Record<string, number>;
+  /** True once this attempt's anonymous results were shared (so they are not counted twice). */
+  shared?: boolean;
 }
 const KEY = "aiwg.learn.v1";
 const STEPS: { stage: Stage; label: string }[] = [
@@ -171,6 +174,9 @@ export function LearnFlow({ questions, lessons }: { questions: QuestionView[]; l
             pre={s.skippedPre ? null : { items: preItems, answers: s.pre }}
             post={{ items: postItems, answers: s.post }}
             lessons={lessons}
+            firstForm={s.firstForm}
+            shared={!!s.shared}
+            onShared={() => update({ shared: true }, false)}
             onRestart={() => {
               const next = fresh();
               next.stage = "pre";
@@ -299,11 +305,17 @@ function Results({
   pre,
   post,
   lessons,
+  firstForm,
+  shared,
+  onShared,
   onRestart,
 }: {
   pre: { items: QuestionView[]; answers: Record<string, number> } | null;
   post: { items: QuestionView[]; answers: Record<string, number> };
   lessons: LessonView[];
+  firstForm: Form;
+  shared: boolean;
+  onShared: () => void;
   onRestart: () => void;
 }) {
   const n = post.items.length;
@@ -363,6 +375,8 @@ function Results({
         </ScrollRegion>
       )}
 
+      {changes && API_URL && <ShareResults firstForm={firstForm} changes={changes} shared={shared} onShared={onShared} />}
+
       <details className="mt-8">
         <summary className="inline-flex min-h-11 cursor-pointer items-center font-bold text-primary">Review every answer</summary>
         <ol className="mt-4 grid gap-4">
@@ -383,7 +397,9 @@ function Results({
         <Link href="/optimize/" className="btn btn-primary">Put it into practice</Link>
         <button type="button" className="btn btn-secondary" onClick={onRestart}>Start again</button>
       </div>
-      <p className="mt-4 text-[14px] text-ink-muted">Your answers are kept only in this browser. Starting again clears them.</p>
+      <p className="mt-4 text-[14px] text-ink-muted">
+        Your answers are kept only in this browser{API_URL ? " unless you choose to share them anonymously" : ""}. Starting again clears them.
+      </p>
     </div>
   );
 }
@@ -393,5 +409,58 @@ function Mark({ ok }: { ok: boolean }) {
     <span className="inline-flex items-center gap-1 text-[var(--verdict-supported)]"><CircleCheck size={18} aria-hidden /> <span className="text-ink">Right</span></span>
   ) : (
     <span className="inline-flex items-center gap-1 text-[var(--verdict-unsupported)]"><CircleX size={18} aria-hidden /> <span className="text-ink">Not yet</span></span>
+  );
+}
+
+/**
+ * Opt-in: adds this attempt's right/wrong per idea (before and after) to anonymous site-wide totals.
+ * Nothing identifies the person: no answers, no ID, no time; the server keeps only running counts.
+ */
+function ShareResults({
+  firstForm,
+  changes,
+  shared,
+  onShared,
+}: {
+  firstForm: Form;
+  changes: { concept: string; before: boolean; after: boolean }[];
+  shared: boolean;
+  onShared: () => void;
+}) {
+  const [state, setState] = useState<"idle" | "sending" | "error">("idle");
+  async function send() {
+    setState("sending");
+    try {
+      const res = await fetch(`${API_URL}/api/learn`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ firstForm, results: changes.map(({ concept, before, after }) => ({ concept, before, after })) }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      onShared();
+      setState("idle");
+    } catch {
+      setState("error");
+    }
+  }
+  return (
+    <div className="mt-8 rounded-lg border border-border bg-surface-alt p-5" aria-live="polite">
+      <h3 className="font-bold">Help us measure whether the lessons work</h3>
+      {shared ? (
+        <p className="mt-2">Thank you. Your anonymous results have been added to the totals.</p>
+      ) : (
+        <>
+          <p className="mt-2 text-[16px] text-ink-secondary">
+            Share only which ideas you got right before and after. No answers, name, account or device ID are sent, and the server keeps only running
+            totals. Totals are shown on this page once at least 30 people have shared.
+          </p>
+          <button type="button" className="btn btn-secondary mt-4" onClick={send} disabled={state === "sending"}>
+            {state === "sending" ? "Sharing…" : "Share my anonymous results"}
+          </button>
+          {state === "error" && <p role="alert" className="mt-3">That didn't work. Your results are still here; you can try again later.</p>}
+        </>
+      )}
+    </div>
   );
 }

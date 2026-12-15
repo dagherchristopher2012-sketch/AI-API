@@ -44,7 +44,7 @@ npm run deploy
 Build the site with the Worker's address:
 
 ```bash
-NEXT_PUBLIC_FACT_CHECK_API=https://ai-water-guide-api.<your-subdomain>.workers.dev npm run build
+NEXT_PUBLIC_API_URL=https://ai-water-guide-api.<your-subdomain>.workers.dev npm run build
 ```
 
 `NEXT_PUBLIC_` values are public by design. This one is only the Worker's address, never a key.

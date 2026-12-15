@@ -12,7 +12,8 @@
     "start": "npx serve out",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "check:links": "tsx scripts/check-links.ts"
+    "check:links": "tsx scripts/check-links.ts",
+    "postbuild": "tsx scripts/write-headers.ts"
   },
   "dependencies": {
     "lucide-react": "1.84.0",

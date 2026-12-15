@@ -1,5 +1,7 @@
 /**
- * AI Water Guide API: POST /api/fact-check with {"claim": "..."}.
+ * AI Water Guide API.
+ *   POST /api/fact-check {"claim": "..."}  AI claim check (Claude Haiku 5.5)
+ *   POST /api/learn, GET /api/learn       anonymous learning totals (no AI)
  * Order of checks: method, origin, size and shape → cache → kill switch → daily limits → model → grounding.
  * Every failure returns a JSON error the page can explain; the site's own content never depends on this.
  */
@@ -8,7 +10,10 @@ import { askModel, ground, GroundingError, MODEL, PROMPT_VERSION } from "./check
 import { DATASET_VERSION } from "./evidence";
 import { normaliseClaim } from "./claim";
 import type { UsageGuard } from "./guard";
+import { Submission } from "./learn";
+import type { LearnStats } from "./learn-do";
 export { UsageGuard } from "./guard";
+export { LearnStats } from "./learn-do";
 
 const MAX_BODY_BYTES = 2048;
 const CACHE_SECONDS = 30 * 24 * 3600;
@@ -18,7 +23,7 @@ type ErrorCode = "bad-request" | "too-long" | "forbidden-origin" | "disabled" | 
 function cors(origin: string | null, env: Env): Record<string, string> {
   const allowed = env.ALLOWED_ORIGINS.split(",").map((s) => s.trim());
   return origin && allowed.includes(origin)
-    ? { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400", Vary: "Origin" }
+    ? { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400", Vary: "Origin" }
     : {};
 }
 
@@ -35,6 +40,40 @@ async function sha256(text: string): Promise<string> {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/** Visitor key: a one-way hash of IP + day; the IP itself is never stored. */
+async function visitorKey(request: Request, day: string): Promise<string> {
+  return (await sha256(`${request.headers.get("CF-Connecting-IP") ?? "unknown"}|${day}`)).slice(0, 24);
+}
+function guardFor(env: Env, day: string) {
+  const ns = env.GUARD as unknown as DurableObjectNamespace<UsageGuard>;
+  return ns.get(ns.idFromName(day));
+}
+function learnStats(env: Env) {
+  const ns = env.LEARN as unknown as DurableObjectNamespace<LearnStats>;
+  return ns.get(ns.idFromName("all"));
+}
+
+/** Anonymous learning results: POST adds one person's before/after per idea; GET returns totals. */
+async function learn(request: Request, env: Env, h: Record<string, string>): Promise<Response> {
+  if (request.method === "GET") return json(await learnStats(env).read(), 200, { ...h, "Cache-Control": "public, max-age=300" });
+  if (request.method !== "POST") return fail("bad-request", 405, h);
+  if (!Object.keys(h).length) return fail("forbidden-origin", 403, h);
+  if (!request.headers.get("Content-Type")?.startsWith("application/json")) return fail("bad-request", 415, h);
+  const raw = await request.text();
+  if (raw.length > MAX_BODY_BYTES) return fail("too-long", 413, h);
+  let parsed;
+  try {
+    parsed = Submission.safeParse(JSON.parse(raw));
+  } catch {
+    return fail("bad-request", 400, h);
+  }
+  if (!parsed.success) return fail("bad-request", 400, h);
+  const day = new Date().toISOString().slice(0, 10);
+  if (!(await guardFor(env, day).takeLearn(await visitorKey(request, day), Number(env.PER_VISITOR_DAILY_CAP)))) return fail("visitor-cap", 429, h);
+  await learnStats(env).add(parsed.data);
+  return json({ ok: true }, 200, h);
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -42,6 +81,9 @@ export default {
     const h = cors(origin, env);
 
     if (url.pathname === "/api/health") return json({ ok: true, ai: env.AI_ENABLED === "true", model: MODEL, dataset: DATASET_VERSION }, 200, h);
+    if (request.method === "OPTIONS" && (url.pathname === "/api/fact-check" || url.pathname === "/api/learn"))
+      return new Response(null, { status: Object.keys(h).length ? 204 : 403, headers: h });
+    if (url.pathname === "/api/learn") return learn(request, env, h);
     if (url.pathname !== "/api/fact-check") return fail("bad-request", 404, h);
     if (request.method === "OPTIONS") return new Response(null, { status: Object.keys(h).length ? 204 : 403, headers: h });
     if (request.method !== "POST") return fail("bad-request", 405, h);
@@ -69,11 +111,9 @@ export default {
 
     if (env.AI_ENABLED !== "true" || !env.ANTHROPIC_API_KEY) return fail("disabled", 503, h);
 
-    // Visitor key: a one-way hash of IP + day; the IP itself is never stored.
     const day = new Date().toISOString().slice(0, 10);
-    const visitor = (await sha256(`${request.headers.get("CF-Connecting-IP") ?? "unknown"}|${day}`)).slice(0, 24);
-    const ns = env.GUARD as unknown as DurableObjectNamespace<UsageGuard>;
-    const guard = ns.get(ns.idFromName(day));
+    const guard = guardFor(env, day);
+    const visitor = await visitorKey(request, day);
     const decision = await guard.take(visitor, Number(env.DAILY_CHECK_CAP), Number(env.PER_VISITOR_DAILY_CAP));
     if (!decision.ok) return fail(decision.reason!, 429, h);
 

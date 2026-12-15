@@ -9,6 +9,13 @@
 
 ## Site
 
+### Stage 6: launch preparation
+
+- Learn: opt-in sharing of anonymous before/after results per idea; site-wide totals shown only once 30 people have shared (Worker endpoint, no AI).
+- 404 page, site icon, robots.txt, and security headers written at build time (`out/_headers`).
+- `docs/DEPLOY.md` (Cloudflare Pages, free) and `docs/DATASETS.md` (every source, ready to share).
+- `NEXT_PUBLIC_FACT_CHECK_API` renamed to `NEXT_PUBLIC_API_URL`, since the Worker now serves both features.
+
 ### Stage 4, increment 2: AI claim checker
 
 - Fact-Check: "Check your own claim" shows the closest already-checked claims instantly, with no AI.

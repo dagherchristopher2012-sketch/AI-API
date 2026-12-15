@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/PageIntro";
 import { LearnFlow, type LessonView, type QuestionView } from "@/components/learn/LearnFlow";
+import { CommunityResults } from "@/components/learn/CommunityResults";
 import { lessons, quiz } from "@/data/learn";
 import { getFigure } from "@/data";
 import { figureValueText } from "@/lib/format";
@@ -41,6 +42,7 @@ export default function Page() {
       <section className="container-page py-12">
         <LearnFlow questions={questions} lessons={lessonViews} />
       </section>
+      <CommunityResults titles={Object.fromEntries(lessons.map((l) => [l.concept, l.title]))} />
     </>
   );
 }
