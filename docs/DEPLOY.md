@@ -10,7 +10,7 @@ Create a repository (private is fine) and push this project to it.
 
 ## 2. Static site on Cloudflare (free)
 
-Cloudflare's current dashboard deploys the site as a Worker with static assets, configured by `wrangler.jsonc` at the root: **Workers & Pages → Create application → From Git repository**, project name `ai-water-guide`, build command `npm run build`, deploy command `npx wrangler deploy`. The older Pages flow below also works.
+Cloudflare's current dashboard deploys the site as a Worker with static assets, configured by `wrangler.jsonc` at the root: **Workers & Pages → Create application → From Git repository**, project name `ai-water-guide`, build command `npm run build`, deploy command `npx wrangler deploy`. The API Worker's public address is set in `.env.production` (committed; not a secret). If you rename either Worker, update that file and `ALLOWED_ORIGINS` in `worker/wrangler.jsonc`. The older Pages flow below also works.
 
 ### Older Pages flow
 

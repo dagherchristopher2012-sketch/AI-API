@@ -4,6 +4,12 @@
  */
 import { writeFileSync } from "node:fs";
 
+// Next reads .env.production itself; this script runs outside Next, so read it here too.
+import { existsSync, readFileSync } from "node:fs";
+if (!process.env.NEXT_PUBLIC_API_URL && existsSync(".env.production")) {
+  const m = readFileSync(".env.production", "utf8").match(/^NEXT_PUBLIC_API_URL=(.+)$/m);
+  if (m?.[1]) process.env.NEXT_PUBLIC_API_URL = m[1].trim();
+}
 const api = process.env.NEXT_PUBLIC_API_URL ? new URL(process.env.NEXT_PUBLIC_API_URL).origin : "";
 const csp = [
   "default-src 'self'",
