@@ -8,5 +8,6 @@ const config: NextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
   poweredByHeader: false,
+  typescript: { tsconfigPath: "tsconfig.build.json" },
 };
 export default config;

@@ -1,0 +1,6 @@
+{
+  // Used by `next build` only. Tests (some import the Worker, whose libraries live in worker/)
+  // are checked by `npm run typecheck` and vitest, not by the site build.
+  "extends": "./tsconfig.json",
+  "exclude": ["node_modules", "worker", "tests", "scripts", "out"]
+}
