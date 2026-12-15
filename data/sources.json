@@ -1,0 +1,528 @@
+[
+  {
+    "id": "GOOGLE-2025",
+    "title": "Measuring the environmental impact of delivering AI at Google scale",
+    "authors": [
+      "Cooper Elsworth",
+      "Keguo Huang",
+      "David Patterson",
+      "Ian Schneider",
+      "Robert Sedivy",
+      "Savannah Goodman",
+      "Ben Townsend",
+      "Parthasarathy Ranganathan",
+      "Jeff Dean",
+      "Amin Vahdat",
+      "Ben Gomes",
+      "James Manyika"
+    ],
+    "organisation": "Google",
+    "published": "2025-08-21",
+    "version": "arXiv 2508.15734 v1",
+    "url": "https://arxiv.org/abs/2508.15734",
+    "evidenceType": "company-report",
+    "independence": "company-reported",
+    "summary": "Google's measurement of the energy, emissions and water behind a median Gemini Apps text prompt in May 2025, counting active chips, host machines, idle capacity and data-centre overhead.",
+    "keyFindings": [
+      "A median Gemini Apps text prompt used 0.24 Wh of energy and consumed 0.26 mL of water (May 2025).",
+      "The water figure is on-site data-centre water: energy multiplied by Google's fleet-average consumptive water usage effectiveness of 1.15 L/kWh.",
+      "A narrower method that counts only active chips gives 0.10 Wh and 0.12 mL, showing how much the boundary matters.",
+      "Google reports a 33-fold fall in energy per median prompt between May 2024 and May 2025."
+    ],
+    "limitations": [
+      "A median, not an average: long or demanding prompts use more, and Google does not publish the average.",
+      "Water at power plants generating the electricity is not included, nor is manufacturing hardware.",
+      "Covers Gemini Apps text prompts only; not images, video, training or Google's other AI products.",
+      "Company-authored and, per Google's accompanying blog post, not verified by an independent third party.",
+      "Table 2 and the main text give slightly different numbers for the narrower method (0.12 vs 0.15 mL)."
+    ],
+    "topics": [
+      "per-prompt",
+      "methodology",
+      "data-centres"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "OPENAI-2026",
+    "title": "How much water and electricity does AI use?",
+    "authors": [
+      "OpenAI"
+    ],
+    "organisation": "OpenAI",
+    "published": "2026-12-09",
+    "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+    "evidenceType": "company-report",
+    "independence": "company-reported",
+    "summary": "OpenAI's estimate of electricity, on-site water and power-plant water per ChatGPT and Codex query in July 2026, reported as median, average and 90th percentile.",
+    "keyFindings": [
+      "Electricity per query: median 0.33 Wh, average 2.9 Wh.",
+      "Water consumed at the data centre per query: median 0.002 mL, average 0.97 mL, 90th percentile 1.0 mL.",
+      "Water consumed generating the electricity (US sites only): median 0.91 mL, average 11 mL.",
+      "The average is far above the median because a small share of long, demanding jobs (for example coding agents) use much more.",
+      "Between March and July 2026, average electricity per query fell 27% and average on-site water fell 49%."
+    ],
+    "limitations": [
+      "Covers just over a quarter of OpenAI's inference capacity, for a single month.",
+      "Power-plant water and emissions are for US sites only.",
+      "Excludes training, API traffic, building data centres and manufacturing chips.",
+      "OpenAI warns that the separate medians should not be added together.",
+      "The full technical report (WUE values, grid-water source) could not be read from our environment; we rely on the summary page."
+    ],
+    "topics": [
+      "per-prompt",
+      "data-centres",
+      "electricity",
+      "methodology"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "MISTRAL-2025",
+    "title": "Our contribution to a global environmental standard for AI",
+    "authors": [
+      "Mistral AI"
+    ],
+    "organisation": "Mistral AI",
+    "published": "2025-07-22",
+    "url": "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai/",
+    "evidenceType": "company-report",
+    "independence": "company-reported",
+    "review": "Lifecycle analysis carried out with Carbone 4 and the French agency ADEME; reviewed by the consultancies Resilio and Hubblo (not academic peer review).",
+    "summary": "A lifecycle analysis of Mistral's models covering training, inference and hardware manufacturing, including the marginal impact of one Le Chat response.",
+    "keyFindings": [
+      "One 400-token Le Chat response: 45 mL of water, 1.14 gCO2e and 0.16 mg Sb eq, excluding users' devices.",
+      "Mistral Large 2, as of January 2025 and after 18 months of use: 281,000 m³ of water consumed and 20.4 ktCO2e.",
+      "The boundary is a full lifecycle, including manufacturing servers, which is why it is much larger than on-site figures."
+    ],
+    "limitations": [
+      "The full report is not published, so the split between on-site, electricity and manufacturing water is unknown.",
+      "The post does not state which model answered the 400-token response.",
+      "The Large 2 figure mixes training with 18 months of use, despite being described as the footprint of training.",
+      "Company-reported; reviewed by consultancies, not audited or peer-reviewed."
+    ],
+    "topics": [
+      "per-prompt",
+      "training",
+      "methodology"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "LI-2025",
+    "title": "Making AI Less “Thirsty”: Uncovering and Addressing the Secret Water Footprint of AI Models",
+    "authors": [
+      "Pengfei Li",
+      "Jianyi Yang",
+      "Mohammad A. Islam",
+      "Shaolei Ren"
+    ],
+    "organisation": "UC Riverside; UT Arlington",
+    "published": "2025-03-26",
+    "version": "arXiv 2304.03271 v5 (first version April 2023)",
+    "url": "https://arxiv.org/abs/2304.03271",
+    "evidenceType": "preprint",
+    "independence": "independent",
+    "review": "The arXiv listing says the paper was accepted by Communications of the ACM; we have not checked the published version.",
+    "summary": "The first widely cited estimate of AI's water footprint, modelling on-site and power-plant water for GPT-3 training and inference across Microsoft data-centre locations.",
+    "keyFindings": [
+      "GPT-3 needs to consume a 500 mL bottle of water for roughly 10–50 medium-length responses, depending on when and where it runs.",
+      "At the US-average Microsoft data centre: 2.2 mL on-site plus 14.7 mL for electricity, 16.9 mL per request.",
+      "Across locations the total ranges from about 7.1 mL (Ireland) to 47.5 mL (Washington state) per request.",
+      "Training GPT-3 in US data centres could consume 5.4 million litres, 0.7 million of them on-site.",
+      "Distinguishes water withdrawal from consumption and argues consumption is the better measure of local impact."
+    ],
+    "limitations": [
+      "Models GPT-3 on 2020-era assumptions (0.004 kWh per request); today's models and hardware differ greatly.",
+      "Modelled from published efficiency figures, not measured from real operations.",
+      "Electricity water uses US-average and location-level grid factors that vary over time.",
+      "The often-quoted '500 mL per conversation' is a simplification of the 10–50 response range."
+    ],
+    "topics": [
+      "per-prompt",
+      "training",
+      "electricity",
+      "methodology"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "JEGHAM-2025",
+    "title": "How Hungry is AI? Benchmarking Energy, Water, and Carbon Footprint of LLM Inference",
+    "authors": [
+      "Nidhal Jegham",
+      "Marwan Abdelatti",
+      "Chan Young Koh",
+      "Lassad Elmoubarki",
+      "Abdeltawab Hendawi"
+    ],
+    "organisation": "University of Rhode Island; University of Tunis; Providence College",
+    "published": "2025-11-24",
+    "version": "arXiv 2505.09598 v6",
+    "url": "https://arxiv.org/abs/2505.09598",
+    "evidenceType": "preprint",
+    "independence": "independent",
+    "summary": "An independent benchmark that estimates energy, water and carbon per prompt for about 30 commercial models using one consistent method, from public API speed measurements and hardware assumptions.",
+    "keyFindings": [
+      "Uses the same method for every model, so models within the study can be compared with each other.",
+      "Short prompts (100 tokens in, 300 out): GPT-4.1 nano about 0.21 Wh, GPT-4o about 0.42 Wh, Claude 3.7 Sonnet about 0.95 Wh, o3 about 1.18 Wh.",
+      "Reasoning models and long prompts use several times more energy; the same model can differ greatly between hosts (DeepSeek-R1: 19.3 Wh on DeepSeek's servers vs 2.4 Wh on Azure for a short prompt)."
+    ],
+    "limitations": [
+      "A preprint, not yet peer-reviewed.",
+      "Modelled, not measured: energy is inferred from API latency, assumed hardware, utilisation and batch size.",
+      "Per-model water results are shown only as a chart, not a table, so we use its energy table.",
+      "Covers models available in 2025; newer models are not included."
+    ],
+    "topics": [
+      "per-prompt",
+      "methodology"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "LUCCIONI-2024",
+    "title": "Power Hungry Processing: Watts Driving the Cost of AI Deployment?",
+    "authors": [
+      "Alexandra Sasha Luccioni",
+      "Yacine Jernite",
+      "Emma Strubell"
+    ],
+    "organisation": "Hugging Face; Carnegie Mellon University",
+    "published": "2024-06",
+    "version": "ACM FAccT 2024 (arXiv 2311.16863 v3)",
+    "url": "https://arxiv.org/abs/2311.16863",
+    "evidenceType": "peer-reviewed",
+    "independence": "independent",
+    "summary": "Measured energy for 88 open models across ten tasks on the same hardware, showing that generating content, especially images, uses far more energy than classifying it.",
+    "keyFindings": [
+      "Mean energy per 1,000 inferences: text generation 0.047 kWh, image generation 2.9 kWh.",
+      "Generative tasks use far more energy than classification tasks; models differ by a factor of over 1,450 for the same number of inferences."
+    ],
+    "limitations": [
+      "Small open models on a single GPU without batching; production systems differ.",
+      "Measures energy only: no water, data-centre overhead or power-plant water."
+    ],
+    "topics": [
+      "per-prompt",
+      "methodology"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "WRI-2020-ELECTRICITY",
+    "title": "Guidance for Calculating Water Use Embedded in Purchased Electricity",
+    "authors": [
+      "Paul Reig",
+      "Tianyi Luo",
+      "Eric Christensen",
+      "Julie Sinistore"
+    ],
+    "organisation": "World Resources Institute; WSP",
+    "published": "2020-02-27",
+    "version": "Working paper, January 2020",
+    "url": "https://www.wri.org/research/guidance-calculating-water-use-embedded-purchased-electricity",
+    "evidenceType": "ngo-report",
+    "independence": "independent",
+    "licence": "CC BY 4.0",
+    "summary": "Grid-average water withdrawal and consumption factors for electricity generation in all US grid sub-regions and 47 countries.",
+    "keyFindings": [
+      "US national average: 0.83 US gal/kWh consumed (about 3.1 L/kWh) and 102 gal/kWh withdrawn.",
+      "Average across the 47 countries assessed, weighted by generation: 1.27 gal/kWh consumed (about 4.8 L/kWh).",
+      "Country averages range from 0.30 gal/kWh (Malta) to 4.91 gal/kWh (Brazil), largely because of hydropower reservoir evaporation."
+    ],
+    "limitations": [
+      "Modelled with life-cycle software and 2018 database values; grids have changed since.",
+      "Counts evaporation from hydropower reservoirs, which is debated and makes hydro-heavy grids look water-intensive.",
+      "The 'global' average covers only the 47 countries assessed, three-quarters of them high-income."
+    ],
+    "topics": [
+      "electricity",
+      "methodology"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "WRI-AQUEDUCT-2023",
+    "title": "Aqueduct 4.0: Updated decision-relevant global water risk indicators",
+    "authors": [
+      "Samantha Kuzma",
+      "Marc F. P. Bierkens",
+      "Shivani Lakshman",
+      "Tianyi Luo",
+      "Liz Saccoccia",
+      "Edwin H. Sutanudjaja",
+      "Rens Van Beek"
+    ],
+    "organisation": "World Resources Institute",
+    "published": "2023-08-16",
+    "url": "https://www.wri.org/research/aqueduct-40-updated-decision-relevant-global-water-risk-indicators",
+    "evidenceType": "ngo-report",
+    "independence": "independent",
+    "licence": "CC BY 4.0",
+    "summary": "Global maps of water risk. Baseline water stress is the ratio of total water withdrawals to available renewable water supply in each sub-basin.",
+    "keyFindings": [
+      "Baseline water stress categories: Low (<10%), Low–medium (10–20%), Medium–high (20–40%), High (40–80%), Extremely high (>80%), plus Arid and low water use.",
+      "Baseline values use hydrological data from 1979–2019."
+    ],
+    "limitations": [
+      "A regional indicator: it cannot say how one facility affects a particular community.",
+      "Annual averages hide seasonal stress; the data dictionary also provides monthly values.",
+      "We read the category definitions from WRI's public code repository; the technical note itself could not be downloaded from our environment."
+    ],
+    "topics": [
+      "water-stress"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "EPA-WATERSENSE-SHOWER",
+    "title": "Shower Better (WaterSense learning resource, EPA832-F-13-011)",
+    "authors": [
+      "US Environmental Protection Agency"
+    ],
+    "organisation": "US EPA WaterSense",
+    "published": "2013",
+    "url": "https://www.epa.gov/watersense/shower-better",
+    "evidenceType": "government-report",
+    "independence": "independent",
+    "summary": "WaterSense consumer guidance on shower length and water use in the United States.",
+    "keyFindings": [
+      "The average US shower lasts about eight minutes at 2.1 gallons per minute: more than 16 gallons (about 61 litres)."
+    ],
+    "limitations": [
+      "US averages; showers elsewhere differ.",
+      "Shower water mostly returns to the sewer and treatment, so it is withdrawal rather than consumption."
+    ],
+    "topics": [
+      "everyday-water"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "EPA-WATERSENSE-TOILETS",
+    "title": "Residential Toilets",
+    "authors": [
+      "US Environmental Protection Agency"
+    ],
+    "organisation": "US EPA WaterSense",
+    "published": "2026-05-29",
+    "url": "https://www.epa.gov/watersense/residential-toilets",
+    "evidenceType": "government-report",
+    "independence": "independent",
+    "summary": "WaterSense guidance on toilet flush volumes.",
+    "keyFindings": [
+      "WaterSense toilets use 1.28 gallons per flush or less; the US federal standard is 1.6 gallons; older toilets use as much as 6 gallons."
+    ],
+    "limitations": [
+      "US standards; flush volumes vary by country and toilet age.",
+      "Flushed water is withdrawn and mostly returned via treatment, not consumed."
+    ],
+    "topics": [
+      "everyday-water"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "ENERGYSTAR-WASHERS",
+    "title": "Clothes Washers",
+    "authors": [
+      "US EPA and Department of Energy (ENERGY STAR)"
+    ],
+    "organisation": "ENERGY STAR",
+    "published": "2018-02-05",
+    "version": "Specification effective 5 Feb 2018 (page undated)",
+    "url": "https://www.energystar.gov/products/clothes_washers",
+    "evidenceType": "programme-guidance",
+    "independence": "independent",
+    "summary": "ENERGY STAR guidance on water use by clothes washers.",
+    "keyFindings": [
+      "A full-sized ENERGY STAR washer uses 14 gallons (about 53 litres) per load; a standard machine uses 20 gallons."
+    ],
+    "limitations": [
+      "US full-size machines; smaller or front-loading machines elsewhere use less.",
+      "The page shows no 'last updated' date."
+    ],
+    "topics": [
+      "everyday-water"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "WFN-2010-CROPS",
+    "title": "The green, blue and grey water footprint of crops and derived crop products (Value of Water Research Report 47)",
+    "authors": [
+      "Mesfin M. Mekonnen",
+      "Arjen Y. Hoekstra"
+    ],
+    "organisation": "UNESCO-IHE / Water Footprint Network",
+    "published": "2010-12",
+    "url": "https://www.waterfootprint.org/resources/Report47-WaterFootprintCrops-Vol1.pdf",
+    "evidenceType": "ngo-report",
+    "independence": "independent",
+    "summary": "Global average water footprints of crops and crop products, split into green (rain), blue (surface and groundwater) and grey (pollution dilution) water, for 1996–2005.",
+    "keyFindings": [
+      "A cup of coffee (7 g roasted coffee): 130 litres. A cup of black tea (3 g): 27 litres.",
+      "Most of these footprints are green water (rain used by crops). Roasted coffee is about 0.7% blue water; wheat bread about 19%."
+    ],
+    "limitations": [
+      "Global averages for 1996–2005; footprints vary greatly by country and farm.",
+      "A full supply-chain footprint including rainfall, so it is not comparable with data-centre water consumption.",
+      "Product footprints were calculated with assumptions about processing yields."
+    ],
+    "topics": [
+      "everyday-water"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "WFN-2010-ANIMAL",
+    "title": "The green, blue and grey water footprint of farm animals and animal products (Value of Water Research Report 48)",
+    "authors": [
+      "Mesfin M. Mekonnen",
+      "Arjen Y. Hoekstra"
+    ],
+    "organisation": "UNESCO-IHE / Water Footprint Network",
+    "published": "2010-12",
+    "url": "https://www.waterfootprint.org/resources/Report-48-WaterFootprint-AnimalProducts-Vol1.pdf",
+    "evidenceType": "ngo-report",
+    "independence": "independent",
+    "summary": "Global average water footprints of animal products, split into green, blue and grey water.",
+    "keyFindings": [
+      "Beef: about 15,400 litres per kg, of which about 550 litres is blue water."
+    ],
+    "limitations": [
+      "Global averages for 1996–2005; grazing versus industrial systems differ widely.",
+      "A full supply-chain footprint dominated by rain-fed feed crops, not comparable with data-centre consumption."
+    ],
+    "topics": [
+      "everyday-water"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "WFN-2011-SOY",
+    "title": "The water footprint of soy milk and soy burger and equivalent animal products (Value of Water Research Report 49)",
+    "authors": [
+      "A. Ertug Ercin",
+      "Maite M. Aldaya",
+      "Arjen Y. Hoekstra"
+    ],
+    "organisation": "UNESCO-IHE / Water Footprint Network",
+    "published": "2011-02",
+    "url": "https://www.waterfootprint.org/resources/Report49-WaterFootprintSoy.pdf",
+    "evidenceType": "ngo-report",
+    "independence": "independent",
+    "summary": "Water footprints of soy products compared with animal equivalents, including a beef burger.",
+    "keyFindings": [
+      "A 150 g beef burger has a global average water footprint of 2,350 litres, including packaging."
+    ],
+    "limitations": [
+      "Global average; the green/blue split of the burger is shown only in a chart.",
+      "Not comparable with data-centre water consumption."
+    ],
+    "topics": [
+      "everyday-water"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "WFN-2005-COTTON",
+    "title": "The water footprint of cotton consumption (Value of Water Research Report 18)",
+    "authors": [
+      "Ashok K. Chapagain",
+      "Arjen Y. Hoekstra",
+      "Hubert H. G. Savenije",
+      "Resham Gautam"
+    ],
+    "organisation": "UNESCO-IHE",
+    "published": "2005-09",
+    "url": "https://www.waterfootprint.org/resources/Report18.pdf",
+    "evidenceType": "ngo-report",
+    "independence": "independent",
+    "summary": "The water footprint of cotton products from field to fabric.",
+    "keyFindings": [
+      "A 250 g cotton T-shirt: 2,720 litres, of which 1,230 litres is blue water (irrigation)."
+    ],
+    "limitations": [
+      "Based on 1997–2001 data; a later report (Report 47) gives a lower blue share for cotton fabric.",
+      "Not comparable with data-centre water consumption."
+    ],
+    "topics": [
+      "everyday-water"
+    ],
+    "lastVerified": "2026-12-15",
+    "verification": "primary"
+  },
+  {
+    "id": "ALTMAN-2025",
+    "title": "The Gentle Singularity",
+    "authors": [
+      "Sam Altman"
+    ],
+    "published": "2025-06",
+    "url": "https://blog.samaltman.com/the-gentle-singularity",
+    "evidenceType": "company-report",
+    "independence": "company-reported",
+    "verification": "secondary",
+    "summary": "A blog post by OpenAI's chief executive stating figures for an average ChatGPT query.",
+    "keyFindings": [
+      "As quoted by Google's 2025 paper: about 0.34 Wh and 0.000085 gallons (about 0.3 mL) of water per average query."
+    ],
+    "limitations": [
+      "No method, date range or boundary is given.",
+      "We could not read the original post from our environment; superseded by OpenAI's December 2026 disclosure."
+    ],
+    "topics": [
+      "per-prompt"
+    ],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "LBNL-2024",
+    "title": "2024 United States Data Center Energy Usage Report",
+    "authors": [
+      "Arman Shehabi",
+      "Sarah J. Smith",
+      "Alex Hubbard",
+      "Alex Newkirk",
+      "Nuoa Lei",
+      "Md Abu Bakar Siddik",
+      "Billie Holecek",
+      "Jonathan Koomey",
+      "Eric Masanet",
+      "Dale Sartor"
+    ],
+    "organisation": "Lawrence Berkeley National Laboratory",
+    "published": "2024-12",
+    "url": "https://eta-publications.lbl.gov/publications/2024-united-states-data-center-energy",
+    "evidenceType": "government-report",
+    "independence": "independent",
+    "verification": "secondary",
+    "summary": "The US government-funded estimate of data-centre electricity and water use, including projections to 2028.",
+    "keyFindings": [
+      "As cited by Li et al. (2025): US data-centre on-site water consumption in 2028 could reach about 150–280 billion litres, double to quadruple the 2023 level."
+    ],
+    "limitations": [
+      "We could not read the report from our environment; figures here are second-hand and are not used in any calculation until verified."
+    ],
+    "topics": [
+      "data-centres"
+    ],
+    "lastVerified": "2026-12-15"
+  }
+]

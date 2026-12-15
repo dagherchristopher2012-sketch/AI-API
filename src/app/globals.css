@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* Map design tokens to Tailwind utilities (bg-surface, text-ink, border-border …). */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-tint: var(--surface-tint);
+  --color-surface-raised: var(--surface-raised);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-focus: var(--focus);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-tint: var(--accent-tint);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-context: var(--chart-context);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-band: var(--chart-band);
+  --color-chart-nodata: var(--chart-nodata);
+  --color-boundary-1: var(--boundary-1);
+  --color-boundary-2: var(--boundary-2);
+  --color-boundary-3: var(--boundary-3);
+  --color-stress-1: var(--stress-1);
+  --color-stress-2: var(--stress-2);
+  --color-stress-3: var(--stress-3);
+  --color-stress-4: var(--stress-4);
+  --color-stress-5: var(--stress-5);
+  --color-verdict-supported: var(--verdict-supported);
+  --color-verdict-supported-bg: var(--verdict-supported-bg);
+  --color-verdict-partial: var(--verdict-partial);
+  --color-verdict-partial-bg: var(--verdict-partial-bg);
+  --color-verdict-misleading: var(--verdict-misleading);
+  --color-verdict-misleading-bg: var(--verdict-misleading-bg);
+  --color-verdict-unsupported: var(--verdict-unsupported);
+  --color-verdict-unsupported-bg: var(--verdict-unsupported-bg);
+  --color-verdict-insufficient: var(--verdict-insufficient);
+  --color-verdict-insufficient-bg: var(--verdict-insufficient-bg);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --shadow-pop: var(--shadow-pop);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); color: var(--ink); text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { color: var(--primary); text-underline-offset: 3px; }
+  a:hover { color: var(--primary-hover); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--surface-tint); color: var(--ink); }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .container-page { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 16px; }
+  @media (min-width: 768px) { .container-page { padding-inline: 32px; } }
+  .measure { max-width: 68ch; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: .06em;
+    text-transform: uppercase; line-height: 1; padding: 6px 8px;
+    border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    color: var(--ink-secondary); background: var(--surface); white-space: nowrap;
+  }
+  a.chip { color: var(--primary); border-color: var(--border); text-decoration: none; }
+  a.chip:hover { text-decoration: underline; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 0 20px; border-radius: var(--radius-md);
+    font-weight: 700; font-size: 18px; line-height: 1.2; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer;
+    transition: background-color var(--duration-fast), border-color var(--duration-fast);
+  }
+  .btn-primary { background: var(--primary); color: var(--on-primary); }
+  .btn-primary:hover { background: var(--primary-hover); color: var(--on-primary); }
+  .btn-secondary { background: var(--surface); color: var(--primary); border-color: var(--border-strong); }
+  .btn-secondary:hover { background: var(--surface-tint); }
+  .sr-only-focusable:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; }
+}
