@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
 import { VerdictBadge } from "@/components/VerdictBadge";
 import { MythList, type MythView } from "@/components/myths/MythList";
+import { ClaimChecker } from "@/components/factcheck/ClaimChecker";
 import { getFigure, getSource, myths } from "@/data";
 import type { VerdictT } from "@/data/schema";
 import { figureValueText } from "@/lib/format";
@@ -72,14 +73,16 @@ export default function Page() {
         <h2 id="claims-h" className="heading-2 mb-6">Claims we have checked</h2>
         <MythList myths={toView()} />
       </section>
-      <section className="border-t border-border bg-surface-alt">
+      <section id="check" className="scroll-mt-20 border-t border-border bg-surface-alt" aria-labelledby="check-h">
         <div className="container-page py-12">
-          <p className="label-mono text-ink-muted">Coming in Stage 4 · not built yet</p>
-          <h2 className="heading-3 mt-2">Check your own claim</h2>
+          <h2 id="check-h" className="heading-2">Check your own claim</h2>
           <p className="measure mt-3 text-ink-secondary">
-            A claim checker that answers only from this research library, cites every source, and says “insufficient evidence” rather than guessing. Until
-            then, the claims above cover the figures most often quoted.
+            We first show the closest claims we have already checked. If the AI checker is on, it then assesses your claim using only our research
+            library, cites its sources, and says “insufficient evidence” rather than guessing.
           </p>
+          <div className="mt-6">
+            <ClaimChecker myths={myths.map((m) => ({ id: m.id, claim: m.claim, verdict: m.verdict, short: m.short }))} />
+          </div>
         </div>
       </section>
     </>

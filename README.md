@@ -14,12 +14,12 @@ Every number on the site comes from a structured research dataset (`data/`), wit
 | Calculate: footprint calculator, provider/study comparison, within-study model comparison, everyday water comparisons | Built |
 | Optimize: habit simulator and rule-based coach | Built |
 | Fact-Check: Myth vs Reality Centre (10 claims) | Built |
-| Fact-Check: AI claim checker (Claude Haiku, grounded in the dataset) | Not built (Stage 4) |
+| Fact-Check: AI claim checker (Claude Haiku 5.5, grounded in the dataset) | Built and tested against a mock API; switched on once the Worker is deployed with a key (see `docs/AI.md`) |
 | Learn: lessons with paired, counterbalanced quizzes | Built |
 | Research: library, method page, open dataset download | Built |
 | Explore: water-stress map (WRI Aqueduct 4.0) and same-request, different-places simulator (Li et al., 18 locations) | Built |
 | Solutions hub: 16 solutions for four audiences, each labelled proven, emerging or theoretical | Built |
-| Optional AI chat for the coach | Not built (Stage 4) |
+| AI chat for the coach | Not planned: the rule-based coach covers the brief without per-request cost |
 | Anonymous aggregate learning measurement | Not built (needs the Stage 4 Worker) |
 
 Pages that are not built say so plainly; none of them shows placeholder data.
@@ -61,6 +61,7 @@ data/                 research dataset, myths, lessons, quiz, solutions, water s
 docs/                 DATA.md (dataset maintenance), CHANGELOG.md
 scripts/              dataset validation, link checker, map outline builder (scripts/geo)
 public/data/geo/      precomputed world outline (Natural Earth, Equal Earth projection)
+worker/               Cloudflare Worker for the AI claim checker (see docs/AI.md)
 src/app/              pages (one folder per route)
 src/components/       UI, charts, calculator, optimizer, myths, learn, explore
 src/data/             schema, loaders, calculator and optimizer configuration
@@ -80,7 +81,13 @@ See `src/app/research/method/page.tsx` (the Method page) and `docs/DATA.md`.
 
 ## Environment variables
 
-None are needed for the current site. Stage 4 adds a Cloudflare Worker for the AI features, which will need an Anthropic API key stored as a Worker secret. It will never go in this repository or in the browser.
+| Variable | Where | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_FACT_CHECK_API` | site build (optional) | Address of the claim-checker Worker. Public; not a secret. Without it the checker shows only already-checked claims. |
+| `ANTHROPIC_API_KEY` | Worker secret (`wrangler secret put`) | Never in this repository, `.env` files or the browser. |
+| `AI_ENABLED`, `ALLOWED_ORIGINS`, `DAILY_CHECK_CAP`, `PER_VISITOR_DAILY_CAP`, `MAX_CLAIM_CHARS` | `worker/wrangler.jsonc` | Kill switch, CORS and spending limits. |
+
+Full setup, costs and safeguards: `docs/AI.md`.
 
 ## Deployment
 

@@ -9,6 +9,14 @@
 
 ## Site
 
+### Stage 4, increment 2: AI claim checker
+
+- Fact-Check: "Check your own claim" shows the closest already-checked claims instantly, with no AI.
+- Cloudflare Worker calling Claude Haiku 5.5 with the dataset as a cached system prompt and structured JSON output.
+- The server removes unknown citations, drops uncited facts and rejects answers with numbers not in the evidence.
+- Controls: daily and per-visitor caps (Durable Object), 30-day answer cache, kill switch, CORS, token and length limits, timeout.
+- Tested end to end against a mock API; no live calls yet.
+
 ### Stage 5, testing
 
 - Accessibility: axe-core (WCAG 2.2 AA + best practice) on every page, light and dark, desktop and phone: 0 violations after fixes. Links are now underlined; scrollable tables are focusable, labelled regions.

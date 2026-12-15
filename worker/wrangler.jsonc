@@ -1,0 +1,23 @@
+{
+  // Cloudflare Worker for the AI claim checker. Deploy on the Workers Free plan: when its daily
+  // limits are reached, requests fail instead of being billed.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ai-water-guide-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-15",
+  "tsconfig": "tsconfig.json",
+  "observability": { "enabled": true },
+  "durable_objects": { "bindings": [{ "name": "GUARD", "class_name": "UsageGuard" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UsageGuard"] }],
+  "vars": {
+    // Switch the AI off without redeploying code: set to "false".
+    "AI_ENABLED": "true",
+    // The site that may call this API (comma-separated). Add http://localhost:3000 for local work.
+    "ALLOWED_ORIGINS": "http://localhost:3000",
+    // Spending controls. A claim check costs about US$0.002 with Claude Haiku 5.5 (see docs/AI.md).
+    "DAILY_CHECK_CAP": "150",
+    "PER_VISITOR_DAILY_CAP": "8",
+    "MAX_CLAIM_CHARS": "400"
+  }
+  // Secret, never in this file: ANTHROPIC_API_KEY (set with `npx wrangler secret put ANTHROPIC_API_KEY`).
+}

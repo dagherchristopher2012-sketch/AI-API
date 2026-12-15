@@ -41,6 +41,5 @@
   ],
   "exclude": [
     "node_modules",
-    "out"
-  ]
+    "out", "worker"]
 }
