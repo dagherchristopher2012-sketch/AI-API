@@ -11,6 +11,10 @@ The research dataset in `data/` is the single source of truth for every number o
 | `data/myths.json` | Myth vs Reality entries, each citing figures or sources by ID. |
 | `data/lessons.json` | Learn section lessons, one per concept, optionally citing a key figure. |
 | `data/quiz.json` | Paired quiz questions: exactly one in form A and one in form B per concept. |
+| `data/solutions.json` | Solutions hub entries: audience, status (proven / emerging / theoretical) with the reason, actions, trade-offs, and evidence as a verbatim source quote or a figure ID. |
+| `data/water-stress.json` | WRI Aqueduct 4.0 baseline water stress category (0–4, or null for no data) for each country and for the US states in `locations.json`. |
+| `data/locations.json` | Li et al. Table 1: water per GPT-3 request at 18 Microsoft data-centre locations, split on-site / off-site, with the verbatim row. |
+| `public/data/geo/world-110m.json` | Map outline: Natural Earth 1:110m countries, projected to Equal Earth. Regenerate with `python3 scripts/geo/build_world_paths.py <ne_110m_admin_0_countries.geojson>`. |
 | `data/meta.json` | Dataset version, last update and next review date. |
 
 How figures become estimates is code, not data, so that it can be type-checked and tested:
@@ -26,7 +30,9 @@ The schema is defined in `src/data/schema.ts`. `npm run validate:data` runs befo
 - a figure has neither a value nor a range;
 - an ID is duplicated;
 - anything cites a source or figure that does not exist;
-- a quiz concept lacks its lesson or its form A / form B question.
+- a quiz concept lacks its lesson or its form A / form B question;
+- a solution cites a missing source or figure;
+- a location names an unknown water-stress region, or its on-site and off-site water do not add up to its total.
 
 ## Rules
 
@@ -58,6 +64,7 @@ AI water disclosures change quickly. Every quarter (the next date is in `data/me
 1. Run `npm run check:links` and fix any link that has moved.
 2. Re-read each company source for revisions, and search for new disclosures from the main providers.
 3. Update `lastVerified`, `updated` and `nextReviewDue`.
+4. Check whether WRI has released a newer Aqueduct version. The country categories come from the "baseline, annual, total demand" rows of WRI's country rankings file; keep the category, not the raw score, and never mix versions on one map.
 
 ## Writing myths, lessons and quiz questions
 

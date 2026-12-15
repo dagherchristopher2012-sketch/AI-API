@@ -177,3 +177,59 @@ export const LessonSchema = z.object({
 
 export type QuizItem = z.infer<typeof QuizItemSchema>;
 export type Lesson = z.infer<typeof LessonSchema>;
+
+/** Solutions hub. Status says how far the evidence goes, not how good the idea is. */
+export const SolutionSchema = z.object({
+  id,
+  audience: z.enum(["individuals", "schools", "businesses", "ai-companies"]),
+  title: z.string().min(5),
+  summary: z.string().min(20),
+  actions: z.array(z.string().min(5)).min(1),
+  status: z.enum(["proven", "emerging", "theoretical"]),
+  statusReason: z.string().min(10),
+  evidence: z.array(
+    z.union([
+      z.object({ sourceId: id, quote: z.string().min(10), location: z.string(), note: z.string().optional() }),
+      z.object({ figureId: id, note: z.string() }),
+    ]),
+  ),
+  tradeoffs: z.array(z.string()).default([]),
+  link: z.object({ href: z.string().startsWith("/"), label: z.string() }).optional(),
+  lastVerified: isoDate,
+});
+
+/** WRI Aqueduct baseline water stress, by country and (for the locations we show) by US state. */
+const StressCat = z.number().int().min(0).max(4);
+export const WaterStressSchema = z.object({
+  sourceId: id,
+  file: z.string(),
+  indicator: z.string(),
+  categories: z.array(z.object({ cat: StressCat, label: z.string(), range: z.string() })).length(5),
+  countries: z.array(z.object({ iso3: z.string().regex(/^[A-Z]{3}$/), name: z.string(), cat: StressCat.nullable() })),
+  regions: z.array(z.object({ id: z.string(), name: z.string(), country: z.string(), cat: StressCat })),
+});
+
+/** Li et al. Table 1: water intensity at Microsoft data-centre locations (2023). */
+export const LocationsSchema = z.object({
+  sourceId: id,
+  location: z.string(),
+  note: z.string(),
+  locations: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      kind: z.enum(["average", "us-state", "country"]),
+      stressRef: z.string().optional(),
+      underConstruction: z.boolean(),
+      pue: z.number().min(1),
+      wueOnSite: z.number().min(0),
+      ewif: z.number().min(0),
+      perRequestMl: z.object({ onSite: z.number(), offSite: z.number(), total: z.number() }),
+      quote: z.string(),
+    }),
+  ),
+});
+
+export type Solution = z.infer<typeof SolutionSchema>;
+export type WaterStress = z.infer<typeof WaterStressSchema>;
+export type Locations = z.infer<typeof LocationsSchema>;

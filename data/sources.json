@@ -267,15 +267,18 @@
     "evidenceType": "ngo-report",
     "independence": "independent",
     "licence": "CC BY 4.0",
-    "summary": "Global maps of water risk. Baseline water stress is the ratio of total water withdrawals to available renewable water supply in each sub-basin.",
+    "summary": "Global maps of water risk. Baseline water stress measures the ratio of total water demand (domestic, industrial, irrigation and livestock) to available renewable surface and groundwater supplies in each sub-basin; higher values mean more competition among users. Country and state values are demand-weighted averages of sub-basins.",
     "keyFindings": [
       "Baseline water stress categories: Low (<10%), Low–medium (10–20%), Medium–high (20–40%), High (40–80%), Extremely high (>80%), plus Arid and low water use.",
-      "Baseline values use hydrological data from 1979–2019."
+      "Baseline values use hydrological data from 1979–2019.",
+      "Raw stress values are capped between 0 and 1; annual values weight each month by its demand."
     ],
     "limitations": [
-      "A regional indicator: it cannot say how one facility affects a particular community.",
-      "Annual averages hide seasonal stress; the data dictionary also provides monthly values.",
-      "We read the category definitions from WRI's public code repository; the technical note itself could not be downloaded from our environment."
+      "WRI: “Although the underlying models have been validated, the results are not. Water stress remains subjective and cannot be measured directly.”",
+      "WRI: the indicator “does not explicitly take into account environmental flow requirements, water quality, or access to water”, and “the indicators have limited added value on a local scale.”",
+      "Country and state values average many sub-basins; a particular site can be in a more or less stressed basin than its country or state.",
+      "Annual values hide seasonal stress; Aqueduct also provides monthly values.",
+      "We use the country and province rankings file (Aqueduct40_rankings_download_Y2023M07D05), baseline water stress weighted by total demand."
     ],
     "topics": [
       "water-stress"

@@ -5,6 +5,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { loadDataset } from "../src/data/index";
 import { loadLearn } from "../src/data/learn";
+import { loadExplore } from "../src/data/explore";
 
 try {
   const ds = loadDataset();
@@ -15,6 +16,8 @@ try {
   );
   const learn = loadLearn();
   console.log(`Learn content: ${learn.lessons.length} lessons, ${learn.quiz.length} questions — valid.`);
+  const ex = loadExplore();
+  console.log(`Explore/Solutions: ${ex.solutions.length} solutions, ${ex.waterStress.countries.length} countries, ${ex.locations.locations.length} locations — valid.`);
   const secondary = ds.sources.filter((s) => s.verification === "secondary").map((s) => s.id);
   console.log(`Dataset ${ds.meta.version}: ${ds.sources.length} sources, ${ds.figures.length} figures, ${ds.myths.length} myths — valid.`);
   if (secondary.length) console.warn(`Note: secondary-only sources (not used in calculations): ${secondary.join(", ")}`);

@@ -4,8 +4,16 @@
 
 - First release: 17 sources, 51 figures, 10 myth checks, 7 lessons, 14 quiz questions.
 - Added a `qualifier` field so a figure the source gives as a bound ("over 200 mL") is shown as one.
+- Added `solutions.json` (16 solutions), `water-stress.json` (WRI Aqueduct 4.0 baseline water stress for 189 countries and 8 US states) and `locations.json` (Li et al. Table 1, 18 data-centre locations).
+- Corrected the WRI Aqueduct source against its technical note: baseline water stress compares total water *demand* (not withdrawals) with renewable supply. Added WRI's own caveats: the results are not validated, and the indicator has limited value at a local scale.
 
 ## Site
+
+### Stage 4, increment 1
+
+- Explore: world water-stress map (lazy-loaded, with country finder, table view and a "limits of this map" note). No data-centre sites are marked, so no request is tied to a place.
+- Explore: chart of water per request at 18 locations, split into on-site and power-plant water, beside each site's water stress; and a "same work, two places" simulator, labelled as an illustrative scenario.
+- Solutions hub: individuals, schools, businesses and AI companies. Each solution gives its status, the reason for it, trade-offs and verbatim evidence.
 
 ### Stage 3, increment 2
 

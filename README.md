@@ -17,8 +17,8 @@ Every number on the site comes from a structured research dataset (`data/`), wit
 | Fact-Check: AI claim checker (Claude Haiku, grounded in the dataset) | Not built (Stage 4) |
 | Learn: lessons with paired, counterbalanced quizzes | Built |
 | Research: library, method page, open dataset download | Built |
-| Explore: water-stress map and scarcity simulator | Not built (Stage 4) |
-| Solutions hub | Not built (Stage 4) |
+| Explore: water-stress map (WRI Aqueduct 4.0) and same-request, different-places simulator (Li et al., 18 locations) | Built |
+| Solutions hub: 16 solutions for four audiences, each labelled proven, emerging or theoretical | Built |
 | Optional AI chat for the coach | Not built (Stage 4) |
 | Anonymous aggregate learning measurement | Not built (needs the Stage 4 Worker) |
 
@@ -42,7 +42,7 @@ Then open http://localhost:3000.
 |---|---|
 | `npm run dev` | Development server |
 | `npm run build` | Validates the dataset, then builds a static site into `out/` |
-| `npm test` | Unit tests (calculator, optimizer, coach, quiz engine, formatting) |
+| `npm test` | Unit tests (calculator, optimizer, coach, quiz engine, formatting, Explore data) |
 | `npm run typecheck` | TypeScript check |
 | `npm run validate:data` | Validates `data/` and writes `public/data/dataset.json` |
 | `npm run check:links` | Checks every source URL (needs network access) |
@@ -57,11 +57,12 @@ Then open http://localhost:3000.
 - **Local storage only:** the calculator remembers your answers for the optimizer, and the quiz remembers your progress. Nothing is sent anywhere.
 
 ```
-data/                 research dataset, myths, lessons, quiz (JSON)
+data/                 research dataset, myths, lessons, quiz, solutions, water stress, locations (JSON)
 docs/                 DATA.md (dataset maintenance), CHANGELOG.md
-scripts/              dataset validation, link checker
+scripts/              dataset validation, link checker, map outline builder (scripts/geo)
+public/data/geo/      precomputed world outline (Natural Earth, Equal Earth projection)
 src/app/              pages (one folder per route)
-src/components/       UI, charts, calculator, optimizer, myths, learn
+src/components/       UI, charts, calculator, optimizer, myths, learn, explore
 src/data/             schema, loaders, calculator and optimizer configuration
 src/lib/              pure logic: calc, optimize, coach, quiz, format
 tests/                Vitest unit tests

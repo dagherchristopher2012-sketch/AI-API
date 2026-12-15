@@ -1,0 +1,418 @@
+[
+  {
+    "id": "IND-FEWER-PROMPTS",
+    "audience": "individuals",
+    "title": "Cut the prompts you don't need",
+    "summary": "Regenerating, re-asking for answers you already had, and sending several half-formed prompts all add requests without adding value.",
+    "actions": [
+      "Refine a prompt instead of regenerating it.",
+      "Save useful answers so you don't ask again.",
+      "Put related questions into one well-formed prompt."
+    ],
+    "status": "proven",
+    "statusReason": "Fewer requests means less computing. How much you save is our estimate, shown in the optimizer.",
+    "evidence": [
+      {
+        "sourceId": "MISTRAL-2025",
+        "quote": "grouping queries to limit unnecessary computing",
+        "location": "A path toward a global environmental standard for AI",
+        "note": "Listed among user-side efficiency practices."
+      }
+    ],
+    "tradeoffs": [],
+    "lastVerified": "2026-12-15",
+    "link": {
+      "href": "/optimize/",
+      "label": "Estimate your saving"
+    }
+  },
+  {
+    "id": "IND-RIGHT-SIZE",
+    "audience": "individuals",
+    "title": "Use the smallest model that does the job well",
+    "summary": "Bigger and reasoning models use more energy per answer. For quick questions, rewording and simple lookups, a standard model is usually enough.",
+    "actions": [
+      "Start with the default or a smaller model.",
+      "Switch to a reasoning model when a task genuinely needs it."
+    ],
+    "status": "proven",
+    "statusReason": "Measured or modelled by several studies with different methods, all pointing the same way.",
+    "evidence": [
+      {
+        "sourceId": "MISTRAL-2025",
+        "quote": "a model 10 times bigger will generate impacts one order of magnitude larger than a smaller model for the same amount of generated tokens",
+        "location": "The first comprehensive lifecycle analysis"
+      },
+      {
+        "figureId": "JEGHAM-2025-O3",
+        "note": "A full-size reasoning model, short prompt (modelled)."
+      },
+      {
+        "figureId": "JEGHAM-2025-GPT-4-1-NANO",
+        "note": "A small standard model from the same provider (modelled)."
+      }
+    ],
+    "tradeoffs": [
+      "A model that is too small can need more attempts, which cancels the saving."
+    ],
+    "lastVerified": "2026-12-15",
+    "link": {
+      "href": "/optimize/",
+      "label": "Try it in the optimizer"
+    }
+  },
+  {
+    "id": "IND-IMAGES",
+    "audience": "individuals",
+    "title": "Make fewer image variations",
+    "summary": "Generating an image used far more energy than generating text in a controlled study.",
+    "actions": [
+      "Describe what you want carefully before generating.",
+      "Refine one result instead of generating many batches."
+    ],
+    "status": "proven",
+    "statusReason": "Measured on real hardware in a peer-reviewed study (open models, 2023).",
+    "evidence": [
+      {
+        "figureId": "LUCCIONI-2024-TEXT-GEN",
+        "note": "Text generation, energy per 1,000 requests."
+      },
+      {
+        "figureId": "LUCCIONI-2024-IMAGE-GEN",
+        "note": "Image generation, energy per 1,000 requests."
+      }
+    ],
+    "tradeoffs": [],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "IND-CONCISE",
+    "audience": "individuals",
+    "title": "Ask for shorter answers when you don't need detail",
+    "summary": "Writing more text takes more computation, so asking for a concise answer should help when that is all you need.",
+    "actions": [
+      "Add “in three sentences” or “just the code” to a prompt."
+    ],
+    "status": "theoretical",
+    "statusReason": "The mechanism is clear, but we have found no published measurement of the water saved.",
+    "evidence": [],
+    "tradeoffs": [],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "SCH-AI-LITERACY",
+    "audience": "schools",
+    "title": "Teach AI literacy, including its environmental side",
+    "summary": "Knowing how AI works, when it helps and what it costs helps students use it well and judge claims about it.",
+    "actions": [
+      "Use the Learn lessons and matched quizzes in class.",
+      "When a statistic comes up, ask: which water, which prompts, which year, which place?",
+      "Check popular claims together in the Myth Centre."
+    ],
+    "status": "theoretical",
+    "statusReason": "Recommended in an AI company's lifecycle study; its effect on footprints has not been measured.",
+    "evidence": [
+      {
+        "sourceId": "MISTRAL-2025",
+        "quote": "developing AI literacy to help people use GenAI in the most optimal way",
+        "location": "A path toward a global environmental standard for AI"
+      }
+    ],
+    "tradeoffs": [],
+    "lastVerified": "2026-12-15",
+    "link": {
+      "href": "/learn/",
+      "label": "Open the lessons"
+    }
+  },
+  {
+    "id": "SCH-DEFAULTS",
+    "audience": "schools",
+    "title": "Set sensible defaults on school AI accounts",
+    "summary": "Where a school manages AI tools, defaulting to standard models avoids spending reasoning-model energy on simple classroom tasks.",
+    "actions": [
+      "Make a standard model the default.",
+      "Let teachers enable more capable models for tasks that need them."
+    ],
+    "status": "proven",
+    "statusReason": "The energy difference between model sizes is well documented; the effect of school defaults has not been studied.",
+    "evidence": [
+      {
+        "sourceId": "MISTRAL-2025",
+        "quote": "This highlights the importance of choosing the right model for the right use case.",
+        "location": "The first comprehensive lifecycle analysis"
+      }
+    ],
+    "tradeoffs": [],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "SCH-SHARED-OUTPUTS",
+    "audience": "schools",
+    "title": "Plan AI use in lessons",
+    "summary": "When a whole class generates the same example, one shared output can replace thirty near-identical requests.",
+    "actions": [
+      "Generate examples once and share them.",
+      "Plan prompts together before running them."
+    ],
+    "status": "proven",
+    "statusReason": "Fewer requests means less computing. The saving depends on class size and the task.",
+    "evidence": [
+      {
+        "sourceId": "MISTRAL-2025",
+        "quote": "grouping queries to limit unnecessary computing",
+        "location": "A path toward a global environmental standard for AI"
+      }
+    ],
+    "tradeoffs": [],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "BUS-PROCUREMENT",
+    "audience": "businesses",
+    "title": "Ask for environmental data when buying AI",
+    "summary": "Buyers can push providers to publish comparable figures, and can weigh efficiency alongside price and quality.",
+    "actions": [
+      "Ask vendors for energy and water per request, and which boundary their figures use.",
+      "Prefer vendors who publish methods, not just headline numbers.",
+      "Include model size and efficiency in procurement criteria."
+    ],
+    "status": "emerging",
+    "statusReason": "Recommended by an AI company and starting to happen; no shared standard exists yet.",
+    "evidence": [
+      {
+        "sourceId": "MISTRAL-2025",
+        "quote": "For public institutions in particular, integrating model size and efficiency into procurement criteria could send a strong signal to the market.",
+        "location": "A path toward a global environmental standard for AI"
+      },
+      {
+        "sourceId": "MISTRAL-2025",
+        "quote": "AI companies ought to publish the environmental impacts of their models using standardized, internationally recognized frameworks",
+        "location": "A path toward a global environmental standard for AI"
+      }
+    ],
+    "tradeoffs": [],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "BUS-TASK-SPECIFIC",
+    "audience": "businesses",
+    "title": "Use task-specific models where they are good enough",
+    "summary": "For narrow, repeated jobs such as classification or extraction, a small model built for the task can use far less energy than a general-purpose chatbot.",
+    "actions": [
+      "Check whether a smaller, task-specific model meets your quality bar before defaulting to a general one."
+    ],
+    "status": "proven",
+    "statusReason": "Measured across many models in a peer-reviewed study.",
+    "evidence": [
+      {
+        "sourceId": "LUCCIONI-2024",
+        "quote": "We find that multi-purpose, generative architectures are orders of magnitude more expensive than task-specific systems",
+        "location": "Abstract"
+      }
+    ],
+    "tradeoffs": [
+      "Task-specific models take effort to choose, test and maintain."
+    ],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "BUS-GROUP-REQUESTS",
+    "audience": "businesses",
+    "title": "Group requests and remove needless calls",
+    "summary": "Automated workflows can send far more requests than people do. Reviewing what each call is for often finds duplicates.",
+    "actions": [
+      "Combine related requests.",
+      "Cache results you reuse instead of regenerating them.",
+      "Stop automations that no longer earn their keep."
+    ],
+    "status": "theoretical",
+    "statusReason": "Recommended, but we have found no published measurement of the saving.",
+    "evidence": [
+      {
+        "sourceId": "MISTRAL-2025",
+        "quote": "grouping queries to limit unnecessary computing",
+        "location": "A path toward a global environmental standard for AI"
+      }
+    ],
+    "tradeoffs": [],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "AIC-SOFTWARE",
+    "audience": "ai-companies",
+    "title": "Make models and serving more efficient",
+    "summary": "Most of the recent per-prompt gains reported by companies came from software: model design, smaller serving models and better use of hardware.",
+    "actions": [
+      "Mixture-of-experts models that use only part of the network per request.",
+      "Distilled, serving-optimised models.",
+      "Quantisation and speculative decoding.",
+      "Higher machine utilisation."
+    ],
+    "status": "proven",
+    "statusReason": "In production at scale, with large measured gains; the figures are company-reported.",
+    "evidence": [
+      {
+        "sourceId": "GOOGLE-2025",
+        "quote": "A 33x reduction in per-prompt energy consumption driven by software efficiencies—including a 23x reduction from model improvements, and a 1.4x reduction from improved machine utilization.",
+        "location": "Section 4.3"
+      },
+      {
+        "sourceId": "OPENAI-2026",
+        "quote": "Most of that came from improvements to our software.",
+        "location": "How we’re improving",
+        "note": "Refers to a 27% fall in electricity and 49% fall in on-site water per average query, March to July 2026."
+      }
+    ],
+    "tradeoffs": [
+      "Total use can still grow as demand grows."
+    ],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "AIC-COOLING",
+    "audience": "ai-companies",
+    "title": "Choose cooling to suit the local water situation",
+    "summary": "Cooling towers evaporate water; air cooling uses little or none on site but can use more electricity, and electricity has its own water footprint.",
+    "actions": [
+      "Use air or low-water cooling in water-stressed places.",
+      "Weigh on-site water against extra electricity and its water."
+    ],
+    "status": "proven",
+    "statusReason": "Established technology in use at scale; the balance depends on climate and the local grid.",
+    "evidence": [
+      {
+        "sourceId": "GOOGLE-2025",
+        "quote": "Air-cooled systems consume little to no water, while adiabatic or evaporative systems consume increasingly more water during hotter and drier periods.",
+        "location": "Appendix"
+      },
+      {
+        "sourceId": "GOOGLE-2025",
+        "quote": "ensures that all new data centers developed in high-stress locations will make use of air-cooled technology during normal operations",
+        "location": "Section 4.2"
+      },
+      {
+        "sourceId": "OPENAI-2026",
+        "quote": "our approach to water reflects local conditions, including closed-loop or low-water cooling where it makes sense.",
+        "location": "How we’re improving"
+      }
+    ],
+    "tradeoffs": [
+      "Li et al.: dry coolers consume no on-site water but “typically increases cooling energy consumption”, which can raise power-plant water.",
+      "OpenAI: “cooling without water can take more electricity, which consumes water somewhere else”."
+    ],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "AIC-SITING",
+    "audience": "ai-companies",
+    "title": "Site data centres with water stress in mind",
+    "summary": "The same facility puts more pressure on supplies in a stressed basin. Public indicators such as WRI Aqueduct help compare places.",
+    "actions": [
+      "Assess the local watershed before building.",
+      "Avoid water-intensive cooling where stress is high."
+    ],
+    "status": "emerging",
+    "statusReason": "Companies describe doing this, but site-by-site outcomes are rarely published.",
+    "evidence": [
+      {
+        "sourceId": "GOOGLE-2025",
+        "quote": "balancing the local trade-off between energy, water, and emissions by conducting science-backed watershed health assessments to guide cooling type selection and limit water use in high-stress locations",
+        "location": "Section 4.3"
+      },
+      {
+        "sourceId": "LI-2025",
+        "quote": "Judiciously deciding “when” and “where” to train a large AI model can significantly affect the water footprint.",
+        "location": "Section 4.2"
+      }
+    ],
+    "tradeoffs": [],
+    "lastVerified": "2026-12-15",
+    "link": {
+      "href": "/explore/",
+      "label": "Explore water stress"
+    }
+  },
+  {
+    "id": "AIC-WHEN-WHERE",
+    "audience": "ai-companies",
+    "title": "Run flexible work when and where water efficiency is better",
+    "summary": "Water per unit of energy changes with weather and the grid's mix through the day. Flexible jobs such as training could move to better hours or sites.",
+    "actions": [
+      "Schedule flexible jobs at cooler hours or in water-efficient sites.",
+      "Publish real-time water efficiency so users can choose."
+    ],
+    "status": "theoretical",
+    "statusReason": "Proposed in research; we have found no published deployment results.",
+    "evidence": [
+      {
+        "sourceId": "LI-2025",
+        "quote": "we can dynamically schedule AI training and inference in a water-wise manner to cut the water footprint.",
+        "location": "Section 4.2"
+      }
+    ],
+    "tradeoffs": [
+      "Li et al.: the best hours for water and for carbon can differ, and “minimizing one footprint might increase the other footprint.”"
+    ],
+    "lastVerified": "2026-12-15"
+  },
+  {
+    "id": "AIC-REPORTING",
+    "audience": "ai-companies",
+    "title": "Report water openly and comparably",
+    "summary": "Comparable, regular reporting, including power-plant water, would let users, buyers and communities compare services.",
+    "actions": [
+      "Report per-request water with clear boundaries.",
+      "Include water used to generate electricity.",
+      "Use a common, published method."
+    ],
+    "status": "emerging",
+    "statusReason": "Google, OpenAI and Mistral now publish per-prompt figures, but with different boundaries and methods.",
+    "evidence": [
+      {
+        "sourceId": "LI-2025",
+        "quote": "We recommend the reporting of scope-2 water consumption as a standard practice.",
+        "location": "Section 4.1"
+      },
+      {
+        "sourceId": "LI-2025",
+        "quote": "we recommend tracking and reporting AI’s water consumption in AI model cards and/or through cloud dashboards.",
+        "location": "Section 4.1"
+      }
+    ],
+    "tradeoffs": [],
+    "lastVerified": "2026-12-15",
+    "link": {
+      "href": "/calculate/#compare",
+      "label": "See how the figures differ"
+    }
+  },
+  {
+    "id": "AIC-REPLENISH",
+    "audience": "ai-companies",
+    "title": "Replenish water in the communities affected",
+    "summary": "Some companies aim to return more water than they consume, through conservation and restoration projects.",
+    "actions": [
+      "Fund projects in the same watershed as the facility.",
+      "Report replenishment separately from consumption."
+    ],
+    "status": "emerging",
+    "statusReason": "Goals are public; independent evaluation of outcomes is limited.",
+    "evidence": [
+      {
+        "sourceId": "GOOGLE-2025",
+        "quote": "Google continues to advance our 120% replenishment goal to drive net water consumption to zero",
+        "location": "Section 4.3"
+      },
+      {
+        "sourceId": "OPENAI-2026",
+        "quote": "At some data center campuses, the goal will be to replenish more water than they consume.",
+        "location": "Where we’re headed"
+      }
+    ],
+    "tradeoffs": [
+      "Replenishment does not change how much water the data centre itself consumes."
+    ],
+    "lastVerified": "2026-12-15"
+  }
+]

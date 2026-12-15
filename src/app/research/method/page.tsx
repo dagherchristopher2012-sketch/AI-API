@@ -161,7 +161,7 @@ export default function MethodPage() {
             <li>Which data centre answered your prompt. Nobody outside the provider knows, so we never suggest it.</li>
             <li>Model-specific water use. No provider publishes water per model, and we will not invent it.</li>
             <li>Training water, which is shared across every user of a model and is not included in per-prompt figures.</li>
-            <li>Local impact. The same volume matters more in a water-stressed basin; see Explore when it is built.</li>
+            <li>Local impact. The same volume matters more in a water-stressed basin; see <Link href="/explore/">Explore</Link>.</li>
             <li>Images, video and audio on their own. A measured study found generating an image uses far more energy than generating text, but no provider publishes water per image.</li>
             <li>Whether company figures are accurate. They are not independently audited, which is why we label them company-reported.</li>
           </ul>
