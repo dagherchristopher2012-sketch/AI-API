@@ -6,6 +6,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { BOUNDARY_HELP, BOUNDARY_LABEL } from "@/components/Evidence";
 import { CALC_BOUNDARIES } from "@/lib/calculator-types";
 import { rangeText, roundSig } from "@/lib/format";
+import { ScrollRegion } from "@/components/ScrollRegion";
 
 export const metadata: Metadata = {
   title: "How the calculator works",
@@ -84,7 +85,7 @@ export default function MethodPage() {
             When a provider publishes its energy per prompt but not its power-plant water, we estimate that water as energy multiplied by the water consumed
             per kWh of grid electricity. We take these factors from WRI's 2020 guidance, converting at {LITRES_PER_US_GALLON} litres per US gallon:
           </p>
-          <div className="mt-4 overflow-x-auto">
+          <ScrollRegion label="Grid water factors" className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[480px] border-collapse text-left text-[16px]">
             <thead>
               <tr className="border-b border-border">
@@ -107,7 +108,7 @@ export default function MethodPage() {
               ))}
             </tbody>
           </table>
-          </div>
+          </ScrollRegion>
           <p className="mt-3 text-[16px] text-ink-secondary">
             We don't know which grids power a given provider's data centres, so the range is deliberately wide. These factors count evaporation from
             hydropower reservoirs, which some researchers dispute. <Link href="/research/#WRI-2020-ELECTRICITY">Source and limitations</Link>
@@ -119,7 +120,7 @@ export default function MethodPage() {
             Every estimate the calculator can show
           </h2>
           <p className="mt-3 measure text-ink-secondary">This table is generated from the same configuration the calculator uses.</p>
-          <div className="mt-4 overflow-x-auto">
+          <ScrollRegion label="How each provider estimate is built" className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[860px] border-collapse text-left text-[16px]">
               <thead>
                 <tr className="border-b border-border">
@@ -150,7 +151,7 @@ export default function MethodPage() {
                 )}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         </section>
 
         <section className="measure" aria-labelledby="limits">

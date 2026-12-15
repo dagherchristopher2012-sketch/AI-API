@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { CircleCheck, CircleX, ArrowRight } from "lucide-react";
 import { assignFirstForm, conceptChanges, DONT_KNOW, optionOrder, otherForm, scoreOf, type Form } from "@/lib/quiz";
+import { ScrollRegion } from "@/components/ScrollRegion";
 
 export interface QuestionView {
   id: string;
@@ -340,7 +341,7 @@ function Results({
       )}
 
       {changes && (
-        <div className="mt-8 overflow-x-auto">
+        <ScrollRegion label="Results by idea" className="mt-8 overflow-x-auto">
           <table className="w-full min-w-[520px] border-collapse text-left">
             <caption className="sr-only">Results by idea</caption>
             <thead>
@@ -359,7 +360,7 @@ function Results({
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       )}
 
       <details className="mt-8">

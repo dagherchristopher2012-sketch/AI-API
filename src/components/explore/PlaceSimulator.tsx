@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useChartWidth } from "@/components/charts/useChartWidth";
 import { roundSig, volumeText } from "@/lib/format";
 import type { StressCategory } from "./StressMap";
+import { ScrollRegion } from "@/components/ScrollRegion";
 
 export interface PlaceView {
   id: string;
@@ -98,7 +99,7 @@ export function PlaceSimulator({ places, categories }: { places: PlaceView[]; ca
           </div>
         </div>
         {asTable ? (
-          <div className="mt-4 overflow-x-auto">
+          <ScrollRegion label="Water per request by location" className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-left text-[16px]">
               <caption className="sr-only">Water per request by location, with local water stress</caption>
               <thead>
@@ -122,7 +123,7 @@ export function PlaceSimulator({ places, categories }: { places: PlaceView[]; ca
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         ) : (
           <div ref={ref} className="mt-4">
             <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block max-w-full" role="img" aria-label={`Water per request by location, ${rows.map((p) => `${p.name}: ${roundSig(p.totalMl, 2)} mL`).join(", ")}.`}>

@@ -4,6 +4,7 @@ import { ExternalLink, TriangleAlert } from "lucide-react";
 import type { Figure, Source } from "@/data/schema";
 import { BoundaryChip, MethodChip } from "@/components/Evidence";
 import { formatDate } from "@/lib/format";
+import { ScrollRegion } from "@/components/ScrollRegion";
 
 const EVIDENCE_LABEL: Record<Source["evidenceType"], string> = {
   "peer-reviewed": "Peer-reviewed",
@@ -127,7 +128,7 @@ export function ResearchLibrary({ sources, figures }: { sources: Source[]; figur
                       </ul>
                     </div>
                     {figs.length > 0 && (
-                      <div className="overflow-x-auto">
+                      <ScrollRegion label={`Figures we use from ${s.title}`} className="overflow-x-auto">
                         <h4 className="label-mono text-ink-muted">Figures we use</h4>
                         <table className="mt-2 w-full min-w-[640px] border-collapse text-left text-[16px]">
                           <thead>
@@ -149,7 +150,7 @@ export function ResearchLibrary({ sources, figures }: { sources: Source[]; figur
                             ))}
                           </tbody>
                         </table>
-                      </div>
+                      </ScrollRegion>
                     )}
                     <div>
                       <h4 className="label-mono text-ink-muted">Limitations</h4>

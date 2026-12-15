@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { volumeText } from "@/lib/format";
 import { labelPlacement, useChartWidth } from "./useChartWidth";
+import { ScrollRegion } from "@/components/ScrollRegion";
 
 export interface ScaleRow {
   id: string;
@@ -55,7 +56,7 @@ export function ScaleChart({ rows, title, seriesLabel, partLabel }: { rows: Scal
         </button>
       </div>
       {asTable ? (
-        <div className="mt-4 overflow-x-auto">
+        <ScrollRegion label={title} className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[520px] border-collapse text-left text-[16px]">
             <caption className="sr-only">{title}</caption>
             <thead>
@@ -79,7 +80,7 @@ export function ScaleChart({ rows, title, seriesLabel, partLabel }: { rows: Scal
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       ) : (
         <div className="mt-4" ref={ref}>
           <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="block max-w-full" role="group" aria-label={`${title}. Log scale. ${rows.map((r) => `${r.label}: ${volumeText(r.ml)}${r.part ? `, of which ${r.part.label} ${volumeText(r.part.ml)}` : ""}`).join(". ")}.`}>

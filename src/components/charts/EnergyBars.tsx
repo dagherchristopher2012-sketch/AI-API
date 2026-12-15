@@ -1,6 +1,7 @@
 "use client";
 import { useId, useMemo, useState } from "react";
 import { useChartWidth } from "./useChartWidth";
+import { ScrollRegion } from "@/components/ScrollRegion";
 
 export interface EnergyRow {
   id: string;
@@ -56,7 +57,7 @@ export function EnergyBars({ rows, sourceNote }: { rows: EnergyRow[]; sourceNote
       {visible.length === 0 ? (
         <p className="mt-4 text-ink-secondary">Choose at least one provider.</p>
       ) : asTable ? (
-        <div className="mt-4 overflow-x-auto">
+        <ScrollRegion label="Energy per query, as a table" className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[480px] border-collapse text-left text-[16px]">
             <thead>
               <tr className="border-b border-border">
@@ -76,7 +77,7 @@ export function EnergyBars({ rows, sourceNote }: { rows: EnergyRow[]; sourceNote
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       ) : (
         <div ref={ref} className="mt-4">
         <svg className="block max-w-full" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-labelledby={`${uid}-d`}>

@@ -481,14 +481,14 @@
     "url": "https://blog.samaltman.com/the-gentle-singularity",
     "evidenceType": "company-report",
     "independence": "company-reported",
-    "verification": "secondary",
-    "summary": "A blog post by OpenAI's chief executive stating figures for an average ChatGPT query.",
+    "verification": "primary",
+    "summary": "A blog post by OpenAI's chief executive (10 June 2025) stating figures for an average ChatGPT query.",
     "keyFindings": [
-      "As quoted by Google's 2025 paper: about 0.34 Wh and 0.000085 gallons (about 0.3 mL) of water per average query."
+      "“the average query uses about 0.34 watt-hours … It also uses about 0.000085 gallons of water; roughly one fifteenth of a teaspoon.” (0.000085 US gallons is about 0.32 mL.)"
     ],
     "limitations": [
-      "No method, date range or boundary is given.",
-      "We could not read the original post from our environment; superseded by OpenAI's December 2026 disclosure."
+      "A single sentence in a blog post: no method, date range, model or boundary is given.",
+      "Superseded by OpenAI's December 2026 disclosure, which states its method and boundary."
     ],
     "topics": [
       "per-prompt"
@@ -512,7 +512,7 @@
     ],
     "organisation": "Lawrence Berkeley National Laboratory",
     "published": "2024-12",
-    "url": "https://eta-publications.lbl.gov/publications/2024-united-states-data-center-energy",
+    "url": "https://escholarship.org/uc/item/32d6m0d1",
     "evidenceType": "government-report",
     "independence": "independent",
     "verification": "secondary",
@@ -521,7 +521,7 @@
       "As cited by Li et al. (2025): US data-centre on-site water consumption in 2028 could reach about 150–280 billion litres, double to quadruple the 2023 level."
     ],
     "limitations": [
-      "We could not read the report from our environment; figures here are second-hand and are not used in any calculation until verified."
+      "We could not read the report from our environment (the publisher's site blocked automated access); figures here are second-hand and are not used in any calculation until verified."
     ],
     "topics": [
       "data-centres"

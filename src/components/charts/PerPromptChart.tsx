@@ -5,6 +5,7 @@ import type { BoundaryT } from "@/data/schema";
 import { BOUNDARY_LABEL } from "@/components/Evidence";
 import { rangeText, volumeText } from "@/lib/format";
 import { labelPlacement, monoWidth, useChartWidth } from "./useChartWidth";
+import { ScrollRegion } from "@/components/ScrollRegion";
 
 export interface ChartRow {
   id: string;
@@ -82,7 +83,7 @@ export function PerPromptChart({ rows, title, guessMl, caption }: { rows: ChartR
       </div>
 
       {asTable ? (
-        <div className="mt-4 overflow-x-auto">
+        <ScrollRegion label={title} className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[560px] border-collapse text-left text-[16px]">
             <caption className="sr-only">{title}</caption>
             <thead>
@@ -107,7 +108,7 @@ export function PerPromptChart({ rows, title, guessMl, caption }: { rows: ChartR
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       ) : (
         <div className="relative mt-4" ref={ref}>
           <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="group" aria-label={summary} className="block max-w-full overflow-visible">

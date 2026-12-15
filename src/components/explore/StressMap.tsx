@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { ScrollRegion } from "@/components/ScrollRegion";
 
 export interface StressCategory {
   cat: number;
@@ -79,7 +80,7 @@ export function StressMap({ categories, countries }: { categories: StressCategor
       </div>
 
       {asTable ? (
-        <div className="mt-4 max-h-[560px] overflow-auto rounded-lg border border-border">
+        <ScrollRegion label="Water stress by country" className="mt-4 max-h-[560px] overflow-auto rounded-lg border border-border">
           <table className="w-full border-collapse text-left text-[16px]">
             <caption className="sr-only">Baseline water stress by country, most stressed first</caption>
             <thead className="sticky top-0 bg-surface-raised">
@@ -102,7 +103,7 @@ export function StressMap({ categories, countries }: { categories: StressCategor
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       ) : (
         <>
           <label className="mt-4 grid max-w-[420px] gap-1 text-[16px] font-bold" htmlFor={`${uid}-find`}>

@@ -9,6 +9,14 @@
 
 ## Site
 
+### Stage 5, testing
+
+- Accessibility: axe-core (WCAG 2.2 AA + best practice) on every page, light and dark, desktop and phone: 0 violations after fixes. Links are now underlined; scrollable tables are focusable, labelled regions.
+- Data audit: every quote in figures, solutions, myths and locations matched word for word against the downloaded source; every calculator output recomputed independently and matched.
+- Sources: OpenAI chief executive's blog post read at source and marked primary; LBNL report link moved to its eScholarship record (still secondary: the host blocks automated access).
+- Precision: shower ("more than 16 gallons") and efficient toilet ("1.28 gallons or less") now carry their qualifiers.
+- Error handling: the map reports a failure and points to the table; corrupted or blocked browser storage causes no errors; pages remain readable with JavaScript off.
+
 ### Stage 4, increment 1
 
 - Explore: world water-stress map (lazy-loaded, with country finder, table view and a "limits of this map" note). No data-centre sites are marked, so no request is tied to a place.
