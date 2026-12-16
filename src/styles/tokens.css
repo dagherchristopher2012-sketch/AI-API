@@ -1,139 +1,156 @@
-/* Design tokens — copied from the "AI water platform design system" (tokens.json).
-   Light is the default; dark follows the OS unless the reader picks a theme. */
+/* Design tokens. Look: light and friendly, after the Simple Analytics site captured on 21st.dev (structure and
+   spacing only; our own water-blue accent, not their brand colour). Cool grey-teal text on near-white, white cards
+   with soft borders and shadows, pill buttons, Space Grotesk. Verdict colours carry meaning; boundaries are an
+   ordinal blue scale. Light is the default; dark follows the OS unless the reader picks a theme. */
 :root, [data-theme="light"] {
-  --surface: #ffffff;
-  --surface-alt: #f5f8fc;
-  --surface-tint: #eaf2fb;
+  --surface: #fcfcfc;
+  --surface-alt: #f4fafb;
+  --surface-tint: #e7f4f4;
   --surface-raised: #ffffff;
-  --ink: #0f2a44;
-  --ink-secondary: #3a5370;
-  --ink-muted: #56708c;
-  --border: #d3dfec;
-  --border-strong: #7088a2;
-  --primary: #0b5cad;
-  --primary-hover: #094d92;
+  --ink: #1f292b;
+  --ink-secondary: #425659;
+  --ink-muted: #627a7e;
+  --border: #d0e1e3;
+  --border-strong: #a3bec2;
+  --rule-2: #d0e1e3;
+  --primary: #1170d2;
+  --primary-hover: #0c5db2;
   --on-primary: #ffffff;
-  --focus: #0b5cad;
-  --accent: #e4572e;
-  --accent-text: #b23a16;
-  --accent-tint: #fde7df;
-  --chart-1: #0b5cad;
-  --chart-2: #e4572e;
-  --chart-3: #7a4fd6;
-  --chart-context: #7088a2;
-  --chart-grid: #e6edf5;
-  --chart-band: #b9d3f0;
-  --chart-nodata: #d9e0e8;
-  --boundary-1: #7ba9de;
-  --boundary-2: #0b5cad;
-  --boundary-3: #0a2f5c;
-  --stress-1: #f2a27f;
-  --stress-2: #e9774d;
-  --stress-3: #d4502a;
-  --stress-4: #a93a17;
-  --stress-5: #6b2008;
-  --verdict-supported: #1e6b3a;
-  --verdict-supported-bg: #e3f4e8;
-  --verdict-partial: #7a5200;
-  --verdict-partial-bg: #fcf1d6;
-  --verdict-misleading: #9a3b0a;
-  --verdict-misleading-bg: #fde7da;
-  --verdict-unsupported: #a3122f;
-  --verdict-unsupported-bg: #fbe3e7;
-  --verdict-insufficient: #3a5370;
-  --verdict-insufficient-bg: #eef2f6;
-  --shadow-pop: 0 8px 24px rgba(15, 42, 68, 0.12);
+  --focus: #1170d2;
+  --accent: #1170d2;
+  --accent-text: #0c61b8;
+  --accent-tint: #e8f3fd;
+  --water: #21b3e3;
+  --chart-1: #1f292b;
+  --chart-2: #e0526a;
+  --chart-3: #21b3e3;
+  --chart-context: #a3bec2;
+  --chart-grid: #e2eef0;
+  --chart-band: #a3d9ec;
+  --chart-nodata: #eef5f6;
+  --boundary-1: #9fd8ee;
+  --boundary-2: #2f9fd6;
+  --boundary-3: #0b4f86;
+  --stress-1: #c9a227;
+  --stress-2: #e07b2e;
+  --stress-3: #d9473f;
+  --stress-4: #8a4fb0;
+  --stress-5: #7a2235;
+  --verdict-supported: #13875f;
+  --verdict-supported-bg: #e7f6ef;
+  --verdict-partial: #b76e00;
+  --verdict-partial-bg: #fdf3e1;
+  --verdict-misleading: #c25218;
+  --verdict-misleading-bg: #fdece3;
+  --verdict-unsupported: #d33b4f;
+  --verdict-unsupported-bg: #fdecef;
+  --verdict-insufficient: #627a7e;
+  --verdict-insufficient-bg: #eef3f4;
+  --shadow-card: 0 1px 2px rgb(31 41 43 / 0.04);
+  --shadow-pop: 0 20px 25px -5px rgb(160 185 195 / 0.25), 0 8px 10px -6px rgb(160 185 195 / 0.2);
+  --shadow-cta: 0 10px 15px -3px rgb(17 112 210 / 0.25), 0 4px 6px -4px rgb(17 112 210 / 0.25);
+  --tint-gradient: linear-gradient(transparent, rgb(236 246 250 / 0.85));
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --surface: #0d1b2a;
-  --surface-alt: #13263a;
-  --surface-tint: #17304a;
-  --surface-raised: #1c2e42;
-  --ink: #eaf2fb;
-  --ink-secondary: #a9bcd1;
-  --ink-muted: #8ea5be;
-  --border: #26405c;
-  --border-strong: #7d93ab;
-  --primary: #7db8ff;
-  --primary-hover: #a6cfff;
-  --on-primary: #0d1b2a;
-  --focus: #7db8ff;
-  --accent: #f2734b;
-  --accent-text: #ff9a78;
-  --accent-tint: #3a1e16;
-  --chart-1: #5ba0ee;
-  --chart-2: #f2734b;
-  --chart-3: #a08af0;
-  --chart-context: #7d93ab;
-  --chart-grid: #1f3349;
-  --chart-band: #2c4a6e;
-  --chart-nodata: #2a3a4d;
-  --boundary-1: #2c5e95;
-  --boundary-2: #4f92dc;
-  --boundary-3: #a9cbf2;
-  --stress-1: #9b3a1b;
-  --stress-2: #be4721;
-  --stress-3: #de5d33;
-  --stress-4: #f08f66;
-  --stress-5: #f8c2a6;
-  --verdict-supported: #8fd9a8;
-  --verdict-supported-bg: #123323;
-  --verdict-partial: #f5cf7a;
-  --verdict-partial-bg: #332810;
-  --verdict-misleading: #ffb08a;
-  --verdict-misleading-bg: #3a1e10;
-  --verdict-unsupported: #ff9aab;
-  --verdict-unsupported-bg: #3a1219;
-  --verdict-insufficient: #a9bcd1;
-  --verdict-insufficient-bg: #1c2e42;
-  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --surface: #172022;
+  --surface-alt: #1b2527;
+  --surface-tint: #233134;
+  --surface-raised: #1f2a2c;
+  --ink: #edf5f6;
+  --ink-secondary: #b6cbcd;
+  --ink-muted: #8ea6a9;
+  --border: #2e3e41;
+  --border-strong: #4a6165;
+  --rule-2: #2e3e41;
+  --primary: #4aa8f0;
+  --primary-hover: #73bcf4;
+  --on-primary: #06121c;
+  --focus: #6bb8f3;
+  --accent: #4aa8f0;
+  --accent-text: #7cc1f6;
+  --accent-tint: #18324a;
+  --water: #5cd0f2;
+  --chart-1: #edf5f6;
+  --chart-2: #f07b8e;
+  --chart-3: #5cd0f2;
+  --chart-context: #4a6165;
+  --chart-grid: #26353a;
+  --chart-band: #2b6c8a;
+  --chart-nodata: #1f2a2c;
+  --boundary-1: #2b6c8a;
+  --boundary-2: #4fb3e6;
+  --boundary-3: #b9e6fa;
+  --stress-1: #dcb543;
+  --stress-2: #ea8d4c;
+  --stress-3: #e9685d;
+  --stress-4: #b483c8;
+  --stress-5: #c25c6d;
+  --verdict-supported: #4cc391;
+  --verdict-supported-bg: #15312a;
+  --verdict-partial: #e5b14a;
+  --verdict-partial-bg: #352a14;
+  --verdict-misleading: #ef9259;
+  --verdict-misleading-bg: #3a2418;
+  --verdict-unsupported: #f07b8e;
+  --verdict-unsupported-bg: #3a1d24;
+  --verdict-insufficient: #8ea6a9;
+  --verdict-insufficient-bg: #233134;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.2);
+  --shadow-pop: 0 20px 25px -5px rgb(0 0 0 / 0.35), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+  --shadow-cta: 0 10px 15px -3px rgb(74 168 240 / 0.2), 0 4px 6px -4px rgb(74 168 240 / 0.2);
+  --tint-gradient: linear-gradient(transparent, rgb(27 37 39 / 0.9));
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --surface: #0d1b2a;
-    --surface-alt: #13263a;
-    --surface-tint: #17304a;
-    --surface-raised: #1c2e42;
-    --ink: #eaf2fb;
-    --ink-secondary: #a9bcd1;
-    --ink-muted: #8ea5be;
-    --border: #26405c;
-    --border-strong: #7d93ab;
-    --primary: #7db8ff;
-    --primary-hover: #a6cfff;
-    --on-primary: #0d1b2a;
-    --focus: #7db8ff;
-    --accent: #f2734b;
-    --accent-text: #ff9a78;
-    --accent-tint: #3a1e16;
-    --chart-1: #5ba0ee;
-    --chart-2: #f2734b;
-    --chart-3: #a08af0;
-    --chart-context: #7d93ab;
-    --chart-grid: #1f3349;
-    --chart-band: #2c4a6e;
-    --chart-nodata: #2a3a4d;
-    --boundary-1: #2c5e95;
-    --boundary-2: #4f92dc;
-    --boundary-3: #a9cbf2;
-    --stress-1: #9b3a1b;
-    --stress-2: #be4721;
-    --stress-3: #de5d33;
-    --stress-4: #f08f66;
-    --stress-5: #f8c2a6;
-    --verdict-supported: #8fd9a8;
-    --verdict-supported-bg: #123323;
-    --verdict-partial: #f5cf7a;
-    --verdict-partial-bg: #332810;
-    --verdict-misleading: #ffb08a;
-    --verdict-misleading-bg: #3a1e10;
-    --verdict-unsupported: #ff9aab;
-    --verdict-unsupported-bg: #3a1219;
-    --verdict-insufficient: #a9bcd1;
-    --verdict-insufficient-bg: #1c2e42;
-    --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --surface: #172022;
+    --surface-alt: #1b2527;
+    --surface-tint: #233134;
+    --surface-raised: #1f2a2c;
+    --ink: #edf5f6;
+    --ink-secondary: #b6cbcd;
+    --ink-muted: #8ea6a9;
+    --border: #2e3e41;
+    --border-strong: #4a6165;
+    --rule-2: #2e3e41;
+    --primary: #4aa8f0;
+    --primary-hover: #73bcf4;
+    --on-primary: #06121c;
+    --focus: #6bb8f3;
+    --accent: #4aa8f0;
+    --accent-text: #7cc1f6;
+    --accent-tint: #18324a;
+    --water: #5cd0f2;
+    --chart-1: #edf5f6;
+    --chart-2: #f07b8e;
+    --chart-3: #5cd0f2;
+    --chart-context: #4a6165;
+    --chart-grid: #26353a;
+    --chart-band: #2b6c8a;
+    --chart-nodata: #1f2a2c;
+    --boundary-1: #2b6c8a;
+    --boundary-2: #4fb3e6;
+    --boundary-3: #b9e6fa;
+    --stress-1: #dcb543;
+    --stress-2: #ea8d4c;
+    --stress-3: #e9685d;
+    --stress-4: #b483c8;
+    --stress-5: #c25c6d;
+    --verdict-supported: #4cc391;
+    --verdict-supported-bg: #15312a;
+    --verdict-partial: #e5b14a;
+    --verdict-partial-bg: #352a14;
+    --verdict-misleading: #ef9259;
+    --verdict-misleading-bg: #3a2418;
+    --verdict-unsupported: #f07b8e;
+    --verdict-unsupported-bg: #3a1d24;
+    --verdict-insufficient: #8ea6a9;
+    --verdict-insufficient-bg: #233134;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.2);
+    --shadow-pop: 0 20px 25px -5px rgb(0 0 0 / 0.35), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+    --shadow-cta: 0 10px 15px -3px rgb(74 168 240 / 0.2), 0 4px 6px -4px rgb(74 168 240 / 0.2);
+    --tint-gradient: linear-gradient(transparent, rgb(27 37 39 / 0.9));
     color-scheme: dark;
   }
 }
@@ -149,26 +166,26 @@
   --space-9: 96px;
   --space-10: 128px;
   --target-min: 44px;
-  --radius-xs: 4px;
+  --radius-xs: 6px;
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
   --radius-pill: 999px;
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-slow: 320ms;
-  --font-display: var(--font-lexend), "Segoe UI", system-ui, sans-serif;
-  --font-body: var(--font-atkinson), system-ui, sans-serif;
-  --font-mono: var(--font-atkinson-mono), ui-monospace, monospace;
+  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif; /* one typeface; numbers use tabular figures */
 }
-.display-xl { font-family: var(--font-display); font-size: 56px; line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; }
-.display-l { font-family: var(--font-display); font-size: 44px; line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
-.heading-1 { font-family: var(--font-display); font-size: 36px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
-.heading-2 { font-family: var(--font-display); font-size: 28px; line-height: 1.25; font-weight: 600; }
-.heading-3 { font-family: var(--font-display); font-size: 22px; line-height: 1.3; font-weight: 600; }
-.heading-4 { font-family: var(--font-display); font-size: 19px; line-height: 1.35; font-weight: 500; }
-.body-l { font-family: var(--font-body); font-size: 20px; line-height: 1.6; font-weight: 400; }
+.display-xl { font-family: var(--font-display); font-size: clamp(36px, 4.4vw, 52px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+.display-l { font-family: var(--font-display); font-size: clamp(30px, 3.2vw, 40px); line-height: 1.15; font-weight: 700; letter-spacing: -0.015em; }
+.heading-1 { font-family: var(--font-display); font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; }
+.heading-2 { font-family: var(--font-display); font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; }
+.heading-3 { font-family: var(--font-display); font-size: 19px; line-height: 1.35; font-weight: 700; }
+.heading-4 { font-family: var(--font-display); font-size: 16px; line-height: 1.35; font-weight: 600; }
+.body-l { font-family: var(--font-body); font-size: 19px; line-height: 1.5; font-weight: 400; }
 .body { font-family: var(--font-body); font-size: 18px; line-height: 1.6; font-weight: 400; }
 .body-strong { font-family: var(--font-body); font-size: 18px; line-height: 1.6; font-weight: 700; }
 .body-s { font-family: var(--font-body); font-size: 16px; line-height: 1.5; font-weight: 400; }
@@ -176,4 +193,10 @@
 .figure-xl { font-family: var(--font-mono); font-size: 48px; line-height: 1.05; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .figure-l { font-family: var(--font-mono); font-size: 28px; line-height: 1.2; font-weight: 500; font-variant-numeric: tabular-nums; }
 .figure { font-family: var(--font-mono); font-size: 18px; line-height: 1.5; font-weight: 400; font-variant-numeric: tabular-nums; }
-.label-mono { font-family: var(--font-mono); font-size: 13px; line-height: 1.3; font-weight: 500; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; text-transform: uppercase; }
+.label-mono { font-family: var(--font-body); font-size: 14px; line-height: 1.3; font-weight: 600; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+
+/* Type 1 parts (Jude-UI kit). */
+.t-input { font-family: var(--font-body); font-size: clamp(48px, 6vw, 72px); line-height: 1; font-weight: 700; letter-spacing: -0.03em; }
+.t-big { font-family: var(--font-body); font-size: clamp(48px, 5.6vw, 76px); line-height: 1; font-weight: 700; letter-spacing: -0.03em; }
+.t-head { font-family: var(--font-body); font-size: 13px; line-height: 1.3; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 14px; }
+.num { font-variant-numeric: tabular-nums; }

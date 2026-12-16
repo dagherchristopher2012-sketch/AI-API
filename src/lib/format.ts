@@ -12,10 +12,10 @@ function trim(x: number): string {
   return x.toLocaleString("en-GB", { maximumFractionDigits: 6 });
 }
 
-/** Format a volume given in millilitres, choosing mL / L / m³ for readability. */
+/** Format a volume given in millilitres, choosing mL / L / m³ for readability. Litres up to 100,000 L: easier to picture than m³. */
 export function formatVolumeMl(ml: number, sig = 2): { value: string; unit: string } {
   if (ml < 1000) return { value: trim(roundSig(ml, sig)), unit: "mL" };
-  if (ml < 1_000_000) return { value: trim(roundSig(ml / 1000, sig)), unit: "L" };
+  if (ml < 100_000_000) return { value: trim(roundSig(ml / 1000, sig)), unit: "L" };
   return { value: trim(roundSig(ml / 1_000_000, sig)), unit: "m³" };
 }
 
@@ -61,4 +61,16 @@ export function figureValueText(f: { value?: number; low?: number; high?: number
   const lo = numText(f.low!), hi = numText(f.high!);
   const [lw, hw] = [lo.split(" ")[1], hi.split(" ")[1]];
   return fmt(lw && lw === hw ? `${lo.split(" ")[0]}–${hi}` : `${lo}–${hi}`);
+}
+
+/** How a person would cite a source: the company for company reports, otherwise "Surname et al.", then the year. */
+export function shortCite(s: { authors: string[]; organisation?: string; independence?: string; published: string }): string {
+  const year = s.published.slice(0, 4);
+  const last = (n: string) => n.trim().split(/\s+/).pop()!;
+  let who: string;
+  if (s.independence === "company-reported" && s.organisation) who = s.organisation;
+  else if (s.authors.length >= 3) who = `${last(s.authors[0]!)} et al.`;
+  else if (s.authors.length === 2) who = `${last(s.authors[0]!)} and ${last(s.authors[1]!)}`;
+  else who = s.authors[0]!;
+  return `${who}, ${year}`;
 }

@@ -10,7 +10,8 @@
     "build": "wrangler deploy --dry-run --outdir dist",
     "types": "wrangler types",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "set-key": "node scripts/set-key.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.15.0",

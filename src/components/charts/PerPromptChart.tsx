@@ -1,6 +1,7 @@
 "use client";
 import { useId, useState } from "react";
 import Link from "next/link";
+import { SourceLink } from "@/components/SourceLink";
 import type { BoundaryT } from "@/data/schema";
 import { BOUNDARY_LABEL } from "@/components/Evidence";
 import { rangeText, volumeText } from "@/lib/format";
@@ -66,13 +67,13 @@ export function PerPromptChart({ rows, title, guessMl, caption }: { rows: ChartR
         <div className="flex flex-wrap gap-1.5" aria-label="Legend">
           {(["on-site", "on-site-plus-electricity", "lifecycle"] as const).map((b) => (
             <span key={b} className="chip">
-              <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-[2px]" style={{ background: SWATCH[b] }} />
+              <span aria-hidden className="inline-block h-2.5 w-2.5" style={{ background: SWATCH[b] }} />
               {BOUNDARY_LABEL[b]}
             </span>
           ))}
           {guessMl !== undefined && (
             <span className="chip">
-              <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: "var(--accent)" }} />
+              <span aria-hidden className="inline-block h-2.5 w-2.5" style={{ background: "var(--accent)" }} />
               Your guess
             </span>
           )}
@@ -102,7 +103,7 @@ export function PerPromptChart({ rows, title, guessMl, caption }: { rows: ChartR
                     {r.boundary ? (r.value !== undefined ? volumeText(r.value) : rangeText(r.low!, r.high!)) : "No published data"}
                   </td>
                   <td className="py-3 text-ink-secondary">
-                    {r.detail} {r.sourceId && <Link href={`/research/#${r.sourceId}`}>[{r.sourceId}]</Link>}
+                    {r.detail} {r.sourceId && <SourceLink id={r.sourceId} />}
                   </td>
                 </tr>
               ))}
@@ -141,15 +142,15 @@ export function PerPromptChart({ rows, title, guessMl, caption }: { rows: ChartR
               const show = () => setTip(`${r.label}: ${r.detail}`);
               const noDataW = Math.min(180, X1 - X0 - 8);
               return (
-                <g key={r.id} tabIndex={0} role="img" aria-label={`${r.label}: ${lab}. ${r.detail}`} onMouseEnter={show} onFocus={show} onMouseLeave={() => setTip(null)} onBlur={() => setTip(null)} className="outline-none focus-visible:[&_.hit]:stroke-[var(--focus)] focus-visible:[&_.hit]:[stroke-width:3]">
+                <g key={r.id} style={{ "--i": i } as React.CSSProperties} tabIndex={0} role="img" aria-label={`${r.label}: ${lab}. ${r.detail}`} onMouseEnter={show} onFocus={show} onMouseLeave={() => setTip(null)} onBlur={() => setTip(null)} className="outline-none focus-visible:[&_.hit]:stroke-[var(--focus)] focus-visible:[&_.hit]:[stroke-width:3]">
                   <rect x={0} y={rowTop} width={W} height={rowH} fill="transparent" />
                   <text x={narrow ? X0 : 0} y={narrow ? rowTop + 20 : y + 6} fontSize={narrow ? 16 : 17} fill="var(--ink)">
                     {r.label}
                   </text>
                   {!r.boundary ? (
                     <>
-                      <rect className="hit" x={X0} y={y - 10} width={X1 - X0} height={20} rx={4} fill={`url(#${uid}-hatch)`} />
-                      <rect x={(X0 + X1) / 2 - noDataW / 2} y={y - 12} width={noDataW} height={24} rx={4} fill="var(--surface-raised)" />
+                      <rect className="hit" x={X0} y={y - 10} width={X1 - X0} height={20} fill={`url(#${uid}-hatch)`} />
+                      <rect x={(X0 + X1) / 2 - noDataW / 2} y={y - 12} width={noDataW} height={24} fill="var(--surface-raised)" />
                       <text x={(X0 + X1) / 2} y={y + 5} textAnchor="middle" fontSize="15" fontFamily="var(--font-mono)" fill="var(--ink)">
                         No published data
                       </text>
@@ -158,8 +159,8 @@ export function PerPromptChart({ rows, title, guessMl, caption }: { rows: ChartR
                     <circle className="hit" cx={x(r.value)} cy={y} r={9} fill={sw} stroke="var(--surface-raised)" strokeWidth={2} />
                   ) : (
                     <>
-                      <rect x={x(r.low!)} y={y - 10} width={Math.max(4, x(r.high!) - x(r.low!))} height={20} rx={4} fill="var(--chart-band)" />
-                      <rect className="hit" x={x(r.low!)} y={y - 10} width={Math.max(4, x(r.high!) - x(r.low!))} height={20} rx={4} fill="none" stroke={sw} strokeWidth={2} />
+                      <rect className="grow" x={x(r.low!)} y={y - 10} width={Math.max(4, x(r.high!) - x(r.low!))} height={20} fill="var(--chart-band)" />
+                      <rect className="hit grow" x={x(r.low!)} y={y - 10} width={Math.max(4, x(r.high!) - x(r.low!))} height={20} fill="none" stroke={sw} strokeWidth={2} />
                     </>
                   )}
                   {r.boundary && (

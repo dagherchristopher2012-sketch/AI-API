@@ -1,10 +1,13 @@
 "use client";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { AiPicker } from "@/components/ui/ai-picker";
 import { loadUsage, saveUsage } from "@/lib/usage-store";
+import { useEstimateSignal } from "@/lib/impact";
 import Link from "next/link";
+import { SourceLink } from "@/components/SourceLink";
 import { point, totals, type Range } from "@/lib/calc";
 import { rangeText, roundSig, volumeText } from "@/lib/format";
-import { CALC_BOUNDARIES, type CalcBoundary, type CalculatorData, type Comparator, type ProfileId } from "@/lib/calculator-types";
+import { availableBoundaries, availableProfiles, resolveChoice, type CalcBoundary, type CalculatorData, type Comparator, type ProfileId } from "@/lib/calculator-types";
 import { BOUNDARY_HELP, BOUNDARY_LABEL, ConfidenceMeter, type Confidence } from "@/components/Evidence";
 
 const BASIS_LABEL = {
@@ -21,6 +24,12 @@ const SWATCH: Record<CalcBoundary, string> = {
 };
 
 const PRESETS = [5, 20, 50, 100];
+
+const COUNTS: Record<CalcBoundary, string> = {
+  "on-site": "data-centre water",
+  "on-site-plus-electricity": "data-centre and power-plant water",
+  lifecycle: "everything, including making the hardware",
+};
 
 function confidenceFor(basis: string): Confidence {
   return basis === "reported" ? "medium" : "low";
@@ -81,9 +90,14 @@ export function Calculator({ data }: { data: CalculatorData }) {
   useEffect(() => {
     if (restored.current) saveUsage({ providerId, prompts, profile, boundary });
   }, [providerId, prompts, profile, boundary]);
+  useEstimateSignal([providerId, prompts, profile, boundary]);
 
   const provider = data.providers.find((p) => p.id === providerId)!;
-  const est = provider.estimates[profile][boundary];
+  // Only offer choices with data; fall back to the nearest one that has it.
+  const choice = resolveChoice(provider, profile, boundary);
+  const profileOptions = data.profiles.filter((pr) => availableProfiles(provider).includes(pr.id));
+  const boundaryOptions = availableBoundaries(provider, choice.profile);
+  const est = provider.estimates[choice.profile][choice.boundary];
   const rangeOnly = est.basis === "studies";
 
   const result = useMemo(() => (est.ml ? totals(est.ml, { promptsPerDay: prompts, lengthFactor: point(1) }) : null), [est, prompts]);
@@ -91,32 +105,22 @@ export function Calculator({ data }: { data: CalculatorData }) {
   const refs = est.figureIds.map((id) => data.figureRefs[id]).filter((r): r is NonNullable<typeof r> => Boolean(r));
   const sourceIds = [...new Set(refs.map((r) => r.sourceId))];
   const tile =
-    "relative flex min-h-11 cursor-pointer flex-col rounded-lg border border-border-strong bg-surface p-4 text-left hover:bg-surface-alt has-[:checked]:border-2 has-[:checked]:border-primary has-[:checked]:bg-surface-tint has-[:checked]:p-[15px] has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus";
+    "choice relative grid min-h-11 cursor-pointer grid-cols-[18px_1fr] gap-x-3 text-left";
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_420px] lg:items-start">
-      <form className="grid gap-10" onSubmit={(e) => e.preventDefault()} aria-describedby={`${uid}-note`}>
+      <form className="card grid gap-10 p-6 md:p-8" onSubmit={(e) => e.preventDefault()} aria-describedby={`${uid}-note`}>
         <p id={`${uid}-note`} className="sr-only">
           Your estimate updates as you change any answer.
         </p>
 
-        <fieldset>
-          <legend className="heading-3">Which AI do you mostly use?</legend>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {data.providers.map((p) => {
-              const e = p.estimates.everyday;
-              const basis = e["on-site"].basis !== "unavailable" ? e["on-site"].basis : e.lifecycle.basis;
-              return (
-                <label key={p.id} className={tile}>
-                  <input className="sr-only" type="radio" name={`${uid}-provider`} value={p.id} checked={providerId === p.id} onChange={() => setProviderId(p.id)} />
-                  <span className="font-bold">{p.name}</span>
-                  <span className="mt-1 text-[16px] leading-snug text-ink-secondary">{p.reference}</span>
-                  <span className="chip mt-3 self-start">{basis === "reported" ? "Provider figure" : basis === "studies" ? "Range from studies" : "No published data"}</span>
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
+        <div>
+          <h3 id={`${uid}-ai`} className="heading-3">
+            Which AI do you mostly use?
+          </h3>
+          <AiPicker className="mt-3 max-w-[520px]" options={data.providers} value={providerId} onChange={setProviderId} labelledBy={`${uid}-ai`} />
+          <p className="mt-2 text-[15px] text-ink-secondary">{data.providers.find((p) => p.id === providerId)?.reference}.</p>
+        </div>
 
         <fieldset>
           <legend className="heading-3">How many prompts a day?</legend>
@@ -134,7 +138,7 @@ export function Calculator({ data }: { data: CalculatorData }) {
               step={1}
               value={prompts}
               onChange={(e) => setPrompts(Math.max(0, Math.min(1000, Math.round(Number(e.target.value) || 0))))}
-              className="h-14 w-28 rounded-md border border-border-strong bg-surface px-3 font-mono text-[24px] tabular text-ink"
+              className="field num !w-28 text-center text-[28px] font-bold"
             />
             <input
               type="range"
@@ -144,7 +148,8 @@ export function Calculator({ data }: { data: CalculatorData }) {
               step={1}
               value={Math.min(prompts, 200)}
               onChange={(e) => setPrompts(Number(e.target.value))}
-              className="h-11 min-w-[200px] flex-1 accent-[var(--primary)]"
+              className="range min-w-[200px] flex-1"
+              style={{ "--fill": `${(Math.min(prompts, 200) / 200) * 100}%` } as React.CSSProperties}
             />
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -154,7 +159,7 @@ export function Calculator({ data }: { data: CalculatorData }) {
                 type="button"
                 onClick={() => setPrompts(n)}
                 aria-pressed={prompts === n}
-                className="btn btn-secondary px-4 text-[16px] aria-pressed:border-primary aria-pressed:bg-surface-tint"
+                className="textbtn"
               >
                 {n} a day
               </button>
@@ -162,43 +167,45 @@ export function Calculator({ data }: { data: CalculatorData }) {
           </div>
         </fieldset>
 
+        {profileOptions.length > 1 && (
         <fieldset>
           <legend className="heading-3">What do you use it for?</legend>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {data.profiles.map((pr) => (
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            {profileOptions.map((pr) => (
               <label key={pr.id} className={tile}>
-                <input className="sr-only" type="radio" name={`${uid}-profile`} value={pr.id} checked={profile === pr.id} onChange={() => setProfile(pr.id)} />
-                <span className="font-bold">{pr.label}</span>
+                <input className="sr-only" type="radio" name={`${uid}-profile`} value={pr.id} checked={choice.profile === pr.id} onChange={() => setProfile(pr.id)} />
+                <span aria-hidden className="mark" />
+                <span className="font-medium">{pr.label}</span>
                 <span className="mt-1 text-[16px] leading-snug text-ink-secondary">{pr.help}</span>
               </label>
             ))}
           </div>
         </fieldset>
+        )}
 
+        {boundaryOptions.length > 1 && (
         <fieldset>
           <legend className="heading-3">Which water should we count?</legend>
           <p className="mt-1 text-[16px] text-ink-secondary">Studies draw the line in different places. Each step adds more of the water involved.</p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            {CALC_BOUNDARIES.map((b) => {
-              const unavailable = provider.estimates[profile][b].basis === "unavailable";
-              return (
-                <label key={b} className={tile}>
-                  <input className="sr-only" type="radio" name={`${uid}-b`} value={b} checked={boundary === b} onChange={() => setBoundary(b)} />
-                  <span className="flex items-center gap-2 font-bold">
-                    <span aria-hidden className="inline-block h-3 w-3 rounded-[3px]" style={{ background: SWATCH[b] }} />
-                    {BOUNDARY_LABEL[b]}
-                  </span>
-                  <span className="mt-1 text-[16px] leading-snug text-ink-secondary">{BOUNDARY_HELP[b]}</span>
-                  {unavailable && <span className="chip mt-3 self-start whitespace-normal leading-tight">No data for this choice</span>}
-                </label>
-              );
-            })}
+          <div className={`mt-3 grid gap-3 ${boundaryOptions.length > 2 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+            {boundaryOptions.map((b) => (
+              <label key={b} className={tile}>
+                <input className="sr-only" type="radio" name={`${uid}-b`} value={b} checked={choice.boundary === b} onChange={() => setBoundary(b)} />
+                <span aria-hidden className="mark" />
+                <span className="flex items-center gap-2 font-bold">
+                  <span aria-hidden className="inline-block h-3 w-3 rounded-[3px]" style={{ background: SWATCH[b] }} />
+                  {BOUNDARY_LABEL[b]}
+                </span>
+                <span className="mt-1 text-[16px] leading-snug text-ink-secondary">{BOUNDARY_HELP[b]}</span>
+              </label>
+            ))}
           </div>
         </fieldset>
+        )}
       </form>
 
-      <section aria-labelledby={`${uid}-res`} className="rounded-xl border border-border bg-surface-raised p-5 md:p-6 lg:sticky lg:top-6">
-        <h2 id={`${uid}-res`} className="heading-4 text-ink-secondary">
+      <section aria-labelledby={`${uid}-res`} className="card-pop relative p-6 pt-8 md:p-8 md:pt-9 lg:sticky lg:top-24">
+        <h2 id={`${uid}-res`} className="card-label">
           Your estimate
         </h2>
         <div aria-live="polite" aria-atomic="true">
@@ -228,22 +235,21 @@ export function Calculator({ data }: { data: CalculatorData }) {
             <div className="py-4">
               <p className="font-mono text-[28px] text-ink-secondary">No published data</p>
               <p className="mt-2">{est.note}</p>
-              <p className="mt-2 text-[16px] text-ink-secondary">Try another boundary or use, or choose “Other or not sure” to see the range published studies give.</p>
             </div>
           )}
         </div>
 
         <div className="mt-2 grid gap-3 border-t border-border pt-4">
           <div className="flex flex-wrap gap-1.5">
-            <span className="chip">
-              <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-[2px]" style={{ background: SWATCH[boundary] }} />
-              {BOUNDARY_LABEL[boundary]}
+            <span className="chip whitespace-normal leading-tight">
+              <span aria-hidden className="inline-block h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: SWATCH[choice.boundary] }} />
+              Counts {COUNTS[choice.boundary]}
             </span>
             <span className="chip">{BASIS_LABEL[est.basis]}</span>
           </div>
           {est.basis !== "unavailable" && <ConfidenceMeter level={confidenceFor(est.basis)} />}
           <details>
-            <summary className="inline-flex min-h-11 cursor-pointer items-center font-bold text-primary">How this was calculated</summary>
+            <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-accent-text">How this was calculated</summary>
             <div className="grid gap-2 text-[16px]">
               <p>{est.note}</p>
               {result && (
@@ -255,9 +261,7 @@ export function Calculator({ data }: { data: CalculatorData }) {
                 <ul className="flex flex-wrap gap-1.5" aria-label="Sources">
                   {sourceIds.map((id) => (
                     <li key={id}>
-                      <Link className="chip" href={`/research/#${id}`}>
-                        [{id}]
-                      </Link>
+                      <SourceLink className="chip" id={id} />
                     </li>
                   ))}
                 </ul>

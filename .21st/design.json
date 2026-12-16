@@ -1,0 +1,29 @@
+{
+  "decisions": [
+    {
+      "date": "2026-12-16",
+      "what": "Whole-site redesign",
+      "chosen": "Simple Analytics (light, friendly cards, pill buttons, chart card with a label pill) as the base look, with Featurebase's blue light-field hero, two-tone headings, tool tour and closing banner",
+      "references": [
+        "https://21st.dev/community/sites?site=www.simpleanalytics.com&section=02-section",
+        "https://21st.dev/community/sites?site=www.simpleanalytics.com&section=06-section",
+        "https://21st.dev/community/sites?site=www.simpleanalytics.com&section=08-section",
+        "https://21st.dev/community/sites?site=www.featurebase.app&section=01-section",
+        "https://21st.dev/community/sites?site=www.featurebase.app&section=04-section",
+        "https://21st.dev/community/sites?site=www.featurebase.app&section=09-section",
+        "https://21st.dev/community/sites?site=www.featurebase.app&section=16-section",
+        "https://21st.dev/community/sites?site=www.featurebase.app&section=17-section"
+      ],
+      "rules": "Structure, spacing and motion only: no other company's brand, copy, logos or testimonials. Water-blue accent, Space Grotesk, every number from data/sources.json."
+    },
+    {
+      "date": "2026-12-16",
+      "what": "AI picker with search and grouped options; glow cards in water blues",
+      "references": [
+        "https://21st.dev/@paceui/components/motion-ai-model-selector",
+        "https://21st.dev/@aadixc0de/components/model-picker",
+        "Spotlight Card (GlowCard) pasted by the owner"
+      ]
+    }
+  ]
+}

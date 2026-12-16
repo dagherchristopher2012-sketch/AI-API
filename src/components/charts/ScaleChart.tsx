@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { SourceLink } from "@/components/SourceLink";
 import { volumeText } from "@/lib/format";
 import { labelPlacement, useChartWidth } from "./useChartWidth";
 import { ScrollRegion } from "@/components/ScrollRegion";
@@ -41,12 +42,12 @@ export function ScaleChart({ rows, title, seriesLabel, partLabel }: { rows: Scal
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-1.5" aria-label="Legend">
           <span className="chip">
-            <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: "var(--chart-1)" }} />
+            <span aria-hidden className="inline-block h-2.5 w-2.5" style={{ background: "var(--chart-1)" }} />
             {seriesLabel}
           </span>
           {partLabel && (
             <span className="chip">
-              <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: "var(--chart-3)" }} />
+              <span aria-hidden className="inline-block h-2.5 w-2.5" style={{ background: "var(--chart-3)" }} />
               {partLabel}
             </span>
           )}
@@ -74,7 +75,7 @@ export function ScaleChart({ rows, title, seriesLabel, partLabel }: { rows: Scal
                   <td className="py-3 pr-3 font-mono tabular">{volumeText(r.ml)}</td>
                   {partLabel && <td className="py-3 pr-3 font-mono tabular">{r.part ? volumeText(r.part.ml) : "—"}</td>}
                   <td className="py-3 text-ink-secondary">
-                    {r.detail} {r.sourceId && <Link href={`/research/#${r.sourceId}`}>[{r.sourceId}]</Link>}
+                    {r.detail} {r.sourceId && <SourceLink id={r.sourceId} />}
                   </td>
                 </tr>
               ))}
@@ -100,10 +101,10 @@ export function ScaleChart({ rows, title, seriesLabel, partLabel }: { rows: Scal
               const place = labelPlacement(x(r.ml) + 8, 6, lab, 15, W);
               const show = () => setTip(`${r.label}: ${lab}. ${r.detail}`);
               return (
-                <g key={r.id} tabIndex={0} role="img" aria-label={`${r.label}: ${lab}${r.part ? `, of which ${r.part.label} ${volumeText(r.part.ml)}` : ""}. ${r.detail}`} onMouseEnter={show} onFocus={show} onMouseLeave={() => setTip(null)} onBlur={() => setTip(null)} className="outline-none focus-visible:[&_.hit]:stroke-[var(--focus)] focus-visible:[&_.hit]:[stroke-width:3]">
+                <g key={r.id} style={{ "--i": i } as React.CSSProperties} tabIndex={0} role="img" aria-label={`${r.label}: ${lab}${r.part ? `, of which ${r.part.label} ${volumeText(r.part.ml)}` : ""}. ${r.detail}`} onMouseEnter={show} onFocus={show} onMouseLeave={() => setTip(null)} onBlur={() => setTip(null)} className="outline-none focus-visible:[&_.hit]:stroke-[var(--focus)] focus-visible:[&_.hit]:[stroke-width:3]">
                   <rect x={0} y={rowTop} width={W} height={rowH} fill="transparent" />
                   <text x={narrow ? X0 : 0} y={narrow ? rowTop + 20 : y + 6} fontSize={narrow ? 16 : 17} fill="var(--ink)">{r.label}</text>
-                  <line x1={X0} x2={x(r.ml)} y1={y} y2={y} stroke="var(--chart-grid)" strokeWidth={2} />
+                  <line className="grow" x1={X0} x2={x(r.ml)} y1={y} y2={y} stroke="var(--chart-grid)" strokeWidth={2} />
                   {r.part && <circle cx={x(r.part.ml)} cy={y} r={7} fill="var(--chart-3)" stroke="var(--surface-raised)" strokeWidth={2} />}
                   <circle className="hit" cx={x(r.ml)} cy={y} r={8} fill="var(--chart-1)" stroke="var(--surface-raised)" strokeWidth={2} />
                   <text x={place.anchor === "start" ? place.x : x(r.ml) - 14} y={y + 5} textAnchor={place.anchor} fontSize="15" fontFamily="var(--font-mono)" fill="var(--ink)">{lab}</text>

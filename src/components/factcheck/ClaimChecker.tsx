@@ -8,6 +8,8 @@
  */
 import { useId, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { GlowCard } from "@/components/ui/spotlight-card";
+import { WaterRippleButton } from "@/components/ui/waterripplebutton";
 import { VerdictBadge } from "@/components/VerdictBadge";
 import type { VerdictT } from "@/data/schema";
 import { closestMyths, type MythSummary } from "@/lib/claim-match";
@@ -89,31 +91,31 @@ export function ClaimChecker({ myths }: { myths: MythSummary[] }) {
   }
 
   return (
-    <div className="max-w-[820px]">
-      <form onSubmit={submit} className="grid gap-3">
-        <label htmlFor={`${id}-claim`} className="font-bold">
+    <div className="mx-auto max-w-[860px]">
+      <form onSubmit={submit} className="card-pop grid gap-4 p-4 md:p-5">
+        <label htmlFor={`${id}-claim`} className="sr-only">
           Your claim
         </label>
-        <p id={`${id}-help`} className="-mt-2 text-[16px] text-ink-secondary">
-          A sentence about AI and water, for example something you read or heard. Please don&apos;t include personal information.
+        <p id={`${id}-help`} className="sr-only">
+          A sentence about AI and water. Please don&apos;t include personal information.
         </p>
         <textarea
           id={`${id}-claim`}
           aria-describedby={`${id}-help ${id}-count`}
           value={claim}
           maxLength={MAX}
-          rows={3}
+          rows={2}
           onChange={(e) => setClaim(e.target.value)}
-          className="w-full rounded-md border border-border-strong bg-surface p-3 text-[18px]"
-          placeholder="e.g. Asking a chatbot one question uses a litre of water"
+          className="field resize-none !border-0 !bg-transparent !shadow-none text-[clamp(20px,2.2vw,26px)] font-medium leading-snug focus:!shadow-none"
+          placeholder="Asking a chatbot one question uses a litre of water"
         />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span id={`${id}-count`} className="text-[14px] text-ink-muted tabular">
+          <span id={`${id}-count`} className="pl-3 text-[14px] text-ink-muted tabular">
             {claim.length} / {MAX}
           </span>
-          <button type="submit" className="btn btn-primary" disabled={busy} aria-disabled={busy}>
+          <WaterRippleButton type="submit" size="lg" shape="pill" disabled={busy} aria-disabled={busy}>
             {busy ? "Checking…" : "Check this claim"}
-          </button>
+          </WaterRippleButton>
         </div>
       </form>
 
@@ -126,7 +128,7 @@ export function ClaimChecker({ myths }: { myths: MythSummary[] }) {
             {matches.length ? (
               <ul className="mt-3 grid gap-3">
                 {matches.map((m) => (
-                  <li key={m.id} className="rounded-lg border border-border bg-surface p-4">
+                  <li key={m.id} className="card p-5">
                     <VerdictBadge verdict={m.verdict} />
                     <p className="mt-2 font-bold">
                       <a href={`#${m.id.toLowerCase()}`}>{m.claim}</a>
@@ -143,7 +145,7 @@ export function ClaimChecker({ myths }: { myths: MythSummary[] }) {
 
         {busy && <p className="text-ink-secondary">Checking against our research library…</p>}
         {error && (
-          <p role="alert" className="rounded-md border border-border-strong bg-surface-alt p-4">
+          <p role="alert" className="border-t border-border py-4">
             {error} The <Link href="/research/">research library</Link> has every source we use.
           </p>
         )}
@@ -155,7 +157,7 @@ export function ClaimChecker({ myths }: { myths: MythSummary[] }) {
 
 function AiResult({ r }: { r: Result }) {
   return (
-    <section aria-labelledby="ai-result-h" className="rounded-xl border border-border bg-surface-raised p-5 md:p-7">
+    <GlowCard as="section" aria-labelledby="ai-result-h" className="p-6 md:p-8">
       <p className="label-mono text-ink-muted">AI assessment · grounded in our research library</p>
       <h3 id="ai-result-h" className="heading-3 mt-2">
         {r.centralClaim}
@@ -168,7 +170,7 @@ function AiResult({ r }: { r: Result }) {
       {r.points.length > 0 && (
         <ul className="mt-5 grid gap-3">
           {r.points.map((p, i) => (
-            <li key={i} className="rounded-lg border border-border bg-surface p-4">
+            <li key={i} className="border-t border-border py-4">
               <span className="chip">{KIND[p.kind]}</span>
               <p className="mt-2">{p.text}</p>
               {p.figures.map((f) => (
@@ -212,6 +214,6 @@ function AiResult({ r }: { r: Result }) {
         the library and rejects answers with numbers that aren&apos;t in our sources, but the AI can still get things wrong. Check the sources before relying on it.
         {r.cached && " This answer was saved from an earlier identical question."}
       </p>
-    </section>
+    </GlowCard>
   );
 }

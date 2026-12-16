@@ -1,11 +1,11 @@
 "use client";
-import { useState } from "react";
-import Link from "next/link";
+import { SourceLink } from "@/components/SourceLink";
 import type { VerdictT } from "@/data/schema";
-import { VerdictBadge, verdictLabel } from "@/components/VerdictBadge";
+import { VerdictBadge } from "@/components/VerdictBadge";
 import { BoundaryChip, MethodChip } from "@/components/Evidence";
 import type { BoundaryT, Figure } from "@/data/schema";
 import { formatDate } from "@/lib/format";
+import { GlowCard } from "@/components/ui/spotlight-card";
 
 /** A myth with its evidence already resolved on the server, so the client needs no dataset. */
 export interface MythView {
@@ -25,50 +25,21 @@ export interface MythView {
   }[];
 }
 
-const ORDER: VerdictT[] = ["supported", "partially-supported", "misleading", "unsupported", "insufficient-evidence"];
-
 export function MythList({ myths }: { myths: MythView[] }) {
-  const [filter, setFilter] = useState<VerdictT | "all">("all");
-  const counts = Object.fromEntries(ORDER.map((v) => [v, myths.filter((m) => m.verdict === v).length])) as Record<VerdictT, number>;
-  const shown = filter === "all" ? myths : myths.filter((m) => m.verdict === filter);
-
   return (
     <div>
-      <div role="group" aria-label="Filter by verdict" className="flex flex-wrap gap-2">
-        {(["all", ...ORDER] as const).map((v) => {
-          const n = v === "all" ? myths.length : counts[v];
-          if (n === 0) return null;
-          return (
-            <button
-              key={v}
-              type="button"
-              aria-pressed={filter === v}
-              onClick={() => setFilter(v)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border-strong bg-surface px-3 text-[16px] aria-pressed:border-primary aria-pressed:bg-surface-tint aria-pressed:font-bold"
-            >
-              {v === "all" ? "All claims" : verdictLabel(v)}
-              <span className="font-mono text-[14px] text-ink-muted">{n}</span>
-            </button>
-          );
-        })}
-      </div>
-      <p className="sr-only" aria-live="polite">
-        Showing {shown.length} of {myths.length} claims.
-      </p>
-
-      <ol className="mt-8 grid gap-6">
-        {shown.map((m) => (
-          <li key={m.id} id={m.id.toLowerCase()} className="scroll-mt-24 rounded-xl border border-border bg-surface-raised p-5 md:p-7">
-            <p className="label-mono text-ink-muted">The claim</p>
-            <h3 className="heading-3 mt-2 max-w-[38ch]">“{m.claim}”</h3>
+      <ol className="mt-8 grid gap-4 lg:grid-cols-2">
+        {myths.map((m) => (
+          <GlowCard as="li" key={m.id} id={m.id.toLowerCase()} className="scroll-mt-24 p-6 md:p-8">
+            <h3 className="max-w-[38ch] text-[22px] font-semibold leading-tight tracking-[-0.01em]">“{m.claim}”</h3>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <VerdictBadge verdict={m.verdict} />
               <span className="text-[14px] text-ink-muted">Last checked {formatDate(m.lastVerified)}</span>
             </div>
-            <p className="measure mt-4 text-[19px] leading-relaxed">{m.short}</p>
+            <p className="measure mt-3 text-[18px] leading-relaxed text-ink-secondary">{m.short}</p>
 
             <details className="group mt-4">
-              <summary className="inline-flex min-h-11 cursor-pointer items-center font-bold text-primary">
+              <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-accent-text">
                 <span className="group-open:hidden">Show the evidence</span>
                 <span className="hidden group-open:inline">Hide the evidence</span>
               </summary>
@@ -85,12 +56,12 @@ export function MythList({ myths }: { myths: MythView[] }) {
                 </div>
                 <div>
                   <h4 className="heading-4">Evidence</h4>
-                  <ul className="mt-3 grid gap-3">
+                  <ul className="mt-3 grid">
                     {m.evidence.map((e, i) => (
-                      <li key={i} className="rounded-lg border border-border bg-surface p-4">
+                      <li key={i} className="border-t border-border py-4">
                         {e.figure ? (
                           <>
-                            <p className="font-mono text-[20px] tabular text-ink">{e.figure.valueText}</p>
+                            <p className="num text-[22px] font-medium text-ink">{e.figure.valueText}</p>
                             <p className="mt-1 text-[16px] text-ink-secondary">{e.figure.label}, {e.figure.per}</p>
                           </>
                         ) : (
@@ -101,7 +72,7 @@ export function MythList({ myths }: { myths: MythView[] }) {
                           {e.figure && <BoundaryChip boundary={e.figure.boundary} />}
                           {e.figure && <MethodChip method={e.figure.method} />}
                           <span className="chip">{e.sourceKind}</span>
-                          <Link className="chip" href={`/research/#${e.sourceId}`}>[{e.sourceId}]</Link>
+                          <SourceLink className="chip" id={e.sourceId} />
                         </div>
                       </li>
                     ))}
@@ -109,7 +80,7 @@ export function MythList({ myths }: { myths: MythView[] }) {
                 </div>
               </div>
             </details>
-          </li>
+          </GlowCard>
         ))}
       </ol>
     </div>

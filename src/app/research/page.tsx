@@ -23,40 +23,35 @@ export default function ResearchPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Research"
-        title="Every number, traced to its source"
-        lead="This library is the single source of truth for the whole site. The calculator, comparisons and myth checks only use figures recorded here, each with what it measures, how, and its limits."
+        title="Every number,"
+        quiet="traced to its source."
+        lead="Every figure on this site comes from one of these sources. Each entry says what it measures, how, and its limits."
       >
         <p className="mt-6 text-[16px] text-ink-muted">
-          Dataset version <span className="font-mono">{meta.version}</span> · updated {formatDate(meta.updated)} · {sources.length} sources ·{" "}
-          {figures.length} figures · next review due {formatDate(meta.nextReviewDue)} ·{" "}
+          {sources.length} sources · updated {formatDate(meta.updated)} · <Link href="/research/method/">How the calculator works</Link> ·{" "}
           <a href="/data/dataset.json" download>
-            Download the dataset (JSON)
-          </a>{" "}
-          · <Link href="/research/method/">How the calculator works</Link>
+            Download the data
+          </a>
         </p>
       </PageIntro>
 
-      <section className="container-page py-12" aria-labelledby="distinctions">
-        <h2 id="distinctions" className="heading-2">
-          Six distinctions that explain most disagreements
-        </h2>
-        <dl className="mt-6 grid gap-x-10 md:grid-cols-2">
-          {DISTINCTIONS.map(([term, def]) => (
-            <div key={term} className="border-t border-border py-5">
-              <dt className="heading-4">{term}</dt>
-              <dd className="mt-1 text-ink-secondary">{def}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="border-t border-border bg-surface-alt" aria-labelledby="library">
-        <div className="container-page py-12">
-          <h2 id="library" className="heading-2">
+      <section aria-labelledby="library">
+        <div className="container-page pb-24 pt-2">
+          <h2 id="library" className="sr-only">
             Sources
           </h2>
           <ResearchLibrary sources={sources} figures={figures} />
+          <details className="fold mt-10">
+            <summary>Why studies disagree: six distinctions</summary>
+            <dl className="grid gap-x-10 pb-4 md:grid-cols-2">
+              {DISTINCTIONS.map(([term, def]) => (
+                <div key={term} className="border-t border-border py-4">
+                  <dt className="font-semibold">{term}</dt>
+                  <dd className="mt-1 text-ink-secondary">{def}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
         </div>
       </section>
     </>

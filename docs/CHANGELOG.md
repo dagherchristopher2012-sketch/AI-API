@@ -1,5 +1,17 @@
 # Changelog
 
+## Impact counts (16 December 2026)
+
+- New "Impact so far" section on the home page: how many people worked out their AI water use, chose a change on Reduce, and checked a claim, all time and this month, plus the three most-chosen changes once 10 people have chosen one.
+- Anonymous by design: the page sends only the kind of event (`{"event":"estimate"}`), at most once a day per kind from a browser, and nothing from browsers that ask not to be tracked. The Worker keeps running totals only (`POST/GET /api/impact`, Durable Object `ImpactStats`, migration v2) and limits each visitor to 12 events a day. Claim checks are counted by the Worker itself.
+- The section only appears when the AI service is reachable, so it never shows a placeholder number.
+
+## AI picker and glow cards (16 December 2026)
+
+- New AI picker with search, after the 21st.dev "AI Model Selector" (paceui) and "Model Picker" (chatcn), rewritten without new packages. Used on Home, Calculate and Reduce.
+- Added Claude, Microsoft Copilot, Meta AI, Grok, DeepSeek and Perplexity. None has published a per-prompt water figure in our sources, so each uses the same published-studies range as "Another AI, or not sure", and the picker groups them under "No figure of its own".
+- Glow cards (after the 21st.dev "Spotlight Card") in the site's water blues on Home, Calculate, Reduce and Fact-Check. Plain cards on touch screens and with reduced motion.
+
 ## Dataset 0.1.0 (15 December 2026)
 
 - First release: 17 sources, 51 figures, 10 myth checks, 7 lessons, 14 quiz questions.
@@ -8,6 +20,38 @@
 - Corrected the WRI Aqueduct source against its technical note: baseline water stress compares total water *demand* (not withdrawals) with renewable supply. Added WRI's own caveats: the results are not validated, and the indicator has limited value at a local scale.
 
 ## Site
+
+### New look (16 December 2026)
+
+- Whole site redesigned in a light, friendly style after Simple Analytics and Featurebase (captured on 21st.dev; layout and motion only, our own words, numbers and colours). Space Grotesk replaces Libre Franklin; white cards, soft borders, pill buttons, a water-blue accent; light and dark themes kept.
+- Home: a blue hero with a slowly moving light field (`src/components/ui/light-field.tsx`, our own WebGL; still under reduced motion, paused off screen), a two-tone headline, and the live estimate in a card that compares your year with a shower, a washing-machine load and a toilet flush, with a switch to include power-plant water where the provider publishes it. Then three evidence cards, a tour of the four tools with real previews, "what we do / what we don't", and a closing banner.
+- The 3D droplet hero (`droplet.ts`, `WaterHero.tsx`) is removed. Reduce questions moved to `src/lib/reduce-questions.ts`.
+- Calculate, Reduce, Fact-Check and Sources use the same cards, two-tone page titles and folding sections.
+
+### Cleaner design (16 December 2026)
+
+- Home hero: the live estimate now sits beside a 3D water droplet, in the spirit of the 21st.dev Spline robot hero but drawn by our own WebGL shader (`src/components/home/droplet.ts`), under a light beam (21st.dev "Spotlight" by Aceternity UI). The drop leans toward the pointer, grows with your yearly water and sends ripples across the pool when the number changes or you click it. One still frame under reduced motion. Runs entirely on the site: no outside requests.
+- Reduce is now one question at a time (five plain-language questions), ending in one clear change with its saving in % and litres a year and an "I’ll try this" button. Other suggestions and the method sit underneath, the method folded away. Replaces the slider form (`Optimizer.tsx`); the calculation (`lib/optimize.ts`, `lib/coach.ts`) is unchanged.
+- Water ripple buttons (21st.dev "Water Ripple Button", MIT, in `src/components/ui/waterripplebutton.tsx`) for the two main actions: "Check this claim" and Reduce's "I’ll try this". Pressing one sends ripples through it; it uses the site font and follows the light or dark theme, a soft glow replaces the motion under reduced motion, and plain buttons show where WebGL is missing.
+- Less on every page: Calculate drops the direct-use chart and folds "why numbers differ" away; Fact-Check puts the claim box first and drops the verdict filters; Sources keeps search and "reported by", with the six distinctions folded away.
+- New `src/components/ui` folder (shadcn convention) with `splite.tsx`, `spotlight.tsx` and `card.tsx`, plus `cn()` in `src/lib/utils.ts`. New dependencies: clsx, tailwind-merge, and @splinetool/runtime + @splinetool/react-spline for `splite.tsx` (not used on any page yet; a Spline scene would need the hosts noted in `scripts/write-headers.ts`).
+- Report-style pages throughout: no boxed cards or tinted panels; claims, sources and tips are ruled rows. Choices use a small square mark, sliders a thin line with a square handle, inputs a single underline.
+- Sources are named the way people cite them ("Google, 2025", "Li et al., 2025") instead of codes like [LI-2025].
+- Verdicts are a coloured icon next to the word in ink, not a coloured badge. The amber "partially supported" colour no longer looks muddy.
+- Charts draw in row by row the first time they scroll into view (still under reduced motion).
+- Links in the footer, header and home page are at least 44px tall for touch.
+- Browser tab title is plain ("AI Water Guide: how much water your AI use takes") instead of the tagline.
+- Cut to what people need: removed the Learn, Explore and Solutions pages and the model-energy comparison. Their data files stay in `data/` and still validate. The Worker's `/api/learn` endpoint is now unused.
+- Removed every choice with no data: Anthropic Claude (no published figure) is gone from the calculator and charts ("Another AI, or not sure" covers it), and the calculator and Reduce page only offer the uses and water boundaries a provider has figures for.
+- New look: UI type 1 "Report" (warm paper, ink, Libre Franklin, square corners) with a type 3 home hero: a live estimate beside a 3D water droplet that reacts to the number and the pointer.
+- Volumes stay in litres up to 100,000 L (was m³ from 1,000 L).
+
+- Home page cut to three parts: the tagline with two buttons, the "guess first" question, and three short ideas.
+- Main menu cut to five links (Calculate, Optimize, Fact-Check, Learn, Research). Explore and Solutions are in the footer and linked from Calculate, Optimize and the home page.
+- Removed the small uppercase labels above page titles. Labels and tags now use sentence case. Shorter footer.
+- Solutions: the evidence-label key is now a collapsible line.
+- Calculate: the product water footprint chart now includes AI for scale (Mistral's lifecycle figure per reply, and our estimate for a year at 20 replies a day).
+- AI Worker: `npm run setup:ai` (or `Set up AI key.command`) deploys it and saves the Anthropic key to Cloudflare. `/api/health` now reports `keySet`.
 
 ### Stage 6: launch preparation
 

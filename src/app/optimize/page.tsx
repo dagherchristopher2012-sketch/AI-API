@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/PageIntro";
-import { Optimizer } from "@/components/optimizer/Optimizer";
+import { ReduceFlow } from "@/components/optimizer/ReduceFlow";
 import { getCalculatorData } from "@/data/calculator";
 import { getSwitchSaving } from "@/data/optimizer";
 import { figures } from "@/data";
 
 export const metadata: Metadata = {
-  title: "Optimize",
-  description: "See how changing a few AI habits could change your estimated water footprint, with personalised, evidence-based suggestions.",
+  title: "Reduce",
+  description: "Answer five quick questions and get one simple change that cuts the water your AI use takes.",
 };
 
 export default function Page() {
@@ -15,12 +15,12 @@ export default function Page() {
   return (
     <>
       <PageIntro
-        eyebrow="Optimize"
-        title="Use AI well, with less waste"
-        lead="Try changing a few habits and see what it would do to your estimated footprint. The goal is getting the same value from AI with fewer wasted prompts, not giving it up."
+        title="Find your one change."
+        quiet="Five quick questions."
+        lead="Answer in plain words, then get one simple thing to do that cuts the water your AI use takes. Nothing you answer leaves this device."
       />
-      <section className="container-page py-12">
-        <Optimizer data={getCalculatorData()} sw={getSwitchSaving()} figureSource={figureSource} />
+      <section className="container-page pb-24 pt-2">
+        <ReduceFlow data={getCalculatorData()} sw={getSwitchSaving()} figureSource={figureSource} />
       </section>
     </>
   );

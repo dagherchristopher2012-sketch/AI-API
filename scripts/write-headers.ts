@@ -14,6 +14,8 @@ const api = process.env.NEXT_PUBLIC_API_URL ? new URL(process.env.NEXT_PUBLIC_AP
 const csp = [
   "default-src 'self'",
   // Next.js static export inlines small bootstrap scripts; there is no server to add nonces.
+  // Using a Spline scene (src/components/ui/splite.tsx) would also need 'wasm-unsafe-eval' here, and
+  // https://prod.spline.design https://cdn.spline.design https://unpkg.com in connect-src.
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",

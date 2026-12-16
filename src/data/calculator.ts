@@ -51,6 +51,8 @@ const googleNoAverage =
 const google: ProviderOption = {
   id: "google",
   name: "Google Gemini",
+  maker: "Google",
+  published: true,
   reference: "Gemini Apps text prompts, measured May 2025",
   estimates: {
     everyday: {
@@ -73,6 +75,8 @@ const google: ProviderOption = {
 const openai: ProviderOption = {
   id: "openai",
   name: "OpenAI ChatGPT",
+  maker: "OpenAI",
+  published: true,
   reference: "ChatGPT and Codex queries, July 2026",
   estimates: {
     everyday: {
@@ -108,6 +112,8 @@ const mistralSplit = "Mistral has published a lifecycle figure only; it has not 
 const mistral: ProviderOption = {
   id: "mistral",
   name: "Mistral Le Chat",
+  maker: "Mistral AI",
+  published: true,
   reference: "One 400-token response, lifecycle analysis 2025",
   estimates: {
     everyday: {
@@ -119,16 +125,6 @@ const mistral: ProviderOption = {
       ),
     },
     mixed: allUnavailable("Mistral's figure is for a single 400-token response. It has not published figures for longer or more demanding tasks."),
-  },
-};
-
-const anthropic: ProviderOption = {
-  id: "anthropic",
-  name: "Anthropic Claude",
-  reference: "No per-prompt disclosure found",
-  estimates: {
-    everyday: allUnavailable("We have not found a published per-prompt water or energy figure from Anthropic (last checked 15 Dec 2026). Choose “Other or not sure” for the range independent studies give."),
-    mixed: allUnavailable("We have not found a published per-prompt water or energy figure from Anthropic (last checked 15 Dec 2026). Choose “Other or not sure” for the range independent studies give."),
   },
 };
 
@@ -154,10 +150,33 @@ const otherEstimates: Record<CalcBoundary, import("@/lib/calc").PerPromptEstimat
 };
 const other: ProviderOption = {
   id: "other",
-  name: "Other or not sure",
-  reference: "Range from published studies",
+  name: "Another AI, or not sure",
+  maker: "Any AI",
+  published: false,
+  reference: "The range published studies give",
   estimates: { everyday: otherEstimates, mixed: otherEstimates },
 };
+
+/**
+ * Popular AIs whose makers have not published a per-prompt water figure in any source we hold. They are listed so
+ * people can find their AI, and they get exactly the same study range as "Another AI": no figure is invented.
+ */
+const withoutFigure = (id: string, name: string, maker: string): ProviderOption => ({
+  id,
+  name,
+  maker,
+  published: false,
+  reference: `We have no per-prompt water figure from ${maker}, so this is the range published studies give`,
+  estimates: { everyday: otherEstimates, mixed: otherEstimates },
+});
+const unpublished: ProviderOption[] = [
+  withoutFigure("claude", "Claude", "Anthropic"),
+  withoutFigure("copilot", "Microsoft Copilot", "Microsoft"),
+  withoutFigure("meta-ai", "Meta AI", "Meta"),
+  withoutFigure("grok", "Grok", "xAI"),
+  withoutFigure("deepseek", "DeepSeek", "DeepSeek"),
+  withoutFigure("perplexity", "Perplexity", "Perplexity"),
+];
 
 // ---------------------------------------------------------------- comparators (direct household use only)
 
@@ -175,7 +194,7 @@ export const PROFILES: { id: ProfileId; label: string; help: string }[] = [
 ];
 
 export function getCalculatorData(): CalculatorData {
-  const providers = [google, openai, mistral, anthropic, other];
+  const providers = [google, openai, mistral, ...unpublished, other];
   const used = new Set<string>();
   for (const p of providers)
     for (const prof of Object.values(p.estimates)) for (const e of Object.values(prof)) e.figureIds.forEach((id) => used.add(id));

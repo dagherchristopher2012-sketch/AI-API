@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NAV } from "@/lib/site";
+import { ALL_PAGES as NAV } from "@/lib/site";
 
 export default function NotFound() {
   return (

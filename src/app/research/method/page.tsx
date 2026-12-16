@@ -26,8 +26,8 @@ export default function MethodPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Research · Method"
-        title="How the calculator works"
+        title="How the calculator works."
+        quiet="Every choice, set out."
         lead="The arithmetic is simple. The hard part is choosing figures honestly. This page sets out every choice we made, so you can check it or disagree with it."
       />
       <div className="container-page grid gap-12 py-12">
@@ -36,7 +36,7 @@ export default function MethodPage() {
             The formula
           </h2>
           <p className="mt-3">Your yearly estimate is:</p>
-          <p className="mt-3 rounded-md bg-surface-alt p-4 font-mono text-[16px]">water per prompt × prompts per day × 365</p>
+          <p className="mt-3 border-y border-border py-3 text-[18px] font-medium">water per prompt × prompts per day × 365</p>
           <p className="mt-3 text-ink-secondary">
             A month is a year divided by twelve. Results are rounded to two significant figures, because none of the underlying figures is more precise than
             that. Everything runs in your browser, and nothing you enter is sent anywhere.
@@ -119,7 +119,14 @@ export default function MethodPage() {
           <h2 id="providers" className="heading-2">
             Every estimate the calculator can show
           </h2>
-          <p className="mt-3 measure text-ink-secondary">This table is generated from the same configuration the calculator uses.</p>
+          <p className="mt-3 measure text-ink-secondary">
+            This table is generated from the same configuration the calculator uses.{" "}
+            {data.providers
+              .filter((p) => !p.published && p.id !== "other")
+              .map((p) => p.name)
+              .join(", ")}{" "}
+            have no published per-prompt water figure in our sources, so they use the same range as “Another AI, or not sure”.
+          </p>
           <ScrollRegion label="How each provider estimate is built" className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[860px] border-collapse text-left text-[16px]">
               <thead>
@@ -132,7 +139,7 @@ export default function MethodPage() {
                 </tr>
               </thead>
               <tbody>
-                {data.providers.flatMap((p) =>
+                {data.providers.filter((p) => p.published || p.id === "other").flatMap((p) =>
                   PROFILES.flatMap((pr) =>
                     CALC_BOUNDARIES.map((b) => {
                       const e = p.estimates[pr.id][b];
@@ -162,7 +169,7 @@ export default function MethodPage() {
             <li>Which data centre answered your prompt. Nobody outside the provider knows, so we never suggest it.</li>
             <li>Model-specific water use. No provider publishes water per model, and we will not invent it.</li>
             <li>Training water, which is shared across every user of a model and is not included in per-prompt figures.</li>
-            <li>Local impact. The same volume matters more in a water-stressed basin; see <Link href="/explore/">Explore</Link>.</li>
+            <li>Local impact. The same volume matters more in a water-stressed basin.</li>
             <li>Images, video and audio on their own. A measured study found generating an image uses far more energy than generating text, but no provider publishes water per image.</li>
             <li>Whether company figures are accurate. They are not independently audited, which is why we label them company-reported.</li>
           </ul>

@@ -16,17 +16,6 @@ const EVIDENCE_LABEL: Record<Source["evidenceType"], string> = {
   "programme-guidance": "Programme guidance",
 };
 
-const TOPIC_LABEL: Record<Source["topics"][number], string> = {
-  "per-prompt": "Per prompt",
-  training: "Training",
-  "data-centres": "Data centres",
-  electricity: "Electricity",
-  methodology: "Methodology",
-  "everyday-water": "Everyday water",
-  "water-stress": "Water stress",
-  solutions: "Solutions",
-};
-
 function figureValue(f: Figure) {
   const n = (x: number) => x.toLocaleString("en-GB", { maximumFractionDigits: 6 });
   if (f.value !== undefined) return `${f.qualifier ? f.qualifier + " " : ""}${n(f.value)} ${f.unit}`;
@@ -35,49 +24,27 @@ function figureValue(f: Figure) {
 
 export function ResearchLibrary({ sources, figures }: { sources: Source[]; figures: Figure[] }) {
   const [q, setQ] = useState("");
-  const [type, setType] = useState("");
-  const [topic, setTopic] = useState("");
   const [who, setWho] = useState("");
 
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return sources.filter((s) => {
-      if (type && s.evidenceType !== type) return false;
-      if (topic && !s.topics.includes(topic as Source["topics"][number])) return false;
       if (who && s.independence !== who) return false;
       if (!needle) return true;
       const hay = [s.id, s.title, s.authors.join(" "), s.organisation ?? "", s.summary, ...s.keyFindings].join(" ").toLowerCase();
       return hay.includes(needle);
     });
-  }, [sources, q, type, topic, who]);
+  }, [sources, q, who]);
 
-  const select = "min-h-11 w-full min-w-0 rounded-md border border-border-strong bg-surface px-3 text-[16px] text-ink";
+  const select = "field";
   return (
     <div className="mt-6">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]" role="search">
-        <label className="grid gap-1 text-[16px] font-bold">
+      <div className="grid gap-x-8 gap-y-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:max-w-[1000px]" role="search">
+        <label className="grid gap-1 text-[14px] text-ink-muted">
           Search
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Title, author, finding…" className={select} />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search titles, authors and findings" className={select} />
         </label>
-        <label className="grid gap-1 text-[16px] font-bold">
-          Evidence type
-          <select value={type} onChange={(e) => setType(e.target.value)} className={select}>
-            <option value="">All types</option>
-            {Object.entries(EVIDENCE_LABEL).map(([k, v]) => (
-              <option key={k} value={k}>{v}</option>
-            ))}
-          </select>
-        </label>
-        <label className="grid gap-1 text-[16px] font-bold">
-          Topic
-          <select value={topic} onChange={(e) => setTopic(e.target.value)} className={select}>
-            <option value="">All topics</option>
-            {Object.entries(TOPIC_LABEL).map(([k, v]) => (
-              <option key={k} value={k}>{v}</option>
-            ))}
-          </select>
-        </label>
-        <label className="grid gap-1 text-[16px] font-bold">
+        <label className="grid gap-1 text-[14px] text-ink-muted">
           Reported by
           <select value={who} onChange={(e) => setWho(e.target.value)} className={select}>
             <option value="">Anyone</option>
@@ -90,14 +57,13 @@ export function ResearchLibrary({ sources, figures }: { sources: Source[]; figur
         Showing {shown.length} of {sources.length} sources
       </p>
 
-      <ol className="mt-4 grid gap-4">
+      <ol className="mt-4 grid">
         {shown.map((s) => {
           const figs = figures.filter((f) => f.sourceId === s.id);
           return (
-            <li key={s.id} id={s.id} className="scroll-mt-24 rounded-lg border border-border bg-surface-raised p-4 md:p-6">
+            <li key={s.id} id={s.id} className="scroll-mt-24 border-t border-border py-8">
               <article aria-labelledby={`${s.id}-t`}>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="chip max-w-full overflow-hidden text-ellipsis">[{s.id}]</span>
                   <span className="chip whitespace-normal">{EVIDENCE_LABEL[s.evidenceType]}</span>
                   <span className="chip">{s.independence === "company-reported" ? "Company-reported" : "Independent"}</span>
                 </div>
@@ -105,14 +71,14 @@ export function ResearchLibrary({ sources, figures }: { sources: Source[]; figur
                   {s.title}
                 </h3>
                 <p className="mt-1 text-[16px] text-ink-secondary">
-                  {s.authors.join(", ")}
+                  {s.authors.length > 3 ? `${s.authors.slice(0, 3).join(", ")} and others` : s.authors.join(", ")}
                   {s.organisation ? ` · ${s.organisation}` : ""} · {formatDate(s.published)}
                   {s.version ? ` · ${s.version}` : ""}
                 </p>
                 {s.review && <p className="mt-1 text-[16px] text-ink-secondary">Review: {s.review}</p>}
                 {s.verification === "secondary" && (
-                  <p className="mt-3 flex items-start gap-2 rounded-sm bg-verdict-misleading-bg p-3 text-[16px] text-verdict-misleading">
-                    <TriangleAlert size={20} strokeWidth={1.75} aria-hidden className="mt-0.5 shrink-0" />
+                  <p className="mt-3 flex items-start gap-2 text-[16px] text-ink-secondary">
+                    <TriangleAlert size={18} strokeWidth={2} aria-hidden className="mt-0.5 shrink-0 text-[var(--verdict-misleading)]" />
                     We could not read the original document; this entry relies on a secondary summary and is not used in calculations.
                   </p>
                 )}

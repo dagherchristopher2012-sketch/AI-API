@@ -15,10 +15,10 @@ export function verdictLabel(v: VerdictT) {
 
 /** Icon + word + colour, always together. */
 export function VerdictBadge({ verdict }: { verdict: VerdictT }) {
-  const { label, Icon, fg, bg } = VERDICTS[verdict];
+  const { label, Icon, fg } = VERDICTS[verdict];
   return (
-    <span className="inline-flex items-center gap-2 rounded-sm py-2 pl-2.5 pr-3.5 text-[16px] font-bold leading-tight" style={{ color: fg, background: bg }}>
-      <Icon size={20} strokeWidth={1.75} aria-hidden />
+    <span className="inline-flex items-center gap-2 text-[16px] font-semibold leading-tight text-ink">
+      <Icon size={18} strokeWidth={2} aria-hidden style={{ color: fg }} />
       {label}
     </span>
   );

@@ -57,7 +57,8 @@ describe("formatting", () => {
   it("picks a readable unit", () => {
     expect(formatVolumeMl(260)).toEqual({ value: "260", unit: "mL" });
     expect(formatVolumeMl(1900)).toEqual({ value: "1.9", unit: "L" });
-    expect(formatVolumeMl(2_500_000)).toEqual({ value: "2.5", unit: "m³" });
+    expect(formatVolumeMl(2_500_000)).toEqual({ value: "2,500", unit: "L" });
+    expect(formatVolumeMl(250_000_000)).toEqual({ value: "250", unit: "m³" });
   });
   it("writes ranges in one unit", () => {
     expect(rangeText(10, 50)).toBe("10–50 mL");

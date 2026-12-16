@@ -48,41 +48,34 @@ export default function Page() {
   return (
     <>
       <PageIntro
-        eyebrow="Fact-Check"
-        title="Myth vs reality"
-        lead="Common claims about AI and water, checked against published evidence. The aim is not to defend AI or attack it, but to show what the evidence does and does not say."
+        title="Check a claim"
+        quiet="about AI and water."
+        lead="Type something you’ve heard or read. We show what the published evidence says, or browse the claims we’ve already checked below."
       />
-      <section className="container-page py-12" aria-labelledby="verdicts-h">
-        <h2 id="verdicts-h" className="sr-only">What the verdicts mean</h2>
-        <details className="max-w-[820px] rounded-xl border border-border bg-surface-alt p-5">
-          <summary className="min-h-11 cursor-pointer font-bold">What the five verdicts mean</summary>
-          <dl className="mt-4 grid gap-3">
-            {VERDICT_MEANING.map(([v, text]) => (
-              <div key={v} className="grid items-center gap-2 sm:grid-cols-[230px_1fr]">
-                <dt><VerdictBadge verdict={v} /></dt>
-                <dd className="m-0 text-ink-secondary">{text}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-4 text-[16px] text-ink-secondary">
-            Verdicts rest only on the sources in our <Link href="/research/">research library</Link>. When we do arithmetic on published figures, the text says so.
-          </p>
-        </details>
+      <section id="check" className="container-page scroll-mt-24 pb-10" aria-label="Check a claim">
+        <ClaimChecker myths={myths.map((m) => ({ id: m.id, claim: m.claim, verdict: m.verdict, short: m.short }))} />
       </section>
-      <section className="container-page pb-16" aria-labelledby="claims-h">
-        <h2 id="claims-h" className="heading-2 mb-6">Claims we have checked</h2>
-        <MythList myths={toView()} />
-      </section>
-      <section id="check" className="scroll-mt-20 border-t border-border bg-surface-alt" aria-labelledby="check-h">
-        <div className="container-page py-12">
-          <h2 id="check-h" className="heading-2">Check your own claim</h2>
-          <p className="measure mt-3 text-ink-secondary">
-            We first show the closest claims we have already checked. If the AI checker is on, it then assesses your claim using only our research
-            library, cites its sources, and says “insufficient evidence” rather than guessing.
-          </p>
-          <div className="mt-6">
-            <ClaimChecker myths={myths.map((m) => ({ id: m.id, claim: m.claim, verdict: m.verdict, short: m.short }))} />
-          </div>
+      <section aria-labelledby="claims-h">
+        <div className="container-page pb-24 pt-10">
+          <h2 id="claims-h" className="two-tone text-[clamp(28px,3.2vw,40px)]">
+            Claims we’ve already checked.
+            <span>{myths.length} so far.</span>
+          </h2>
+          <MythList myths={toView()} />
+          <details className="fold mt-10 max-w-[820px]">
+            <summary>What the verdicts mean</summary>
+            <dl className="mt-2 grid gap-3 pb-4">
+              {VERDICT_MEANING.map(([v, text]) => (
+                <div key={v} className="grid items-center gap-2 sm:grid-cols-[230px_1fr]">
+                  <dt><VerdictBadge verdict={v} /></dt>
+                  <dd className="m-0 text-ink-secondary">{text}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="pb-4 text-[16px] text-ink-secondary">
+              Verdicts rest only on the sources in our <Link href="/research/">research library</Link>. When we do arithmetic on published figures, the text says so.
+            </p>
+          </details>
         </div>
       </section>
     </>

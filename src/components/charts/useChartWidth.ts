@@ -15,7 +15,13 @@ export function useChartWidth(initial = 760) {
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
-    return () => ro.disconnect();
+    // Draw the chart in the first time it scrolls into view (CSS in globals.css; off under reduced motion).
+    el.classList.add("chart-draw");
+    const io = new IntersectionObserver(([e]) => {
+      if (e?.isIntersecting) { el.dataset.seen = ""; io.disconnect(); }
+    }, { threshold: 0.25 });
+    io.observe(el);
+    return () => { ro.disconnect(); io.disconnect(); };
   }, []);
   return { ref, width, narrow: width < 560 };
 }

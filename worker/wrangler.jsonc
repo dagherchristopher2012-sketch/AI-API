@@ -1,5 +1,5 @@
 {
-  // Cloudflare Worker for the AI claim checker and anonymous learning totals. Deploy on the Workers Free plan: when its daily
+  // Cloudflare Worker for the AI claim checker, anonymous learning totals and anonymous impact counts. Deploy on the Workers Free plan: when its daily
   // limits are reached, requests fail instead of being billed.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ai-water-guide-api",
@@ -10,8 +10,8 @@
   "alias": { "zod": "./node_modules/zod" },
   "observability": { "enabled": true },
   "send_metrics": false,
-  "durable_objects": { "bindings": [{ "name": "GUARD", "class_name": "UsageGuard" }, { "name": "LEARN", "class_name": "LearnStats" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UsageGuard", "LearnStats"] }],
+  "durable_objects": { "bindings": [{ "name": "GUARD", "class_name": "UsageGuard" }, { "name": "LEARN", "class_name": "LearnStats" }, { "name": "IMPACT", "class_name": "ImpactStats" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UsageGuard", "LearnStats"] }, { "tag": "v2", "new_sqlite_classes": ["ImpactStats"] }],
   "vars": {
     // Switch the AI off without redeploying code: set to "false".
     "AI_ENABLED": "true",
@@ -20,7 +20,9 @@
     // Spending controls. A claim check costs about US$0.002 with Claude Haiku 5.5 (see docs/AI.md).
     "DAILY_CHECK_CAP": "150",
     "PER_VISITOR_DAILY_CAP": "8",
-    "MAX_CLAIM_CHARS": "400"
+    "MAX_CLAIM_CHARS": "400",
+    // Impact counts: the most events one visitor can add a day (the page itself sends each kind at most once a day).
+    "IMPACT_VISITOR_DAILY_CAP": "12"
   }
   // Secret, never in this file: ANTHROPIC_API_KEY (set with `npx wrangler secret put ANTHROPIC_API_KEY`).
 }

@@ -84,7 +84,7 @@ See `src/app/research/method/page.tsx` (the Method page) and `docs/DATA.md`.
 | Variable | Where | Purpose |
 |---|---|---|
 | `NEXT_PUBLIC_API_URL` | site build (optional) | Address of the Worker. Public; not a secret. Without it the claim checker shows only already-checked claims and the shared learning results are hidden. |
-| `ANTHROPIC_API_KEY` | Worker secret (`wrangler secret put`) | Never in this repository, `.env` files or the browser. |
+| `ANTHROPIC_API_KEY` | Worker secret: run `npm run setup:ai` (or `wrangler secret put`) | Never in this repository, `.env` files or the browser. |
 | `AI_ENABLED`, `ALLOWED_ORIGINS`, `DAILY_CHECK_CAP`, `PER_VISITOR_DAILY_CAP`, `MAX_CLAIM_CHARS` | `worker/wrangler.jsonc` | Kill switch, CORS and spending limits. |
 
 Full setup, costs and safeguards: `docs/AI.md`.

@@ -38,7 +38,7 @@ Check Cloudflare's current Free-plan limits when you sign up. At the time of wri
 See `docs/AI.md`.
 
 - **Shared learning results:** work without an Anthropic key. Deploy the Worker with `AI_ENABLED` set to `"false"` to get them on their own.
-- **AI claim checker:** needs the `ANTHROPIC_API_KEY` secret.
+- **AI claim checker:** needs the `ANTHROPIC_API_KEY` secret. Easiest: `npm run setup:ai` from the project root (or double-click `Set up AI key.command` on a Mac). It deploys the Worker and asks for the key with hidden typing.
 
 After the Worker is deployed:
 1. Set `ALLOWED_ORIGINS` in `worker/wrangler.jsonc` to the site's address and redeploy the Worker.

@@ -29,6 +29,7 @@ A free, independent, evidence-based website that explains how much water AI uses
 - **Privacy**
   - No accounts, no tracking cookies, no ads.
   - Collect the minimum. Learning results are anonymous, opt-in totals only.
+  - Site-wide impact counts (approved by the owner, 16 December 2026): anonymous "one more" counts only, no identifiers, answers or AI choice; browsers with Global Privacy Control or Do Not Track are not counted. See `worker/src/impact.ts`.
 - **Secrets**
   - API keys never go in the browser, in the repository, or in chat.
   - The repository is **public**.
@@ -61,7 +62,7 @@ A free, independent, evidence-based website that explains how much water AI uses
   - No backend: the site is plain HTML/CSS/JS
 - **AI service (`worker/`):** a separate Cloudflare Worker.
   - Libraries: `@anthropic-ai/sdk` and zod.
-  - State: Durable Objects (SQLite, free plan) for usage limits and anonymous learning totals.
+  - State: Durable Objects (SQLite, free plan) for usage limits, anonymous learning totals and anonymous impact counts.
   - Cache: Cloudflare's Cache API for repeated claims.
 - **Tests:** vitest (48 tests), plus TypeScript checks for both the site and the Worker.
 
@@ -101,12 +102,12 @@ data/            The research dataset: the single source of truth
   figures.json     51 figures, each with a verbatim quote from its source
   myths.json       10 claims with verdicts
   lessons.json, quiz.json, solutions.json, locations.json, water-stress.json, meta.json
-src/app/         Pages: / calculate optimize explore fact-check learn solutions research, plus 404
-src/components/  UI by feature (calculator, optimize, factcheck, learn, explore, research, ...)
+src/app/         Pages: / calculate optimize fact-check research, plus 404
+src/components/  UI by feature (home, calculator, optimizer, factcheck, myths, research, ui)
 src/lib/         Pure logic: calc, optimize, quiz, format, claim-match, api, site
 src/data/        Schema (zod) and loaders for data/
 scripts/         validate-data.ts, write-headers.ts, check-links.ts, geo/
-tests/           vitest tests (site logic + Worker grounding + learning totals)
+tests/           vitest tests (site logic + Worker grounding + learning totals + impact counts)
 worker/          The AI service (Cloudflare Worker)
 docs/            AI.md, DEPLOY.md, DATA.md, DATASETS.md, CHANGELOG.md
 wrangler.jsonc   Deploy config for the website Worker (serves out/)
@@ -122,17 +123,16 @@ To update the research, edit the JSON in `data/` and run `npm run build`; the bu
 
 | Page | What's there |
 |---|---|
-| Home | Mission, "guess first" comparison, key figures |
-| Calculate | Footprint calculator (daily/monthly/yearly, ranges, boundaries), provider/study comparison, within-study model comparison, everyday water comparisons |
-| Optimize | Habit simulator (before/after, estimated savings) and a **rule-based** coach (no AI) |
-| Explore | World water-stress map (WRI Aqueduct 4.0) and a "same request, different places" simulator (18 locations from Li et al.) |
+| Home | Blue light-field hero with the live estimate card (your year beside everyday water use), three evidence cards, a tour of the tools, what we do / don't, closing banner |
+| Calculate | Footprint calculator (only choices with data), provider/study comparison, everyday and product water comparisons (with AI) |
+| Reduce (`/optimize/`) | Five plain questions, then one clear change with its estimated saving, from a **rule-based** coach (no AI) |
 | Fact-Check | Myth vs Reality Centre (10 claims, five verdicts) plus "Check your own claim" (instant match against our myths, then the optional AI check) |
-| Learn | 7 lessons, two matched 7-question quizzes in random order (before/after), results per idea, optional anonymous sharing |
-| Solutions | 16 solutions for individuals, schools, businesses and AI companies, each labelled Proven, Emerging or Theoretical |
-| Research | Searchable library, method page, dataset download |
+| Sources (`/research/`) | Searchable library, method page, dataset download |
+
+Learn, Explore and Solutions were removed on 16 Dec 2026 to keep the site to what people need (see `docs/CHANGELOG.md`). Look: light and friendly, after Simple Analytics and Featurebase on 21st.dev (see `CLAUDE.md` and `.21st/design.json`).
 
 Quality checks already done:
-- An automated accessibility audit (axe, WCAG 2.2 AA) found 0 problems in light and dark mode, on desktop and phone.
+- An automated accessibility audit (axe, WCAG 2.2 AA) found 0 problems in light and dark mode, on desktop and phone (before the 16 Dec redesign; rerun it).
 - No page runs off the screen on phones or tablets.
 - Every quote matches its source word for word.
 - The calculator results were recomputed independently and match.
@@ -143,17 +143,12 @@ Quality checks already done:
 ## 6. Current status and the one open problem
 
 - **Website:** deployed and live on Cloudflare from GitHub (Workers & Pages → "From Git repository", project `ai-water-guide`, build command `npm run build`, deploy command `npx wrangler deploy`).
-- **AI Worker (`ai-water-guide-api`):** a Git-connected project was created, but **the deploy stage failed**. The log hasn't been seen yet.
-  - **The code is fine:** a fresh clone of the repository builds and passes a deploy test (`npx wrangler deploy --dry-run`) from `worker/`.
-  - **Most likely cause:** the project's **Root directory / Path is not set to `worker`**. Cloudflare then deploys the root `wrangler.jsonc` (name `ai-water-guide`), which doesn't match the project name.
-  - **Fix:**
-    1. Go to Workers & Pages → `ai-water-guide-api` → Settings → Build.
-    2. Set Root directory to `worker`, leave the Build command empty, and set the Deploy command to `npx wrangler deploy`.
-    3. Save, then Retry build.
-  - If it still fails, read the build log; the error lines say what's wrong.
-- **After the AI Worker deploys:**
-  1. Add the secret in Cloudflare: `ai-water-guide-api` → Settings → Variables and Secrets → Add → type **Secret**, name `ANTHROPIC_API_KEY`, value = the owner's key. **The owner pastes the key themselves.**
-  2. Test: on the site, go to Fact-Check → "Check your own claim" and try "ChatGPT uses a bottle of water per email". A sourced assessment should appear in a few seconds.
+- **AI Worker (`ai-water-guide-api`):** live since 16 December 2026, deployed from this Mac with `npm run setup:ai` (Claude ran it; the owner only signed in to Cloudflare once). `/api/health` reports `keySet: true`, model `claude-haiku-5-5`. The key was copied from `worker/.dev.vars` straight into the Cloudflare secret `ANTHROPIC_API_KEY`, never shown.
+  - The older Git-connected `ai-water-guide-api` project in the Cloudflare dashboard may still fail on each push (its Root directory is probably not `worker`). That doesn't affect the live Worker. Either set Root directory to `worker` there, or delete that Git connection and keep deploying with `npm run setup:ai`.
+- **Redeploy or change the key (one step):** on a Mac with the repo cloned, double-click `Set up AI key.command`, or run `npm run setup:ai` from the project root. It installs the tools, signs in to Cloudflare in the browser, deploys the AI Worker from the command line, asks for the Anthropic key with hidden typing and saves it straight to Cloudflare as the secret `ANTHROPIC_API_KEY`, then checks `/api/health` reports `keySet: true`. The key is never printed, saved to a file or committed. Run it again to change the key.
+- **Run it all on your own computer:** `npm run dev:ai` (or double-click `Run locally with AI.command`). The first time it asks for the key with hidden typing and saves it to `worker/.dev.vars` (ignored by Git), then starts the AI service on port 8787 and the site on http://localhost:3000. `npm run dev:ai -- --new-key` replaces the key.
+- **Dashboard route instead:** after the Worker deploys, `ai-water-guide-api` → Settings → Variables and Secrets → Add → type **Secret**, name `ANTHROPIC_API_KEY`, value = the owner's key. **The owner pastes the key themselves.**
+- **Test:** on the site, go to Fact-Check → "Check your own claim" and try "ChatGPT uses a bottle of water per email". A sourced assessment should appear in a few seconds.
 - No site change is needed after that. The site already points at `https://ai-water-guide-api.dagherchristopher2012.workers.dev` (`.env.production`), and the Worker already accepts requests from the live site (`ALLOWED_ORIGINS` in `worker/wrangler.jsonc`).
 - **If either Worker is renamed,** update `.env.production`, `ALLOWED_ORIGINS` in `worker/wrangler.jsonc`, and the `name` fields in both `wrangler.jsonc` files.
 

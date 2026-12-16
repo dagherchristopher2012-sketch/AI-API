@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SourceLink } from "@/components/SourceLink";
 import type { BoundaryT, Figure, Source } from "@/data/schema";
 
 export const BOUNDARY_LABEL: Record<BoundaryT, string> = {
@@ -51,11 +51,7 @@ export function IndependenceChip({ source }: { source: Source }) {
 }
 
 export function SourceChip({ id }: { id: string }) {
-  return (
-    <Link className="chip" href={`/research/#${id}`}>
-      [{id}]
-    </Link>
-  );
+  return <SourceLink className="chip" id={id} />;
 }
 
 /** The full evidence line for a figure: boundary → method → independence → source. */

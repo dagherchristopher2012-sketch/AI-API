@@ -1,38 +1,55 @@
 import Link from "next/link";
-import { NAV, SITE } from "@/lib/site";
-import { meta } from "@/data";
+import { ALL_PAGES, SITE } from "@/lib/site";
+import { meta, sources } from "@/data";
 import { formatDate } from "@/lib/format";
+import { Mark } from "./SiteHeader";
+
+const ABOUT = [
+  { href: "/research/method/", label: "How we calculate" },
+  { href: "/data/dataset.json", label: "Download the data" },
+] as const;
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border bg-surface-alt">
-      <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div className="measure">
-          <p className="font-display text-[19px] font-semibold">{SITE.name}</p>
-          <p className="mt-2 text-[16px] text-ink-secondary">{SITE.tagline}</p>
-          <p className="mt-4 text-[16px] text-ink-secondary">
-            Free, independent and evidence-based. No accounts, no advertising, no tracking cookies. Some tools remember your answers in this browser only, and never send them anywhere.
-            This site was designed and built with help from AI tools; every figure links to the source it came from.
+    <footer className="border-t border-border bg-surface-alt">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="max-w-[44ch]">
+          <p className="flex items-center gap-2 text-[17px] font-semibold text-ink">
+            <Mark /> {SITE.name}
+          </p>
+          <p className="mt-3 text-[15px] text-ink-secondary">
+            Free and independent. No accounts, ads or tracking cookies. Every figure links to one of {sources.length} public sources.
           </p>
         </div>
         <nav aria-label="Footer">
-          <ul className="grid gap-1 text-[16px]">
-            {NAV.map((n) => (
+          <h2 className="t-head">Tools</h2>
+          <ul className="grid gap-1">
+            {ALL_PAGES.map((n) => (
               <li key={n.href}>
-                <Link href={n.href}>{n.label}</Link>
+                <Link className="inline-flex min-h-10 items-center text-[15px] font-normal text-ink-secondary no-underline hover:text-accent-text" href={n.href}>
+                  {n.label}
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <div className="text-[16px] text-ink-secondary">
-          <p className="label-mono text-ink-muted">Dataset</p>
-          <p className="mt-2">
-            Version <span className="font-mono">{meta.version}</span>, updated {formatDate(meta.updated)}.
-          </p>
-          <p>
-            <Link href="/research/method/">How we calculate</Link> · <Link href="/research/">All sources</Link>
-          </p>
+        <div>
+          <h2 className="t-head">About the data</h2>
+          <ul className="grid gap-1">
+            {ABOUT.map((n) => (
+              <li key={n.href}>
+                <a className="inline-flex min-h-10 items-center text-[15px] font-normal text-ink-secondary no-underline hover:text-accent-text" href={n.href}>
+                  {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+      </div>
+      <div className="border-t border-border">
+        <p className="container-page py-6 text-[14px] text-ink-muted">
+          Data version <span className="num">{meta.version}</span>, updated {formatDate(meta.updated)}. Built with help from AI tools.
+        </p>
       </div>
     </footer>
   );

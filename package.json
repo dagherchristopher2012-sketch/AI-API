@@ -13,13 +13,19 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "check:links": "tsx scripts/check-links.ts",
-    "postbuild": "tsx scripts/write-headers.ts"
+    "postbuild": "tsx scripts/write-headers.ts",
+    "setup:ai": "node worker/scripts/set-key.mjs",
+    "dev:ai": "node scripts/dev-ai.mjs"
   },
   "dependencies": {
+    "@splinetool/react-spline": "4.2.0",
+    "@splinetool/runtime": "2.0.250",
+    "clsx": "2.1.1",
     "lucide-react": "1.84.0",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3",
     "zod": "4.6.7"
   },
   "devDependencies": {
