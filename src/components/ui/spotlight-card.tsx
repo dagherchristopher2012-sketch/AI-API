@@ -9,7 +9,8 @@ import { useEffect, type HTMLAttributes, type ReactNode } from "react";
  * Under reduced motion it is a plain card.
  */
 let listening = false;
-function listen() {
+/** Start the one shared pointer listener (safe to call many times). */
+export function listenForGlow() {
   if (listening || typeof window === "undefined") return;
   listening = true;
   const root = document.documentElement;
@@ -30,11 +31,17 @@ export function GlowCard({
   as: Tag = "div",
   ...rest
 }: { children: ReactNode; className?: string; as?: "div" | "article" | "li" | "section" } & Omit<HTMLAttributes<HTMLElement>, "children" | "className">) {
-  useEffect(listen, []);
+  useEffect(listenForGlow, []);
   return (
-    <Tag {...rest} data-glow className={`glow-card ${className}`}>
+    <Tag {...rest} data-glow className={`glow-card glow ${className}`}>
       <div data-glow aria-hidden />
       {children}
     </Tag>
   );
+}
+
+/** Mount once (in the layout) so any element with the `glow` class lights up, not only <GlowCard>. */
+export function GlowListener() {
+  useEffect(listenForGlow, []);
+  return null;
 }

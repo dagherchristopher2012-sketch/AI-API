@@ -41,7 +41,7 @@ export default function ResearchPage() {
             Sources
           </h2>
           <ResearchLibrary sources={sources} figures={figures} />
-          <details className="fold mt-10">
+          <details className="fold glow mt-10">
             <summary>Why studies disagree: six distinctions</summary>
             <dl className="grid gap-x-10 pb-4 md:grid-cols-2">
               {DISTINCTIONS.map(([term, def]) => (

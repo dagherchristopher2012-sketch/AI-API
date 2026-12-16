@@ -230,38 +230,46 @@
 .site-header[data-over-hero] .btn-secondary { background: rgb(255 255 255 / 0.16); border-color: transparent; color: #fff; }
 .site-header[data-over-hero] .btn-primary { background: #fff; color: #0b1f3a; box-shadow: none; }
 
-/* Glow cards (src/components/ui/spotlight-card.tsx, after the 21st.dev Spotlight Card): a soft water-blue light on the
-   border and surface follows the pointer. Coordinates come from one listener on <html>. */
-.glow-card {
-  --glow-hue: calc(195 + var(--glow-xp, 0.5) * 30);
-  --glow-size: 260px;
-  --glow-border: 2px;
-  position: relative;
-  border: var(--glow-border) solid var(--border);
-  border-radius: var(--radius-lg);
-  background-color: var(--surface-raised);
-  background-image: radial-gradient(var(--glow-size) var(--glow-size) at calc(var(--glow-x, -999) * 1px) calc(var(--glow-y, -999) * 1px), hsl(var(--glow-hue) 95% 60% / var(--glow-fill, 0.1)), transparent);
-  background-attachment: fixed;
-  box-shadow: var(--shadow-card);
+/* Glow on hover (src/components/ui/spotlight-card.tsx, after the 21st.dev Spotlight Card): a soft water-blue light on a
+   box's border and surface follows the pointer. Add `glow` to any box (it keeps the box's own border, radius and shadow);
+   `glow-card` is the plain card look plus the glow. Pointer coordinates come from one listener on <html> (GlowListener).
+   In the components layer so Tailwind utilities on the same element (position, radius) still win. */
+@layer components {
+  .glow {
+    --glow-hue: calc(195 + var(--glow-xp, 0.5) * 30);
+    --glow-size: 260px;
+    --glow-border: 2px;
+    background-image: radial-gradient(var(--glow-size) var(--glow-size) at calc(var(--glow-x, -999) * 1px) calc(var(--glow-y, -999) * 1px), hsl(var(--glow-hue) 95% 60% / var(--glow-fill, 0.1)), transparent);
+    background-attachment: fixed;
+  }
+  :where(.glow) { position: relative; }
+  .glow::before, .glow::after, .glow > [data-glow]::before {
+    pointer-events: none; content: ""; position: absolute; inset: -1px;
+    border: var(--glow-border) solid transparent; border-radius: inherit;
+    background-attachment: fixed; background-repeat: no-repeat;
+    mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
+    mask-clip: padding-box, border-box; mask-composite: intersect;
+  }
+  .glow::before { background-image: radial-gradient(calc(var(--glow-size) * 0.75) calc(var(--glow-size) * 0.75) at calc(var(--glow-x, -999) * 1px) calc(var(--glow-y, -999) * 1px), hsl(var(--glow-hue) 95% 55% / 1), transparent 100%); }
+  .glow::after { background-image: radial-gradient(calc(var(--glow-size) * 0.4) calc(var(--glow-size) * 0.4) at calc(var(--glow-x, -999) * 1px) calc(var(--glow-y, -999) * 1px), hsl(var(--glow-hue) 100% 85% / 0.9), transparent 100%); }
+  .glow > [data-glow] { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--glow-outer, 0.7); filter: blur(12px); }
+  .glow > [data-glow]::before { inset: -6px; border-width: 6px; background-image: radial-gradient(calc(var(--glow-size) * 0.6) calc(var(--glow-size) * 0.6) at calc(var(--glow-x, -999) * 1px) calc(var(--glow-y, -999) * 1px), hsl(var(--glow-hue) 95% 60% / 0.8), transparent 100%); }
+  :where(.glow > :not([data-glow])) { position: relative; }
+  .glow-card { border: 1px solid var(--border); border-radius: var(--radius-lg); background-color: var(--surface-raised); box-shadow: var(--shadow-card); }
 }
-.glow-card::before, .glow-card::after, .glow-card > [data-glow]::before {
-  pointer-events: none; content: ""; position: absolute; inset: calc(var(--glow-border) * -1);
-  border: var(--glow-border) solid transparent; border-radius: inherit;
-  background-attachment: fixed; background-repeat: no-repeat;
-  mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
-  mask-clip: padding-box, border-box; mask-composite: intersect;
-}
-.glow-card::before { background-image: radial-gradient(calc(var(--glow-size) * 0.75) calc(var(--glow-size) * 0.75) at calc(var(--glow-x, -999) * 1px) calc(var(--glow-y, -999) * 1px), hsl(var(--glow-hue) 95% 55% / 1), transparent 100%); }
-.glow-card::after { background-image: radial-gradient(calc(var(--glow-size) * 0.4) calc(var(--glow-size) * 0.4) at calc(var(--glow-x, -999) * 1px) calc(var(--glow-y, -999) * 1px), hsl(var(--glow-hue) 100% 85% / 0.9), transparent 100%); }
-.glow-card > [data-glow] { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--glow-outer, 0.7); filter: blur(12px); }
-.glow-card > [data-glow]::before { inset: -6px; border-width: 6px; background-image: radial-gradient(calc(var(--glow-size) * 0.6) calc(var(--glow-size) * 0.6) at calc(var(--glow-x, -999) * 1px) calc(var(--glow-y, -999) * 1px), hsl(var(--glow-hue) 95% 60% / 0.8), transparent 100%); }
-.glow-card > :not([data-glow]) { position: relative; }
-[data-theme="dark"] .glow-card { --glow-fill: 0.1; --glow-outer: 0.8; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .glow-card { --glow-fill: 0.1; --glow-outer: 0.8; } }
+[data-theme="dark"] .glow { --glow-fill: 0.12; --glow-outer: 0.85; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .glow { --glow-fill: 0.12; --glow-outer: 0.85; } }
 @media (hover: none), (prefers-reduced-motion: reduce) {
-  .glow-card { background-image: none; }
-  .glow-card::before, .glow-card::after, .glow-card > [data-glow] { display: none; }
+  .glow { background-image: none; }
+  .glow::before, .glow::after, .glow > [data-glow] { display: none; }
 }
+
+/* Water rings on every button (src/components/ui/ripple-listener.tsx). Blue rings on light buttons, white on filled ones. */
+.water-ripple { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; --ripple: var(--accent); }
+:is(.btn-primary, .pill-glass, .textbtn[aria-pressed="true"], [aria-pressed="true"]) > .water-ripple { --ripple: #fff; }
+.water-ripple__ring { position: absolute; border-radius: 50%; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ripple) 80%, transparent), inset 0 0 0 4px color-mix(in srgb, var(--ripple) 14%, transparent); }
+.water-ripple__ring--first { background: radial-gradient(closest-side, transparent 62%, color-mix(in srgb, var(--ripple) 16%, transparent)); }
+.water-ripple--still { background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--ripple) 28%, transparent), transparent 70%); }
 
 /* Hero content rises in on load. */
 .hero-in { animation: hero-in 600ms cubic-bezier(.2,.7,.2,1) both; }

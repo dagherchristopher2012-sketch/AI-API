@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { GlowListener } from "@/components/ui/spotlight-card";
+import { RippleListener } from "@/components/ui/ripple-listener";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SITE } from "@/lib/site";
@@ -47,7 +49,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main" className="flex-1">
             {children}
           </main>
-          <SiteFooter />
+          <GlowListener />
+          <RippleListener />
+        <SiteFooter />
         </SourceLabels>
       </body>
     </html>

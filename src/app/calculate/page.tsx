@@ -79,7 +79,7 @@ export default function CalculatePage() {
           </GlowCard>
 
           <OpenOnHash id="compare" />
-          <details id="compare" className="fold scroll-mt-24">
+          <details id="compare" className="fold glow scroll-mt-24">
             <summary>
               Why do published numbers differ by more than 10,000 times?
             </summary>

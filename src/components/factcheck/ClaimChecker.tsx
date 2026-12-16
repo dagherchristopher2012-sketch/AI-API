@@ -92,7 +92,7 @@ export function ClaimChecker({ myths }: { myths: MythSummary[] }) {
 
   return (
     <div className="mx-auto max-w-[860px]">
-      <form onSubmit={submit} className="card-pop grid gap-4 p-4 md:p-5">
+      <form onSubmit={submit} className="card-pop glow grid gap-4 p-4 md:p-5">
         <label htmlFor={`${id}-claim`} className="sr-only">
           Your claim
         </label>
@@ -128,7 +128,7 @@ export function ClaimChecker({ myths }: { myths: MythSummary[] }) {
             {matches.length ? (
               <ul className="mt-3 grid gap-3">
                 {matches.map((m) => (
-                  <li key={m.id} className="card p-5">
+                  <li key={m.id} className="card glow p-5">
                     <VerdictBadge verdict={m.verdict} />
                     <p className="mt-2 font-bold">
                       <a href={`#${m.id.toLowerCase()}`}>{m.claim}</a>

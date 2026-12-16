@@ -1,5 +1,10 @@
 # Changelog
 
+## Glow and water ripples everywhere (16 December 2026)
+
+- The glow-on-hover is now a `glow` class, added to the main boxes on every page (estimate, calculator form and result, Reduce cards, claim box, fold-outs). It sits in the components layer so layout utilities still win.
+- Every button and button-style link sends water rings out from where it's pressed (`src/components/ui/ripple-listener.tsx`, one listener for the whole site). The WebGL water button stays on the two main actions, because browsers allow only about 16 WebGL canvases a page. Reduce waits 0.28 s after an answer so its ripple is seen.
+
 ## Impact counts (16 December 2026)
 
 - New "Impact so far" section on the home page: how many people worked out their AI water use, chose a change on Reduce, and checked a claim, all time and this month, plus the three most-chosen changes once 10 people have chosen one.

@@ -118,7 +118,7 @@ export function HomeHero({ data }: { data: CalculatorData }) {
         </div>
 
         <div id="estimate" className="hero-in relative mx-auto mt-16 max-w-[1080px] scroll-mt-28 text-left text-ink md:mt-20" style={{ animationDelay: "260ms" }}>
-          <div className="card-pop relative grid gap-8 p-6 pt-9 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:p-10 md:pt-12">
+          <div className="card-pop glow relative grid gap-8 p-6 pt-9 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:p-10 md:pt-12">
             <span className="card-label">
               <Droplet size={13} aria-hidden /> Your year in water
             </span>

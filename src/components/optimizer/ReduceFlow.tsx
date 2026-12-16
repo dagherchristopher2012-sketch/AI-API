@@ -72,9 +72,17 @@ export function ReduceFlow({ data, sw, figureSource }: ReduceFlowProps) {
 
   const step = picks.length;
   const done = step >= QUESTIONS.length;
+  // A short pause before the next question so the water ripple on the pressed answer is seen (none with reduced motion).
+  const pending = useRef(false);
   const answer = (i: number) => {
-    moved.current = true;
-    setPicks((p) => [...p, i]);
+    if (pending.current) return;
+    pending.current = true;
+    const wait = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280;
+    setTimeout(() => {
+      pending.current = false;
+      moved.current = true;
+      setPicks((p) => [...p, i]);
+    }, wait);
   };
   const back = () => {
     moved.current = true;
@@ -100,7 +108,7 @@ export function ReduceFlow({ data, sw, figureSource }: ReduceFlowProps) {
   if (!done) {
     const q = QUESTIONS[step]!;
     return (
-      <div className="card-pop mx-auto max-w-[760px] p-6 md:p-10">
+      <div className="card-pop glow mx-auto max-w-[760px] p-6 md:p-10">
         <div className="flex items-center justify-between gap-4 text-[16px] text-ink-secondary">
           <span aria-live="polite">
             Question {step + 1} of {QUESTIONS.length}
@@ -162,7 +170,7 @@ export function ReduceFlow({ data, sw, figureSource }: ReduceFlowProps) {
 
   return (
     <div className="grid gap-4">
-      <section aria-labelledby={`${uid}-r`} className="card-pop mx-auto w-full max-w-[860px] p-6 md:p-10">
+      <section aria-labelledby={`${uid}-r`} className="card-pop glow mx-auto w-full max-w-[860px] p-6 md:p-10">
         {top ? (
           <>
             <p className="text-[16px] text-ink-secondary">Your one change</p>
@@ -260,7 +268,7 @@ export function ReduceFlow({ data, sw, figureSource }: ReduceFlowProps) {
         </section>
       )}
 
-      <details className="fold mx-auto w-full max-w-[860px]">
+      <details className="fold glow mx-auto w-full max-w-[860px]">
         <summary>Change your AI or prompts a day</summary>
         <div className="grid gap-6 pb-4 pt-2 sm:grid-cols-2">
           <div className="grid gap-1">
@@ -296,7 +304,7 @@ export function ReduceFlow({ data, sw, figureSource }: ReduceFlowProps) {
         </div>
       </details>
 
-      <details className="fold mx-auto w-full max-w-[860px]">
+      <details className="fold glow mx-auto w-full max-w-[860px]">
         <summary>How we work this out</summary>
         <ul className="mt-2 grid max-w-[68ch] list-disc gap-2 pb-4 pl-5 text-[16px] text-ink-secondary">
           <li>

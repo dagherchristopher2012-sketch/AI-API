@@ -62,7 +62,7 @@ export default function Page() {
             <span>{myths.length} so far.</span>
           </h2>
           <MythList myths={toView()} />
-          <details className="fold mt-10 max-w-[820px]">
+          <details className="fold glow mt-10 max-w-[820px]">
             <summary>What the verdicts mean</summary>
             <dl className="mt-2 grid gap-3 pb-4">
               {VERDICT_MEANING.map(([v, text]) => (

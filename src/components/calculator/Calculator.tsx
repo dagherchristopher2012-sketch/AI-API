@@ -109,7 +109,7 @@ export function Calculator({ data }: { data: CalculatorData }) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_420px] lg:items-start">
-      <form className="card grid gap-10 p-6 md:p-8" onSubmit={(e) => e.preventDefault()} aria-describedby={`${uid}-note`}>
+      <form className="card glow grid gap-10 p-6 md:p-8" onSubmit={(e) => e.preventDefault()} aria-describedby={`${uid}-note`}>
         <p id={`${uid}-note`} className="sr-only">
           Your estimate updates as you change any answer.
         </p>
@@ -204,7 +204,7 @@ export function Calculator({ data }: { data: CalculatorData }) {
         )}
       </form>
 
-      <section aria-labelledby={`${uid}-res`} className="card-pop relative p-6 pt-8 md:p-8 md:pt-9 lg:sticky lg:top-24">
+      <section aria-labelledby={`${uid}-res`} className="card-pop glow relative p-6 pt-8 md:p-8 md:pt-9 lg:sticky lg:top-24">
         <h2 id={`${uid}-res`} className="card-label">
           Your estimate
         </h2>
